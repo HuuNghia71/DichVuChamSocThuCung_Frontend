@@ -1,0 +1,230 @@
+/* ===== OVERLAY ===== */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(2px);
+    z-index: 998;
+  }
+  
+  /* ===== DRAWER (Nằm lề phải y hệt mẫu) ===== */
+  .drawer {
+    position: fixed;
+    top: 10vh;              /* Cố định top giống Pet Form */
+    right: 0;               /* Đưa sát về lề phải */
+    
+    width: 440px;           /* Tăng độ rộng cho cân đối */
+    max-width: 100%;
+    
+    height: auto;
+    max-height: 90vh;       /* Tránh tràn màn hình */
+    
+    background: linear-gradient(145deg, #f8fbff, #eef5fb);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    
+    border-radius: 20px 0 0 20px; /* Chỉ bo góc trái */
+    
+    box-shadow:
+      -6px 0 12px rgba(255, 255, 255, 0.9),
+      -4px 0 10px rgba(0, 0, 0, 0.05);
+    
+    z-index: 999;
+    animation: slideIn 0.3s ease;
+  }
+  
+  /* ===== ANIMATION ===== */
+  @keyframes slideIn {
+    from { right: -460px; opacity: 0; }
+    to { right: 0; opacity: 1; }
+  }
+  
+  /* ===== HEADER ===== */
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .drawer-header h3 {
+    margin: 0;
+    color: #3a8cd6;
+    font-size: 16px;
+  }
+  
+  /* SUBTITLE */
+  .subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: bold;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  /* CLOSE BUTTON */
+  .close-btn {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    color: #999;
+    transition: 0.2s;
+  }
+  
+  .close-btn:hover {
+    color: #f44336;
+    transform: scale(1.2);
+  }
+  
+  /* ===== BODY ===== */
+  .drawer-body {
+    padding: 12px 16px;
+    overflow-y: auto;
+  }
+  
+  /* ===== FORM ROW ===== */
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .form-group {
+    flex: 1 1 45%;
+    display: flex;
+    flex-direction: column;
+    min-width: 140px;
+  }
+  
+  .form-group.full-width {
+    flex: 1 1 100%;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+    margin-bottom: 3px;
+    color: #555;
+  }
+  
+  /* INPUT / SELECT / TEXTAREA */
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 95%; /* Không tràn */
+    box-sizing: border-box;
+    padding: 7px 9px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #fff;
+    font-size: 13px;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* READONLY INPUT */
+  .form-group input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+  }
+  
+  /* FOCUS */
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    box-shadow:
+      0 0 0 2px #4fa3e3,
+      inset 2px 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* TEXTAREA */
+  textarea {
+    min-height: 60px;
+    resize: none;
+  }
+  
+  /* ===== BỔ SUNG CHO PHẦN TÌM KIẾM & CHỌN PET (Vì form này gộp chung) ===== */
+  .search-results {
+    margin-top: 5px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    max-height: 150px;
+    overflow-y: auto;
+  }
+  .result-item {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .result-item:hover { background: #f0f7ff; }
+  
+  .pet-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+  .pet-chip {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    cursor: pointer;
+    background: #f1f5f9;
+    border: none;
+    color: #555;
+  }
+  .pet-chip.active {
+    background: #dbeafe;
+    color: #2563eb;
+    font-weight: bold;
+  }
+  .divider { border: 0; border-top: 1px dashed #ccc; margin: 10px 0; }
+  
+  /* ===== FOOTER ===== */
+  .drawer-footer {
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px;
+    border-top: 1px solid #eee;
+    margin-top: 6px;
+  }
+  
+  .drawer-footer button {
+    flex: 1;
+    padding: 9px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  
+  /* SAVE */
+  .save {
+    background: linear-gradient(145deg, #4fa3e3, #3a8cd6);
+    color: white;
+  }
+  
+  /* CANCEL */
+  .cancel {
+    background: linear-gradient(145deg, #ff5f5f, #e04848);
+    color: white;
+  }
+  
+  /* SCROLLBAR */
+  .drawer-body::-webkit-scrollbar, .search-results::-webkit-scrollbar { width: 5px; }
+  .drawer-body::-webkit-scrollbar-thumb, .search-results::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+  
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .drawer {
+      width: 100%;
+      border-radius: 0;
+      top: 0;
+      height: 100vh;
+      max-height: 100vh;
+    }
+    .form-row { flex-direction: column; }
+    .form-group { flex: 1 1 100%; }
+  }

@@ -1,0 +1,286 @@
+/* ===== CONTAINER ===== */
+.list-boarding {
+    padding: 20px;
+  }
+  
+  /* ===== TOP BAR ===== */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    margin-bottom: 20px;
+  
+    background: white;
+    padding: 12px 20px;
+    border-radius: 20px;
+  
+    box-shadow: 6px 6px 15px rgba(0,0,0,0.1);
+  }
+  
+  .top-bar h2 {
+    font-size: 20px;
+    color: #3a8cd6;
+    margin: 0;
+  }
+  
+  /* ===== ACTIONS ===== */
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  
+  /* ===== SEARCH BOX (STYLE MỀM + NỞ RA) ===== */
+.search-box {
+    display: flex;
+    align-items: center;
+  
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+  
+    height: 42px;
+  
+    /* 👇 giống input khác (lõm nhẹ) */
+    box-shadow: inset 2px 2px 6px rgba(0,0,0,0.1);
+  
+    transition: 0.3s;
+  }
+  
+  /* ===== INPUT ===== */
+  .search-box input {
+    border: none;
+    outline: none;
+  
+    padding: 0 14px;
+    height: 100%;
+  
+    width: 220px; /* 👈 mặc định */
+    font-size: 14px;
+  
+    background: transparent;
+  
+    transition: 0.3s;
+  }
+  
+  /* 👇 FOCUS → NỞ RA + sáng hơn */
+  .search-box input:focus {
+    width: 300px;
+  }
+  
+  
+  /* ===== BUTTON 🔍 ===== */
+  .search-box button {
+    border: none;
+  
+    height: 100%;
+    width: 50px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    background: linear-gradient(145deg, #4fa3e3, #3a8cd6);
+    color: white;
+  
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  
+  /* 👇 bo tròn bên phải đẹp */
+  .search-box button {
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+  }
+  
+  /* hover */
+  .search-box button:hover {
+    background: linear-gradient(145deg, #3a8cd6, #2f7dc4);
+  }
+  
+  
+  /* focus effect */
+  .search-box:focus-within {
+    box-shadow: 
+      inset 2px 2px 6px rgba(0,0,0,0.1),
+      0 0 0 2px rgba(58,140,214,0.15);
+  }
+  
+  /* ===== CUSTOM SELECT (Đồng bộ với search-box) ===== */
+  .custom-select {
+    height: 42px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    /* lõm nhẹ giống search-box */
+    box-shadow: inset 2px 2px 6px rgba(0,0,0,0.1);
+    outline: none;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+  }
+
+  /* ===== BUTTON ADD ===== */
+  .actions > button {
+    height: 40px;
+    padding: 0 18px;
+  
+    border-radius: 12px;
+  
+    font-size: 14px;
+    font-weight: 600;
+  
+    background: linear-gradient(145deg, #4fa3e3, #3a8cd6);
+    color: white;
+  
+    border: none;
+    cursor: pointer;
+  
+    transition: 0.25s;
+  }
+  
+  .actions > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+  
+  /* ===== GRID ===== */
+  .phieu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 20px;
+  }
+  
+  /* ===== CARD ===== */
+  .phieu-card {
+    background: linear-gradient(145deg, #ffffff, #e6f7ff);
+    border-radius: 20px;
+    padding: 18px;
+  
+    box-shadow:
+      6px 6px 15px rgba(0,0,0,0.15),
+      -5px -5px 12px rgba(255,255,255,0.7);
+  
+    transition: all 0.3s ease;
+  }
+  
+  .phieu-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+      10px 15px 25px rgba(0,0,0,0.25),
+      -5px -5px 15px rgba(255,255,255,0.8);
+  }
+  
+  /* ===== HEADER ===== */
+  .phieu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  
+  .phieu-header h3 {
+    margin: 0;
+    color: #3a8cd6;
+  }
+  
+  /* ===== BODY ===== */
+  .phieu-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .info {
+    display: flex;
+    justify-content: space-between;
+  
+    background: rgba(255,255,255,0.6);
+    padding: 8px 10px;
+  
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  
+  /* giá */
+  .price {
+    color: #e67e22;
+    font-weight: bold;
+  }
+  
+  /* ===== STATUS ===== */
+  .status-badge {
+    padding: 5px 10px;
+    border-radius: 10px;
+  
+    font-size: 12px;
+    font-weight: 600;
+  
+    background: #d4edda;
+    color: #155724;
+  }
+  
+  /* ===== ACTION ===== */
+  .phieu-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  
+  .phieu-actions button {
+    border: none;
+    background: #f1faff;
+  
+    padding: 8px 10px;
+    border-radius: 10px;
+  
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .phieu-actions button:hover {
+    transform: scale(1.2);
+    background: #dff6ff;
+  }
+  
+  /* ===== EMPTY ===== */
+  .empty {
+    text-align: center;
+    margin-top: 40px;
+    color: #888;
+  }
+
+  /* ==========================================
+   CSS CHO PHẦN HIỂN THỊ MÃ ĐẶT LỊCH TRONG HEADER
+========================================== */
+
+/* Căn chỉnh lại các thành phần bên trái của Header */
+.header-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.header-info h3 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.badge-datlich {
+  background: #eef2ff;
+  color: #4f46e5;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid #c7d2fe;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

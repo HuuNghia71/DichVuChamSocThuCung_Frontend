@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PetManagementClient</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Thêm font chữ và icon -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+<!-- Tích hợp Tailwind qua CDN cùng bộ màu tuỳ chỉnh của bạn -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed": "#d3e5f1",
+          "on-surface-variant": "#3f484e",
+          "surface-dim": "#cfdaf2",
+          "surface-container-highest": "#d8e3fb",
+          "surface-container-low": "#f0f3ff",
+          "secondary-container": "#d3e5f1",
+          "outline-variant": "#bec8ce",
+          "surface": "#f9f9ff",
+          "primary-fixed-dim": "#7bd1fa",
+          "on-primary-container": "#005b78",
+          "tertiary-fixed": "#dbe4ea",
+          "on-background": "#111c2d",
+          "surface-tint": "#006686",
+          "secondary": "#50616b",
+          "outline": "#6f787e",
+          "surface-container": "#e7eeff",
+          "primary-container": "#7dd3fc",
+          "on-surface": "#111c2d",
+          "surface-container-high": "#dee8ff",
+          "surface-container-lowest": "#ffffff",
+          "background": "#f9f9ff",
+          "primary": "#006686",
+          "primary-fixed": "#c0e8ff"
+        },
+        "fontFamily": {
+          "headline-md": ["Plus Jakarta Sans"],
+          "body-md": ["Nunito Sans"],
+          "body-sm": ["Nunito Sans"],
+          "label-sm": ["Nunito Sans"],
+          "headline-sm": ["Plus Jakarta Sans"],
+          "label-md": ["Nunito Sans"],
+          "headline-lg": ["Plus Jakarta Sans"],
+          "body-lg": ["Nunito Sans"],
+          "headline-lg-mobile": ["Plus Jakarta Sans"]
+        },
+        "spacing": {
+          "xxl": "64px", "sm": "8px", "lg": "24px", "unit": "4px", "container-max": "1280px", "md": "16px", "xl": "40px", "gutter": "24px", "xs": "4px"
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

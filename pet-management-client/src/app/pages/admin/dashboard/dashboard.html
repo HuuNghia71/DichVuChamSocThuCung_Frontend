@@ -1,0 +1,146 @@
+<div class="dashboard-container">
+  
+  <!-- ====== HEADER & BỘ LỌC THỜI GIAN ====== -->
+  <div class="dashboard-header">
+    <h1 class="page-title">
+      <span class="material-symbols-outlined">dashboard</span> Tổng Quan Thống Kê
+    </h1>
+    
+    <div class="date-filter">
+      <div class="filter-group">
+        <label>Từ ngày:</label>
+        <input type="date" [(ngModel)]="tuNgay" class="form-control">
+      </div>
+      <div class="filter-group">
+        <label>Đến ngày:</label>
+        <input type="date" [(ngModel)]="denNgay" class="form-control">
+      </div>
+      <button class="btn-primary" (click)="loadData()" [disabled]="isLoading">
+        <span class="material-symbols-outlined" [class.spin]="isLoading">sync</span> 
+        {{ isLoading ? 'Đang tải...' : 'Lọc dữ liệu' }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="poData && boardingData" class="dashboard-body fade-in">
+    
+    <!-- ====== SECTION 1: CÁC CHỈ SỐ CẢNH BÁO ====== -->
+    <div class="alert-grid">
+      <!-- Đơn hàng chờ -->
+      <div class="card warning-card">
+        <div class="card-icon"><span class="material-symbols-outlined">pending_actions</span></div>
+        <div class="card-content">
+          <h3>Đơn hàng chờ xác nhận</h3>
+          <div class="value">{{ poData.donHangChoXacNhan }}</div>
+        </div>
+      </div>
+
+      <!-- Lịch hẹn chờ -->
+      <div class="card warning-card">
+        <div class="card-icon"><span class="material-symbols-outlined">event_available</span></div>
+        <div class="card-content">
+          <h3>Lịch hẹn chờ xác nhận</h3>
+          <div class="value">{{ boardingData.lichHenChoXacNhan }}</div>
+        </div>
+      </div>
+
+      <!-- Công nợ nhà cung cấp -->
+      <div class="card danger-card">
+        <div class="card-icon"><span class="material-symbols-outlined">account_balance_wallet</span></div>
+        <div class="card-content">
+          <h3>Công nợ Nhà Cung Cấp</h3>
+          <div class="value money">{{ poData.congNoNhaCungCap | number }} ₫</div>
+          <p class="subtitle">Tính theo Phiếu nhập theo đơn</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== SECTION 2: THỐNG KÊ HOẠT ĐỘNG ====== -->
+    <h2 class="section-title">Thống Kê Doanh Thu & Dịch Vụ</h2>
+    <div class="metric-grid">
+      
+      <!-- Bán hàng -->
+      <div class="card primary-card">
+        <div class="card-header">
+          <span class="material-symbols-outlined">shopping_cart</span>
+          <h3>Bán Hàng</h3>
+        </div>
+        <div class="card-body">
+          <div class="stat-row">
+            <span class="label">Tổng số đơn:</span>
+            <span class="stat-val count">{{ poData.tongSoDonHang }}</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Tổng tiền đơn hàng:</span>
+            <span class="stat-val money text-primary">{{ poData.tongTienDonHang | number }} ₫</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lưu chuồng -->
+      <div class="card success-card">
+        <div class="card-header">
+          <span class="material-symbols-outlined">pets</span>
+          <h3>Gửi Lưu Chuồng</h3>
+        </div>
+        <div class="card-body">
+          <div class="stat-row">
+            <span class="label">Tổng phiếu gửi:</span>
+            <span class="stat-val count">{{ boardingData.tongSoPhieuGui }}</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Tổng tiền phiếu gửi:</span>
+            <span class="stat-val money text-success">{{ boardingData.tongTienPhieuGui | number }} ₫</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khám chữa bệnh -->
+      <div class="card info-card">
+        <div class="card-header">
+          <span class="material-symbols-outlined">stethoscope</span>
+          <h3>Khám Chữa Bệnh</h3>
+        </div>
+        <div class="card-body">
+          <div class="stat-row">
+            <span class="label">Tổng phiếu khám:</span>
+            <span class="stat-val count">{{ boardingData.tongSoPhieuKham }}</span>
+          </div>
+          <div class="stat-row">
+            <span class="label">Tổng tiền khám:</span>
+            <span class="stat-val money text-info">{{ boardingData.tongTienPhieuKham | number }} ₫</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ====== SECTION 3: THỐNG KÊ XUẤT KHO DYNAMIC ====== -->
+    <h2 class="section-title mt-4">Thống Kê Xuất Kho</h2>
+    <div class="export-section card">
+      <div class="export-header">
+        
+        <div class="export-filter">
+          <label for="hoatDongSelect">Loại hoạt động xuất:</label>
+          <select id="hoatDongSelect" [(ngModel)]="selectedHoatDongXuat" (change)="onHoatDongXuatChange()" class="form-control select-lg">
+            <option [ngValue]="-1">Tất cả hoạt động</option>
+            <option [ngValue]="3">Hủy</option>
+            <option [ngValue]="4">Xuất Bán lẻ</option>
+            <option [ngValue]="5">Xuất cho phiếu gửi</option>
+            <option [ngValue]="6">Xuất tiêm phòng</option>
+            <option [ngValue]="7">Xuất chữa bệnh</option>
+            <option [ngValue]="8">Xuất chăm sóc</option>
+            <option [ngValue]="9">Xuất sử dụng</option>
+          </select>
+        </div>
+
+        <div class="export-result">
+          <span class="label">Tổng Tiền Xuất:</span>
+          <span class="money result-value">{{ tongTienXuatHienTai | number }} ₫</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

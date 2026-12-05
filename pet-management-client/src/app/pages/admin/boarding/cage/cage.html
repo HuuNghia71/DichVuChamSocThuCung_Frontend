@@ -1,0 +1,144 @@
+<div class="container cage mt-4">
+
+  <div class="top-bar">
+
+    <h2>🏠 Quản lý chuồng</h2>
+
+    <div class="actions">
+
+      <select
+        class="custom-select"
+        [(ngModel)]="selectedKichCo"
+        (change)="filterKichCo()">
+
+        <option value="">
+          Tất cả kích cỡ
+        </option>
+
+        <option value="Nhỏ">Nhỏ</option>
+        <option value="Vừa">Vừa</option>
+        <option value="Lớn">Lớn</option>
+
+      </select>
+
+      <select
+        class="custom-select"
+        [(ngModel)]="selectedTrangThai"
+        (change)="filterTrangThai()">
+
+        <option value="">
+          Tất cả trạng thái
+        </option>
+
+        <option value="4">Đủ cho 4 bé</option>
+        <option value="3">Đủ cho 3 bé</option>
+        <option value="2">Đủ cho 2 bé</option>
+        <option value="1">Đủ cho 1 bé</option>
+
+      </select>
+
+      <button (click)="openAdd()">
+        + Thêm chuồng
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="table-container">
+
+    <div class="cage-grid">
+
+      <div
+        class="cage-card"
+        *ngFor="let c of cages">
+
+        <div class="cage-header">
+
+          <h3>{{ c.tenChuong }}</h3>
+
+          <span
+            class="status-badge"
+            [ngClass]="'status-' + c.trangThai">
+
+            {{ c.trangThai }}
+
+          </span>
+
+        </div>
+
+        <div class="cage-body">
+
+          <div class="info">
+            <span>📏 Kích cỡ</span>
+            <b>{{ c.kichCo }}</b>
+          </div>
+
+          <div class="info">
+            <span>💰 Giá/ngày</span>
+            <b>{{ c.giaTheoNgay | number }}đ</b>
+          </div>
+
+          <div class="info">
+            <span>🐾 Sức chứa</span>
+            <b>{{ c.soLuongToiDa }} bé</b>
+          </div>
+
+        </div>
+
+        <div class="cage-actions">
+
+          <button (click)="viewPhieu(c)">
+            👁️
+          </button>
+
+          <button (click)="edit(c)">
+            ✏️
+          </button>
+
+          <button (click)="delete(c.maChuong)">
+            🗑️
+          </button>
+
+          <button (click)="openCreatePhieu(c)">
+            ➕ Tạo phiếu
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<app-cage-form
+  *ngIf="isOpenCageModal"
+  [cage]="selectedCage"
+  [isOpenModal]="isOpenCageModal"
+  (onClose)="closeCageModal()"
+  (onSuccess)="handleSuccess($event)"
+  (onError)="handleError($event)">
+</app-cage-form>
+
+<app-listboarding-form
+  *ngIf="isOpenPhieuModal"
+  [isOpenModal]="isOpenPhieuModal"
+  [data]="selectedPhieu"
+  (onClose)="closePhieuModal()"
+  (onSuccess)="handleSuccess($event)"
+  (onError)="handleError($event)">
+</app-listboarding-form>
+
+<app-cage-phieu-list
+  *ngIf="isOpenViewPhieu"
+  [maChuong]="selectedMaChuong"
+  [tenChuong]="selectedTenChuong"
+  (onClose)="isOpenViewPhieu = false">
+</app-cage-phieu-list>
+
+<app-notification
+  (onConfirm)="handleConfirm($event)">
+</app-notification>

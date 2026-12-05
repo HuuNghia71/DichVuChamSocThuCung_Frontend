@@ -1,0 +1,162 @@
+<div class="sidebar">
+
+  <!-- DASHBOARD -->
+  <div class="menu-item"
+       routerLink="/admin/dashboard"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+    <span>📊</span>
+    <p>Dashboard</p>
+  </div>
+
+  <!-- NHÂN VIÊN -->
+  <div class="menu-item"
+       routerLink="/admin/nhan-vien"
+       routerLinkActive="active">
+    <span>👨‍💼</span>
+    <p>Quản lý nhân viên</p>
+  </div>
+
+  <!-- KHÁCH HÀNG -->
+  <div class="menu-item"
+       routerLink="/admin/khach-hang"
+       routerLinkActive="active">
+    <span>👥</span>
+    <p>Khách hàng</p>
+  </div>
+
+  <!-- THÚ CƯNG -->
+  <div class="menu-item"
+       routerLink="/admin/pet"
+       routerLinkActive="active">
+    <span>🐶</span>
+    <p>Thú cưng</p>
+  </div>
+
+  <!-- TÀI KHOẢN -->
+<div class="menu-item has-sub">
+
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span>🪪</span>
+    <p style="margin:0;">Quản lý tài khoản</p>
+  </div>
+
+  <div class="sub-menu">
+
+    <div
+      routerLink="/admin/tai-khoan"
+      routerLinkActive="active">
+
+      📋 Danh sách tài khoản
+
+    </div>
+
+    <div
+      routerLink="/admin/audit-log"
+      routerLinkActive="active">
+
+      📜 Lịch sử hoạt động
+
+    </div>
+
+  </div>
+
+</div>
+
+ <!-- Đơn Hàng -->
+<div class="menu-item has-sub">
+
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span>📦</span>
+    <p style="margin:0;">Quản lý Hàng hóa</p>
+  </div>
+
+  <div class="sub-menu">
+
+    <div
+      routerLink="/admin/hang-hoa"
+      routerLinkActive="active">
+
+      🏷️ Danh sách hàng hóa
+
+    </div>
+
+    <div
+      routerLink="/admin/nha-cung-cap"
+      routerLinkActive="active">
+
+      🏢 Nhà cung cấp
+
+    </div>
+
+    <div
+      routerLink="/admin/dat-hang"
+      routerLinkActive="active">
+
+      🚚 Đặt Hàng
+      
+    </div>
+
+    <div
+      routerLink="/admin/kho-hang"
+      routerLinkActive="active">
+
+      🗃️ Kho Hàng
+      
+    </div>
+    
+    <div
+      routerLink="/admin/don-hang"
+      routerLinkActive="active">
+      🛒 Danh sách đơn hàng
+
+    </div>
+
+    <div routerLink="/admin/thanh-toan" routerLinkActive="active">
+      💸 Thanh toán
+    </div>
+
+  </div>
+
+</div>
+  <!-- 🔥 PHIẾU GỬI (CÓ SUB MENU) -->
+  <div class="menu-item has-sub">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <span>📄</span>
+      <p style="margin: 0;">Phiếu gửi</p>
+    </div>
+
+    <div class="sub-menu">
+
+      <div routerLink="/admin/cage" routerLinkActive="active">
+        🏠 Xem chuồng
+      </div>
+
+      <div routerLink="/admin/combo" routerLinkActive="active">
+        🎁 Combo gửi
+      </div>
+
+      <div routerLink="/admin/dat-lich" routerLinkActive="active">
+        📅 Quản lý đặt lịch
+      </div>
+
+      <div routerLink="/admin/phieu-gui" routerLinkActive="active">
+        📋 Danh sách
+      </div>
+
+      <div routerLink="/admin/phieu-kham" routerLinkActive="active">
+       🩺 Khám sức khỏe
+      </div>
+
+      <div routerLink="/admin/camera" routerLinkActive="active">
+        📷 Camera AI
+      </div>
+
+      <div routerLink="/admin/action-pet" routerLinkActive="active">
+        🐾 Giám sát hành vi
+      </div>
+
+    </div>
+  </div>
+
+</div>

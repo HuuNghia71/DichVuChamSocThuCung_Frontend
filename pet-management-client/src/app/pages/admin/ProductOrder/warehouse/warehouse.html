@@ -1,0 +1,120 @@
+<!-- 1. THÊM ĐIỀU KIỆN && !showExport ĐỂ ẨN DANH SÁCH CHÍNH KHI MỞ XUẤT KHO -->
+<div class="step-wrapper mt-4" *ngIf="!showImport && !showExport">
+  
+  <div class="top-bar">
+    <h3 style="color: #3a8cd6; margin: 0;">🏭 Quản lý Kho Hàng</h3>
+    
+    <div class="actions">
+      <!-- Sửa lại [(ngModel)] thành [ngModel] để gọi cdr.detectChanges() mượt hơn -->
+      <input type="text" class="search-input" placeholder="🔍 Tìm tên hàng, NCC..." 
+             [ngModel]="keyword" (ngModelChange)="keyword = $event; cdr.detectChanges()">
+      
+      <!-- Thêm nút Làm mới -->
+      <button type="button" class="btn-import" style="background: #64748b;" (click)="resetFilter()">Làm mới</button>
+      
+      <button type="button" class="btn-export" (click)="onExport()">📤 Xuất kho</button>
+      <button type="button" class="btn-import" (click)="onImport()">📥 Nhập kho</button>
+    </div>
+  </div>
+
+  <!-- 👉 THÊM: THANH BỘ LỌC DỮ LIỆU TỒN KHO -->
+  <div class="filter-section">
+    
+    <div class="filter-group">
+      <label>Nhà cung cấp:</label>
+      <select [ngModel]="maNhaCungCap" (ngModelChange)="maNhaCungCap = $event; loadData()">
+        <option value="">Tất cả NCC</option>
+        <option *ngFor="let ncc of nhaCungCaps" [value]="ncc.maNhaCungCap">
+          {{ ncc.tenNhaCungCap }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Lọc loại hàng sẽ xử lý nội bộ ở Frontend qua biến filteredKhoHangs -->
+    <div class="filter-group">
+      <label>Loại hàng:</label>
+      <!-- Khi chọn, sẽ gọi loadData() để API Backend lọc thật -->
+      <select [ngModel]="maLoaiHang" (ngModelChange)="maLoaiHang = $event; loadData()">
+        <option value="">Tất cả các loại</option>
+        <option *ngFor="let loai of loaiHangs" [value]="loai.maLoai">
+          {{ loai.tenLoai }}
+        </option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label>Trạng thái tồn:</label>
+      <select [ngModel]="trangThai" (ngModelChange)="trangThai = $event; loadData()">
+        <option [ngValue]="-1">Tất cả trạng thái</option>
+        <option [ngValue]="0">Đang bán</option>
+        <option [ngValue]="1">Ngưng bán</option>
+        <option [ngValue]="2">Sắp hết hàng</option>
+        <option [ngValue]="3">Hết hàng</option>
+      </select>
+    </div>
+  </div>
+  
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 70px;">Hình ảnh</th>
+          <th>Sản phẩm</th>
+          <th>Loại hàng</th>
+          <th>gia ban</th>
+          <th>Nhà cung cấp</th>
+          <th>Tồn nguyên</th>
+          <th>Tồn lẻ</th>
+          <th>Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of filteredKhoHangs">
+          <td>
+            <img [src]="getImage(p.hinhAnh)" alt="Ảnh sản phẩm" class="product-img" />
+          </td>
+          <td style="text-align: left;">
+            <b>{{ p.tenHang }}</b> <br>
+            <small style="color: #888;">{{ p.donVi }} ( {{ p.khoiLuongTinh }} {{ p.donViKhoiLuongTinh }} )</small>
+          </td>
+          <td>{{ p.loaiHang || '---' }}</td>
+          <td>{{ p.giaBan }}</td>
+          <td>{{ p.tenNhaCungCap }}</td>
+          <td>{{ p.soLuongNguyenTon }}</td>    
+          <td>{{ p.khoiLuongTinhTon }}</td>
+          <td>
+            <span
+              class="status-badge"
+              [ngClass]="{
+                'status-0': p.trangThai === 0,
+                'status-1': p.trangThai === 1,
+                'status-2': p.trangThai === 2,
+                'status-3': p.trangThai === 3
+              }">
+              {{ p.trangThai === 0 ? '🟢 Đang bán' : 
+                 p.trangThai === 1 ? '⚫ Ngưng bán' : 
+                 p.trangThai === 2 ? '🟠 Sắp hết' : '🔴 Hết hàng' }}
+            </span>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredKhoHangs.length === 0">
+          <td colspan="7" class="no-data">Không tìm thấy mặt hàng nào trong kho.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- COMPONENT NHẬP KHO -->
+<app-warehouse-import 
+  *ngIf="showImport" 
+  (onClose)="closeImport()">
+</app-warehouse-import>
+
+<!-- COMPONENT XUẤT KHO (MỚI THÊM) -->
+<app-warehouse-export 
+  *ngIf="showExport" 
+  (onClose)="closeExport()">
+</app-warehouse-export>

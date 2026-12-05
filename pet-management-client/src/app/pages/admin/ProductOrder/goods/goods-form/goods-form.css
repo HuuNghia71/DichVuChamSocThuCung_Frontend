@@ -1,0 +1,388 @@
+/* ===== OVERLAY ===== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.15);
+    backdrop-filter: blur(2px);
+    z-index: 998;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  /* ===== DRAWER (Nới rộng ra một chút để form Hàng hóa không bị chật) ===== */
+  /* Ghi đè Drawer cũ để có hiệu ứng phình to */
+.drawer {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 420px; 
+  max-height: 95vh;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(to bottom, #f8fbff, #eef6ff);
+  box-shadow: 8px 8px 20px rgba(0,0,0,0.2);
+  z-index: 999;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Hiệu ứng mở rộng mượt */
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-expanded {
+  width: 780px; /* Phình to ra thêm 360px cho camera */
+}
+
+.drawer-layout {
+  display: flex;
+  gap: 20px;
+  height: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+.form-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+.form-pane::-webkit-scrollbar { width: 6px; }
+.form-pane::-webkit-scrollbar-thumb { background: #4fa3e3; border-radius: 10px; }
+
+/* ================= PANEL CAMERA DROIDCAM ================= */
+.camera-pane {
+  width: 320px;
+  border-right: 2px dashed #dbe9f6;
+  padding-right: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-title {
+  color: #3a8cd6;
+  margin-top: 0;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.connection-form {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.connection-form input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.btn-connect, .btn-disconnect {
+  border: none;
+  border-radius: 8px;
+  color: white;
+  padding: 0 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.btn-connect { background: #28c76f; }
+.btn-disconnect { background: #ff4d4f; }
+
+.video-section {
+  flex: 1;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+}
+
+.live-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  color: white;
+  text-align: center;
+  font-size: 13px;
+  padding: 20px;
+}
+
+/* ================= NÚT BẤM KÍCH HOẠT BÊN TRONG Ô INPUT ================= */
+.barcode-input-group {
+  display: flex;
+  position: relative;
+}
+
+.barcode-input-group input {
+  width: 100%;
+  padding-right: 40px; 
+}
+
+.btn-scan {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: #eef6ff;
+  color: #3a8cd6;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-scan:hover { background: #3a8cd6; color: white; }
+
+/* ... (Phần CSS cũ của label, input, button lưu/đóng giữ nguyên nhé) ... */
+  
+  /* ===== ANIMATION ===== */
+  @keyframes fadeIn {
+    from { opacity: 0 }
+    to { opacity: 1 }
+  }
+  
+  @keyframes popupRight {
+    from {
+      right: -300px;
+      opacity: 0;
+      transform: translateY(-50%) scale(0.9);
+    }
+    to {
+      right: 20px;
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+  }
+  
+  /* ===== TITLE ===== */
+  .drawer h2 {
+    text-align: center;
+    color: #3a8cd6;
+    margin-bottom: 10px;
+    font-size: 20px;
+    min-height: 0;
+  }
+  
+  /* ===== FORM STRUCTURE ===== */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    min-height: 0;
+  }
+  
+  .form-row {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1; /* Chia đều cột */
+  }
+  
+  .full-width {
+    flex: 100% !important;
+  }
+  
+  .form-group label {
+    font-size: 13px;
+    color: #555;
+    font-weight: 600;
+  }
+  
+  .text-danger {
+    color: red;
+  }
+  
+  /* ===== INPUTS & SELECTS ===== */
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    background: #ffffff;
+    box-shadow:
+        inset 2px 2px 5px rgba(0,0,0,0.1),
+        inset -2px -2px 5px rgba(255,255,255,0.7);
+    transition: 0.2s;
+  }
+  
+  .form-group textarea {
+    min-height: 70px;
+    resize: none;
+  }
+  
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    box-shadow:
+        0 0 0 2px #4fa3e3,
+        inset 2px 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  /* Xóa mũi tên tăng giảm số ở input number */
+  input[type=number]::-webkit-inner-spin-button, 
+  input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+  }
+  
+  /* ===== UPLOAD ẢNH ===== */
+  .image-upload-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .image-preview {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+  }
+  
+  .upload-btn {
+    position: relative;
+    overflow: hidden;
+    background: #f1faff;
+    color: #3a8cd6;
+    border: 1px dashed #3a8cd6;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .upload-btn:hover {
+    background: #e2f2ff;
+  }
+  
+  .upload-btn input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  
+  /* ===== BUTTON ===== */
+  .actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+  }
+  
+  .actions button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.25s;
+  }
+  
+  .save {
+    background: linear-gradient(145deg, #4fa3e3, #3a8cd6);
+    color: white;
+  }
+  
+  .save:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  
+  .cancel {
+    background: linear-gradient(145deg, #ff5f5f, #e04848);
+    color: white;
+  }
+  
+  .actions button:not(:disabled):hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+  
+  /* ===== SCROLLBAR ===== */
+  .drawer::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .drawer::-webkit-scrollbar-thumb {
+    background: #4fa3e3;
+    border-radius: 10px;
+  }
+
+  /* ===== FORM STRUCTURE ===== */
+.form-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Cố định panel, không cho cuộn toàn bộ nữa */
+  padding-right: 5px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Ép form chiếm hết chiều cao còn lại của panel */
+  overflow: hidden; /* Khóa chiều cao form */
+}
+
+/* Khu vực nhập liệu có thanh cuộn riêng */
+.form-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto; 
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 5px;
+  padding-bottom: 10px; /* Thêm chút khoảng trống ở đáy */
+}
+
+/* Chuyển style thanh cuộn vào form-body */
+.form-body::-webkit-scrollbar { width: 6px; }
+.form-body::-webkit-scrollbar-thumb { background: #4fa3e3; border-radius: 10px; }
+
+/* ===== BUTTON ===== */
+.actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 15px;
+  margin-top: 5px;
+  border-top: 1px dashed #c5e1f5; /* Thêm đường viền mờ ngăn cách phần cuộn và nút */
+  flex-shrink: 0; /* Đảm bảo nút không bị bóp méo khi form quá dài */
+}
+
+.actions button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+}
+/* (Giữ nguyên các class .save, .cancel, .save:disabled, .actions button:hover cũ của bạn) */

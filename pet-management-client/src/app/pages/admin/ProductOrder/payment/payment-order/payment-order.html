@@ -1,0 +1,169 @@
+<div class="overlay" (click)="close()"></div>
+
+<div class="modal-container">
+  
+  <!-- HEADER -->
+  <div class="modal-header">
+    <h2 *ngIf="step === 1">🛒 Chọn Đơn Hàng Cần Thanh Toán</h2>
+    <h2 *ngIf="step === 2">💳 Chi tiết & Thanh toán (Đơn #{{ selectedOrder?.maDonHang }})</h2>
+    <button class="close-btn" (click)="close()">×</button>
+  </div>
+
+  <div class="modal-body">
+    
+    <!-- ==================== BƯỚC 1: DANH SÁCH ĐƠN HÀNG ==================== -->
+    <div *ngIf="step === 1" class="step-1">
+      
+      <div class="search-bar">
+        <input type="text" placeholder="🔍 Nhập mã đơn, tên hoặc SĐT người nhận..." 
+               [(ngModel)]="keywordOrder" (ngModelChange)="searchOrder()">
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Mã Đơn</th>
+              <th>Khách Hàng</th>
+              <th>SĐT</th>
+              <th>Tổng Tiền</th>
+              <th>Trạng Thái</th>
+              <th>Hành Động</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="isLoadingOrders">
+              <td colspan="6" class="text-center">⏳ Đang tải dữ liệu...</td>
+            </tr>
+            <tr *ngFor="let order of filteredOrders">
+              <td><b>#{{ order.maDonHang }}</b></td>
+              <td>{{ order.tenNguoiNhan || 'Khách vãng lai' }}</td>
+              <td>{{ order.soDienThoaiNguoiNhan || '-' }}</td>
+              <td class="money">{{ order.tongTien | number }} đ</td>
+              <td>
+                <span class="badge">{{ getStatusName(order.trangThai) }}</span>
+              </td>
+              <td>
+                <button class="btn-select" (click)="selectOrder(order)">✅ Chọn thanh toán</button>
+              </td>
+            </tr>
+            <tr *ngIf="!isLoadingOrders && filteredOrders.length === 0">
+              <td colspan="6" class="text-center text-muted">Không có đơn hàng nào cần thanh toán.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== BƯỚC 2: CHI TIẾT & THANH TOÁN ==================== -->
+    <div *ngIf="step === 2" class="step-2">
+      
+      <div class="grid-layout">
+        <!-- CỘT TRÁI: CHI TIẾT ĐƠN HÀNG -->
+        <div class="left-col panel">
+          <h3>📦 Danh sách hàng hóa</h3>
+          <div class="product-list">
+            <div class="product-item" *ngFor="let item of selectedOrder?.chiTiet">
+              <div class="prod-info">
+                <span class="prod-name">{{ item.tenHang }}</span>
+                <span class="prod-qty">x{{ item.soLuong }}</span>
+              </div>
+              <div class="prod-price">{{ (item.donGia || 0) * (item.soLuong || 0) | number }} đ</div>
+            </div>
+          </div>
+          <div class="total-row">
+            <span>Tổng cộng:</span>
+            <span class="money text-lg">{{ selectedOrder?.tongTien | number }} đ</span>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: KHÁCH HÀNG & FORM THANH TOÁN -->
+        <div class="right-col panel">
+          
+          <!-- TÌM KHÁCH HÀNG -->
+          <h3>👥 Thông tin khách hàng</h3>
+          
+          <div *ngIf="!selectedCustomer" class="customer-search-box">
+            <div class="search-flex">
+              <input type="text" placeholder="Nhập tên hoặc số điện thoại..." 
+                     [(ngModel)]="customerKeyword" (keyup.enter)="searchCustomer()">
+              <button class="btn-search" (click)="searchCustomer()">Tìm</button>
+            </div>
+            
+            <!-- Kết quả tìm kiếm dropdown -->
+            <div class="search-results" *ngIf="customerResults.length > 0">
+              <div class="result-item" *ngFor="let cust of customerResults" (click)="selectCustomer(cust)">
+                <div><b>{{ cust.tenKhachHang }}</b> - {{ cust.soDienThoai }}</div>
+                <div class="tier-badge">Hạng: {{ cust.hangThanhVien || 'Bình thường' }}</div>
+              </div>
+            </div>
+            <div *ngIf="customerResults.length === 0 && customerKeyword && !isSearchingCustomer" class="no-result">
+              Không tìm thấy khách hàng.
+            </div>
+          </div>
+
+          <!-- Hiển thị khi đã chọn khách hàng -->
+          <div *ngIf="selectedCustomer" class="selected-customer-card">
+            <div class="cust-info">
+              <h4>{{ selectedCustomer.tenKhachHang }}</h4>
+              <p>📞 {{ selectedCustomer.soDienThoai }}</p>
+              <span class="tier-highlight">⭐ Hạng: {{ selectedCustomer.hangThanhVien || 'Bình thường' }}</span>
+            </div>
+            <button class="btn-clear" (click)="clearCustomer()" title="Chọn lại khách hàng">✕</button>
+          </div>
+
+          <hr class="divider">
+
+          <!-- FORM THANH TOÁN -->
+          <h3>💳 Thiết lập thanh toán</h3>
+          
+          <div class="form-group">
+            <label>Áp dụng Combo / Khuyến mãi</label>
+            
+            <!-- HIỂN THỊ DẠNG THẺ NỔI BẬT NẾU ĐÃ CÓ COMBO (Tự động từ hạng hoặc chọn tay) -->
+            <div *ngIf="selectedComboInfo" class="active-combo-card">
+              <div class="combo-details">
+                <span class="combo-icon">🎁</span>
+                <div>
+                  <strong>Mã: {{ selectedComboInfo.tenCombo }}</strong>
+                  <div class="combo-desc">
+                    Giảm {{ selectedComboInfo.triGia | number }}{{ selectedComboInfo.loaiCombo === 1 ? '%' : 'đ' }} vào tổng hóa đơn
+                  </div>
+                </div>
+              </div>
+              <button class="btn-change-combo" (click)="paymentForm.maCombo = -1">✕ Bỏ / Đổi</button>
+            </div>
+
+            <!-- NẾU CHƯA CÓ COMBO, HIỂN THỊ SELECT ĐỂ NGƯỜI DÙNG TỰ CHỌN -->
+            <select *ngIf="!selectedComboInfo" [(ngModel)]="paymentForm.maCombo">
+              <option [ngValue]="-1">-- Không áp dụng / Chọn combo --</option>
+              <option *ngFor="let c of combos" [ngValue]="c.maCombo">
+                {{ c.tenCombo }} (Giảm {{ c.triGia | number }}{{ c.loaiCombo === 1 ? '%' : 'đ' }})
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Phương thức thanh toán</label>
+            <select [(ngModel)]="paymentForm.phuongThucThanhToan">
+              <option [ngValue]="1">💵 Tiền mặt</option>
+              <option [ngValue]="2">💳 Chuyển khoản (VNPay/Momo)</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="modal-footer">
+    <button *ngIf="step === 2" class="btn-back" (click)="backToStep1()">⬅ Quay lại</button>
+    <div style="flex-grow: 1;"></div>
+    <button class="btn-cancel" (click)="close()">Hủy</button>
+    <button *ngIf="step === 2" class="btn-submit" (click)="submitPayment()">💰 Xác nhận Thanh Toán</button>
+  </div>
+
+</div>

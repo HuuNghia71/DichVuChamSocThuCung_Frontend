@@ -1,0 +1,105 @@
+<!-- OVERLAY -->
+<div class="overlay" (click)="close()"></div>
+
+<!-- PANEL KHÁCH (BÊN TRÁI) -->
+<app-listboarding-customer-form
+  (onSelect)="handleSelectCustomer($event)"
+  (onSelectPet)="selectPet($event)">
+</app-listboarding-customer-form>
+
+<!-- DRAWER (BÊN PHẢI) -->
+<div class="drawer">
+
+  <!-- HEADER -->
+  <div class="drawer-header">
+    <h3>
+        {{ appointmentData?.maDatLich ? '📥 Tạo phiếu gửi từ Lịch Hẹn #' + appointmentData?.maDatLich : '➕ Tạo phiếu gửi mới' }}
+    </h3>
+    <button class="close-btn" (click)="close()">×</button>
+  </div>
+
+  <!-- BODY -->
+  <div class="drawer-body">
+
+    <!-- KHÁCH -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Tên khách hàng *</label>
+        <input type="text" [(ngModel)]="form.tenKhachHang">
+      </div>
+
+      <div class="form-group">
+        <label>SĐT *</label>
+        <input type="text" [(ngModel)]="form.soDienThoai">
+      </div>
+    </div>
+
+    <!-- PET + CHUỒNG -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Tên thú cưng</label>
+        <input type="text" [(ngModel)]="form.tenThuCung">
+      </div>
+
+      <div class="form-group">
+        <label>Mã chuồng *</label>
+        <select [(ngModel)]="form.maChuong">
+          <option [value]="null" disabled>-- Chọn chuồng --</option>
+          <option *ngFor="let c of cages" [value]="c.maChuong">
+            {{ c.tenChuong }} ({{ c.kichCo }})
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <!-- NGÀY -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Ngày gửi *</label>
+        <input type="date" [(ngModel)]="form.ngayGui">
+      </div>
+
+      <div class="form-group">
+        <label>Ngày nhận *</label>
+        <input type="date" [(ngModel)]="form.ngayNhan">
+      </div>
+    </div>
+
+    <!-- COMBO -->
+    <div class="form-row">
+      <div class="form-group">
+        <label>Số chỗ sử dụng</label>
+        <input type="number" step="0.1" [(ngModel)]="form.soslotsudung">
+      </div>
+
+      <div class="form-group">
+        <label>Combo</label>
+        <select [(ngModel)]="form.maCombo">
+          <option [value]="null">-- Không dùng Combo --</option>
+          <option *ngFor="let cb of combos" [value]="cb.maCombo">
+            {{ cb.tenCombo }} - {{ cb.gia | number }}đ
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <!-- NOTE -->
+    <div class="form-group full-width">
+      <label>Ghi chú</label>
+      <textarea [(ngModel)]="form.ghiChu"></textarea>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="drawer-footer">
+    <button class="save" (click)="save()" [disabled]="isSaving">
+      {{ isSaving ? 'Đang lưu...' : 'Tạo phiếu gửi' }}
+    </button>
+
+    <button class="cancel" (click)="close()" [disabled]="isSaving">
+        Hủy
+    </button>
+  </div>
+
+</div>

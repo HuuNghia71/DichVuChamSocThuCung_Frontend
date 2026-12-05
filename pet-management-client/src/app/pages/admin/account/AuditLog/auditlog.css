@@ -1,0 +1,365 @@
+.auditlog {
+    padding: 20px;
+  }
+  
+  /* ================= HEADER ================= */
+  
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    background: white;
+  
+    padding: 15px 20px;
+  
+    border-radius: 20px;
+  
+    margin-bottom: 20px;
+  
+    box-shadow:
+      6px 6px 15px rgba(0,0,0,.1),
+      -5px -5px 15px rgba(255,255,255,.7);
+  
+    transition: .3s;
+  }
+  
+  .top-bar:hover{
+    box-shadow:
+      8px 8px 20px rgba(0,0,0,.12),
+      -5px -5px 15px rgba(255,255,255,.8);
+  }
+  
+  .actions{
+    display:flex;
+    align-items:flex-end;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  
+  /* ================= SEARCH ================= */
+  
+  .search-box{
+    display:flex;
+    align-items:center;
+  
+    background:white;
+  
+    border-radius:14px;
+  
+    overflow:hidden;
+  
+    height:42px;
+  
+    box-shadow:
+      inset 2px 2px 6px rgba(0,0,0,.1);
+  }
+  
+  .search-box input{
+  
+    border:none;
+  
+    outline:none;
+  
+    padding:0 14px;
+  
+    width:220px;
+  
+    height:100%;
+  
+    background:transparent;
+  
+    transition:.3s;
+  }
+  
+  .search-box input:focus{
+    width:320px;
+  }
+  
+  /* ================= DATE ================= */
+  
+  .date-box{
+  
+    display:flex;
+  
+    flex-direction:column;
+  
+    gap:4px;
+  
+  }
+  
+  .date-box label{
+  
+    font-size:12px;
+  
+    color:#666;
+  
+    font-weight:600;
+  
+  }
+  
+  .date-box input{
+  
+    height:42px;
+  
+    border:none;
+  
+    outline:none;
+  
+    padding:0 12px;
+  
+    border-radius:12px;
+  
+    background:white;
+  
+    box-shadow:
+      inset 2px 2px 6px rgba(0,0,0,.1);
+  
+  }
+  
+  /* ================= BUTTON ================= */
+  
+  .btn-filter,
+  .btn-refresh{
+  
+    border:none;
+  
+    cursor:pointer;
+  
+    color:white;
+  
+    padding:10px 18px;
+  
+    border-radius:12px;
+  
+    transition:.25s;
+  
+  }
+  
+  .btn-filter{
+  
+    background:
+      linear-gradient(
+        145deg,
+        #4fa3e3,
+        #3a8cd6
+      );
+  
+  }
+  
+  .btn-refresh{
+  
+    background:
+      linear-gradient(
+        145deg,
+        #5cb85c,
+        #43a047
+      );
+  
+  }
+  
+  .btn-filter:hover,
+  .btn-refresh:hover{
+  
+    transform:translateY(-3px);
+  
+    box-shadow:
+      0 8px 18px rgba(0,0,0,.18);
+  
+  }
+  
+  .btn-filter:active,
+  .btn-refresh:active{
+  
+    transform:translateY(0);
+  
+  }
+  
+  /* ================= TABLE ================= */
+  
+  .table-container{
+  
+    background:white;
+  
+    border-radius:20px;
+  
+    overflow:hidden;
+  
+    box-shadow:
+      8px 8px 20px rgba(0,0,0,.1),
+      -5px -5px 15px rgba(255,255,255,.7);
+  
+  }
+  
+  table{
+  
+    width:100%;
+  
+    border-collapse:collapse;
+  
+  }
+  
+  thead{
+  
+    background:#f2f8ff;
+  
+  }
+  
+  th,
+  td{
+  
+    padding:12px;
+  
+    text-align:center;
+  
+    vertical-align:middle;
+  
+  }
+  
+  th{
+  
+    font-weight:600;
+  
+  }
+  
+  tbody tr{
+  
+    transition:.25s;
+  
+  }
+  
+  tbody tr:hover{
+  
+    background:#f9f9f9;
+  
+    transform:scale(1.005);
+  
+  }
+  
+  /* ================= BADGE ================= */
+  
+  .status-badge{
+  
+    display:inline-block;
+  
+    min-width:90px;
+  
+    padding:6px 14px;
+  
+    border-radius:20px;
+  
+    font-size:13px;
+  
+    font-weight:600;
+  
+  }
+  
+  /* Đăng nhập */
+  
+  .login{
+  
+    background:#d4edda;
+  
+    color:#155724;
+  
+  }
+  
+  /* Đăng xuất */
+  
+  .logout{
+  
+    background:#fff3cd;
+  
+    color:#856404;
+  
+  }
+  
+  /* Thêm */
+  
+  .create{
+  
+    background:#d1ecf1;
+  
+    color:#0c5460;
+  
+  }
+  
+  /* Cập nhật */
+  
+  .update{
+  
+    background:#e2e3ff;
+  
+    color:#3f51b5;
+  
+  }
+  
+  /* Xóa */
+  
+  .delete{
+  
+    background:#f8d7da;
+  
+    color:#721c24;
+  
+  }
+  
+  /* Mặc định */
+  
+  .default{
+  
+    background:#eeeeee;
+  
+    color:#555;
+  
+  }
+  
+  /* ================= EMPTY ================= */
+  
+  tbody td[colspan]{
+  
+    padding:30px;
+  
+    color:#999;
+  
+    font-style:italic;
+  
+  }
+  
+  /* ================= RESPONSIVE ================= */
+  
+  @media(max-width:1200px){
+  
+    .top-bar{
+  
+      flex-direction:column;
+  
+      align-items:flex-start;
+  
+      gap:20px;
+  
+    }
+  
+    .actions{
+  
+      width:100%;
+  
+    }
+  
+  }
+  
+  @media(max-width:900px){
+  
+    .table-container{
+  
+      overflow:auto;
+  
+    }
+  
+    table{
+  
+      min-width:1000px;
+  
+    }
+  
+  }

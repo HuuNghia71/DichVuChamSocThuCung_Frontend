@@ -1,0 +1,34 @@
+<header class="header">
+
+  <!-- LOGO -->
+  <div class="logo">
+    <img src="assets/anhlem1.png" />
+    <div class="logo-text">
+      <span>Mỹ Lem</span>
+      <span>PetService</span>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div class="menu">
+    <span>Thông tin mới</span>
+    <span>Tài khoản</span>
+    <span>Phiếu gửi</span>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <span class="icon">🔔</span>
+    <span class="icon">⚙️</span>
+    <div class="avatar-container" style="position: relative;">
+      <img class="avatar" src="assets/nhanviendethuong.jpg" (click)="toggleDropdown()" />
+      
+      <div class="dropdown-menu" *ngIf="showDropdown">
+        <button (click)="logout()">
+          <span class="logout-icon">🚪</span> Đăng xuất
+        </button>
+      </div>
+    </div>
+  </div>
+
+</header>

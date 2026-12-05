@@ -1,0 +1,428 @@
+.supplier {
+    padding: 20px;
+  }
+  
+  /* =========================
+     TOP BAR
+  ========================= */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  
+    background: white;
+    padding: 15px 20px;
+    border-radius: 20px;
+  
+    box-shadow:
+      6px 6px 15px rgba(0,0,0,0.1),
+      -5px -5px 15px rgba(255,255,255,0.7);
+  }
+  
+  .top-bar h2 {
+    margin: 0;
+    font-weight: 600;
+    color: #3a8cd6;
+  }
+  
+  /* =========================
+     ACTIONS
+  ========================= */
+  
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .actions input,
+  .actions select {
+    height: 40px;
+    padding: 0 14px;
+  
+    border-radius: 12px;
+    border: none;
+    outline: none;
+  
+    font-size: 14px;
+  
+    background: #f5f7fa;
+  
+    box-shadow:
+      inset 2px 2px 5px rgba(0,0,0,0.1);
+  
+    transition: .25s;
+  }
+  
+  .actions input {
+    width: 280px;
+  }
+  
+  .actions input:focus,
+  .actions select:focus {
+  
+    background: white;
+  
+    box-shadow:
+      inset 1px 1px 3px rgba(0,0,0,.1),
+      0 0 0 2px rgba(58,140,214,.2);
+  
+  }
+  
+  .actions button {
+  
+    height: 40px;
+    padding: 0 16px;
+  
+    border-radius: 12px;
+    border: none;
+  
+    background: linear-gradient(145deg,#4fa3e3,#3a8cd6);
+  
+    color: white;
+  
+    font-weight: 600;
+  
+    cursor: pointer;
+  
+    transition: .25s;
+  
+  }
+  
+  .actions button:hover {
+  
+    transform: translateY(-2px) scale(1.05);
+  
+    box-shadow: 0 6px 14px rgba(0,0,0,.2);
+  
+  }
+  
+  /* =========================
+     TABLE
+  ========================= */
+  
+  .table-container {
+  
+    background: white;
+  
+    border-radius: 20px;
+  
+    overflow-x: auto;
+  
+    box-shadow:
+      8px 8px 20px rgba(0,0,0,.1),
+      -5px -5px 15px rgba(255,255,255,.7);
+  
+  }
+  
+  table {
+  
+    width: 100%;
+  
+    border-collapse: collapse;
+  
+  }
+  
+  thead {
+  
+    background: #f1faff;
+  
+  }
+  
+  th,
+  td {
+  
+    padding: 13px;
+  
+    text-align: center;
+  
+  }
+  
+  th {
+  
+    color: #3a8cd6;
+  
+    font-weight: 600;
+  
+  }
+  
+  tbody tr {
+  
+    transition: .2s;
+  
+  }
+  
+  tbody tr:hover {
+  
+    background: #f9f9f9;
+  
+    transform: scale(1.01);
+  
+  }
+  
+  /* =========================
+     BUTTON
+  ========================= */
+  
+  td button {
+  
+    margin: 0 5px;
+  
+    border: none;
+  
+    background: transparent;
+  
+    cursor: pointer;
+  
+    font-size: 17px;
+  
+    transition: .2s;
+  
+  }
+  
+  td button:hover {
+  
+    transform: scale(1.25);
+  
+  }
+  
+  /* =========================
+     STATUS
+  ========================= */
+  
+  .status-badge {
+  
+    padding: 6px 12px;
+  
+    border-radius: 12px;
+  
+    font-size: 12px;
+  
+    font-weight: bold;
+  
+  }
+  
+  .status-active {
+  
+    background: #d4edda;
+  
+    color: #155724;
+  
+  }
+  
+  .status-inactive {
+  
+    background: #ffd6d6;
+  
+    color: #b30000;
+  
+  }
+  
+  /* =========================
+     MONEY
+  ========================= */
+  
+  .money {
+  
+    font-weight: bold;
+  
+    color: #ff7b00;
+  
+  }
+  
+  /* =========================
+     DETAIL
+  ========================= */
+  
+  .detail-expand {
+  
+    padding: 20px;
+  
+    background: linear-gradient(145deg,#f8fbff,#eef5fb);
+  
+    border-radius: 18px;
+  
+    margin-top: 10px;
+  
+    display: grid;
+  
+    grid-template-columns: repeat(2,1fr);
+  
+    gap: 20px;
+  
+    box-shadow:
+      6px 6px 15px rgba(0,0,0,.08),
+      -4px -4px 10px rgba(255,255,255,.8);
+  
+  }
+  
+  .section {
+  
+    background: white;
+  
+    padding: 18px;
+
+    grid-column: span 2;
+  
+    border-radius: 15px;
+  
+    box-shadow:
+      inset 2px 2px 5px rgba(0,0,0,.05),
+      inset -2px -2px 5px rgba(255,255,255,.8);
+  
+  }
+  
+  .section h4 {
+  
+    margin-bottom: 12px;
+  
+    color: #3a8cd6;
+  
+    border-bottom: 1px solid #eee;
+  
+    padding-bottom: 6px;
+  
+  }
+  
+  .section div {
+  
+    margin-bottom: 10px;
+  
+    line-height: 1.6;
+  
+  }
+
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px 40px;
+}
+
+.info-grid div{
+    margin:0;
+    line-height:1.8;
+}
+
+.info-grid b{
+    color:#3a8cd6;
+}
+  
+  /* =========================
+     EMPTY
+  ========================= */
+  
+  .no-data {
+  
+    padding: 25px;
+  
+    text-align: center;
+  
+    color: #999;
+  
+    font-style: italic;
+  
+  }
+  
+  /* =========================
+     SCROLLBAR
+  ========================= */
+  
+  .table-container::-webkit-scrollbar {
+  
+    height: 6px;
+  
+  }
+  
+  .table-container::-webkit-scrollbar-thumb {
+  
+    background: #4fa3e3;
+  
+    border-radius: 20px;
+  
+  }
+
+  .btn-action{
+    border:none;
+    background:transparent;
+    cursor:pointer;
+    font-size:18px;
+    transition:.25s;
+}
+
+.btn-action:hover{
+    transform:scale(1.2); 
+}
+
+.product-img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover; /* Giúp ảnh không bị méo khi co giãn */
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.no-img {
+  font-size: 12px;
+  color: #999;
+  font-style: italic;
+}
+  
+  /* =========================
+     RESPONSIVE
+  ========================= */
+  
+  @media (max-width:900px) {
+  
+    .top-bar {
+  
+      flex-direction: column;
+  
+      align-items: stretch;
+  
+      gap: 15px;
+  
+    }
+  
+    .actions {
+  
+      width: 100%;
+  
+    }
+  
+    .actions input {
+  
+      width: 100%;
+  
+    }
+  
+    .detail-expand {
+  
+      grid-template-columns: 1fr;
+  
+    }
+
+    .product-table{
+      width:100%;
+      margin-top:15px;
+      border-collapse:collapse;
+  }
+  
+  .product-table th{
+      background:#eef8ff;
+      color:#3a8cd6;
+  }
+  
+  .product-table th,
+  .product-table td{
+      padding:10px;
+      border-bottom:1px solid #eee;
+      text-align:center;
+  }
+  
+  .product-table tbody tr:hover{
+      background:#f7fbff;
+  }
+  
+  } 

@@ -1,0 +1,73 @@
+/* Thiết lập font và nền chung */
+body {
+    background-color: #f9f9ff;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Chuẩn hoá Icon Material của Google */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+}
+
+/* Các lớp tuỳ chỉnh hiệu ứng đổ bóng cho Thẻ (Card) */
+.soft-shadow {
+    box-shadow: 0 10px 30px -5px rgba(125, 211, 252, 0.1);
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    border-color: #006686;
+    box-shadow: 0 20px 40px -10px rgba(125, 211, 252, 0.2);
+}
+
+.product-card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(125, 211, 252, 0.1), 0 10px 10px -5px rgba(125, 211, 252, 0.04);
+    border-color: #006686;
+}
+
+/* Hiệu ứng nhấn nhả nút mượt mà (Squish) */
+.btn-squish {
+    transition: transform 0.1s ease-out;
+}
+.btn-squish:active {
+    transform: scale(0.95);
+}
+
+/* Tuỳ chỉnh thanh cuộn trình duyệt mượt mà theo style của Tailwind */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f0f3ff;
+}
+::-webkit-scrollbar-thumb {
+    background: #c0e8ff;
+    border-radius: 10px;
+}
+/* Hiệu ứng làm mịn Modal & Backdrop */
+.backdrop-blur-md {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Custom riêng thanh cuộn bên trong Modal */
+.overflow-y-auto::-webkit-scrollbar {
+    width: 6px;
+}
+.overflow-y-auto::-webkit-scrollbar-track {
+    background: transparent;
+}
+.overflow-y-auto::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 99px;
+}
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+

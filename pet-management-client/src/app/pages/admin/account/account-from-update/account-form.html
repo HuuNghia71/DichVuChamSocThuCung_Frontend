@@ -1,0 +1,334 @@
+<div class="overlay" (click)="close()"></div>
+
+<!-- =========================================
+                DRAWER
+========================================= -->
+
+<div class="drawer">
+
+  <!-- ================= UPDATE ================= -->
+
+  <ng-container *ngIf="isEdit">
+
+    <h2>✏️ Cập nhật tài khoản</h2>
+
+    <form
+      [formGroup]="accountForm"
+      (ngSubmit)="saveUpdate()">
+
+      <div class="form-group">
+        <label>Tên đăng nhập</label>
+        <input
+          readonly
+          formControlName="tenDangNhap">
+      </div>
+
+      <div class="form-group">
+        <label>Quyền</label>
+
+        <select formControlName="maQuyen">
+          <option value="Q001">Admin</option>
+          <option value="Q002">Nhân viên</option>
+          <option value="Q003">Khách hàng</option>
+        </select>
+
+      </div>
+
+      <div class="form-group">
+        <label>Trạng thái</label>
+
+        <select formControlName="trangThai">
+          <option [ngValue]="true">
+            Hoạt động
+          </option>
+
+          <option [ngValue]="false">
+            Khóa
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="actions">
+
+        <button
+          type="submit"
+          class="save">
+
+          Cập nhật
+
+        </button>
+
+        <button
+          type="button"
+          class="cancel"
+          (click)="close()">
+
+          Đóng
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </ng-container>
+
+  <!-- ================= CREATE ================= -->
+
+  <ng-container *ngIf="!isEdit">
+
+    <h2>➕ Tạo tài khoản</h2>
+
+    <!-- Loại tài khoản -->
+
+    <div class="form-group">
+
+      <label>Loại tài khoản</label>
+
+      <select [(ngModel)]="accountType">
+
+        <option value="customer">
+          Khách hàng
+        </option>
+
+        <option value="employee">
+          Nhân viên
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- ================= Tìm người dùng ================= -->
+
+    <div class="customer-panel">
+
+      <h3>🔍 Tìm người dùng</h3>
+
+      <div class="search-box">
+
+        <input
+          [(ngModel)]="keyword"
+          (input)="searchUser()"
+          (keyup.enter)="searchUser()"
+          placeholder="Nhập số điện thoại">
+
+        <button
+          type="button"
+          (click)="searchUser()">
+
+          🔍
+
+        </button>
+
+      </div>
+
+      <!-- Danh sách -->
+
+      <div
+        class="list"
+        *ngIf="searchResult.length">
+
+        <div
+          class="item"
+          *ngFor="let item of searchResult"
+          [class.active]="selectedUser?.id===item.id"
+          (click)="selectUser(item)">
+
+          <div>
+
+            <b>{{ item.ten }}</b>
+
+            <div>{{ item.soDienThoai }}</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Không tìm thấy -->
+
+      <div
+        class="empty-user"
+        *ngIf="keyword && searchResult.length==0">
+
+        Không tìm thấy người dùng
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>
+
+<!-- =====================================================
+                POPUP TẠO TÀI KHOẢN
+====================================================== -->
+
+<div
+  class="account-popup-overlay"
+  *ngIf="selectedUser">
+
+  <div class="account-popup">
+
+    <!-- Đóng popup -->
+
+    <button
+      type="button"
+      class="popup-close"
+      (click)="closePopup()">
+
+      ✕
+
+    </button>
+
+    <h3>
+
+      👤 Người được chọn
+
+    </h3>
+
+    <!-- Người dùng -->
+
+    <div class="selected-user">
+
+      <b>{{ selectedUser.ten }}</b>
+
+      <div>{{ selectedUser.soDienThoai }}</div>
+
+    </div>
+
+    <!-- Username -->
+
+    <div class="form-group">
+
+      <label>Tên đăng nhập</label>
+
+      <input
+        [(ngModel)]="username">
+
+    </div>
+
+    <!-- Cách tạo -->
+
+    <div class="form-group">
+
+      <label>Cách tạo</label>
+
+      <select
+        [(ngModel)]="createMode">
+
+        <option value="store">
+
+          Tạo tại quán
+
+        </option>
+
+        <option value="email">
+
+          Gửi link Email
+
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- PASSWORD -->
+
+    <ng-container *ngIf="createMode === 'store'">
+
+      <div class="form-group">
+
+        <label>Mật khẩu</label>
+
+        <input
+          type="password"
+          readonly
+          autocomplete="off"
+          [(ngModel)]="password"
+          (click)="openPasswordKeyboard()">
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Xác nhận mật khẩu</label>
+
+        <input
+          type="password"
+          readonly
+          autocomplete="off"
+          [(ngModel)]="confirmPassword"
+          (click)="openConfirmKeyboard()">
+
+      </div>
+
+    </ng-container>
+
+    <!-- EMAIL -->
+
+    <div
+      class="email-box"
+      *ngIf="createMode === 'email'">
+
+      📧 Hệ thống sẽ gửi email kích hoạt cho người dùng.
+
+    </div>
+
+    <!-- =======================
+          KEYBOARD
+    ======================== -->
+
+    <div
+      class="keyboard-container"
+      *ngIf="showKeyboard">
+
+      <div class="simple-keyboard"></div>
+
+      <div class="keyboard-actions">
+
+        <button
+          type="button"
+          class="close-keyboard"
+          (click)="closeKeyboard()">
+
+          Đóng bàn phím
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- BUTTON -->
+
+    <div class="actions">
+
+      <button
+        type="button"
+        class="save"
+        (click)="createAccount()">
+
+        Tạo tài khoản
+
+      </button>
+
+      <button
+        type="button"
+        class="cancel"
+        (click)="closePopup()">
+
+        Hủy
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

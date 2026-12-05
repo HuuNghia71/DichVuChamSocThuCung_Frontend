@@ -1,0 +1,306 @@
+/* ==========================================
+BỐ CỤC CHUNG
+========================================== */
+.mt-4 { margin-top: 1.5rem; padding: 0 20px; }
+
+.step-wrapper { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   TOP BAR ĐỒNG BỘ VỚI TRANG CHÍNH
+========================================== */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 20px;
+  box-shadow: 6px 6px 15px rgba(0,0,0,0.1), -5px -5px 15px rgba(255,255,255,0.7);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-input {
+  width: 300px;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: none;
+  background: #f5f7fa;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  transition: 0.25s;
+}
+
+.search-input:focus {
+  background: white;
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,.1), 0 0 0 2px rgba(58,140,214,.2);
+}
+
+/* ==========================================
+   BẢNG DỮ LIỆU CHUẨN NEUMORPHISM
+========================================== */
+.table-container {
+  background: white;
+  border-radius: 20px;
+  overflow-x: auto;
+  box-shadow: 8px 8px 20px rgba(0,0,0,.08), -5px -5px 15px rgba(255,255,255,.7);
+}
+
+table { width: 100%; border-collapse: collapse; }
+thead { background: #f1faff; }
+th, td { padding: 14px; text-align: center; font-size: 14px; vertical-align: middle; }
+th { color: #3a8cd6; font-weight: 600; }
+tbody tr { border-bottom: 1px solid #f0f4f8; transition: .2s; }
+tbody tr:hover { background: #fdfeff; transform: scale(1.005); }
+
+.no-data {
+  padding: 25px;
+  color: #999;
+  font-style: italic;
+}
+
+/* ==========================================
+   STATUS BADGE (TRẠNG THÁI)
+========================================== */
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-0 { background: #fff3cd; color: #856404; } /* Chờ khám (Vàng) */
+.status-1 { background: #d1ecf1; color: #0c5460; } 
+.status-2 { background: #d4edda; color: #155724; } /* Đã xong (Xanh lá) */
+.status-3 { background: #ffd6d6; color: #b30000; } 
+
+/* ==========================================
+   NÚT TRÊN TOP BAR
+========================================== */
+.actions button {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+  font-size: 14px;
+  color: white;
+}
+
+.actions button:hover { 
+  transform: translateY(-2px) scale(1.03); 
+}
+
+.actions .btn-import {
+  background: linear-gradient(145deg, #64748b, #475569);
+  box-shadow: 0 4px 10px rgba(100, 116, 139, 0.25);
+}
+
+.actions .btn-import:hover {
+  box-shadow: 0 6px 14px rgba(100, 116, 139, 0.4);
+}
+
+/* =========================
+   FILTER SECTION (BỘ LỌC)
+========================= */
+.filter-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 4px 4px 10px rgba(0,0,0,0.05), -4px -4px 10px rgba(255,255,255,0.8);
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.filter-group select {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: 0.2s;
+  min-width: 180px;
+}
+
+.filter-group select:focus {
+  background: white;
+  border-color: #3a8cd6;
+  box-shadow: 0 0 0 2px rgba(58,140,214,0.2);
+}
+
+/* ==========================================
+   NÚT HÀNH ĐỘNG DẠNG ICON THUẦN TÚY
+========================================== */
+.icon-btn {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  opacity: 0.85;
+}
+  
+.icon-btn:hover {
+  transform: scale(1.2);
+  opacity: 1;
+}
+
+/* =========================
+   STYLE CHO Ô CHỌN NGÀY
+========================= */
+.filter-group input[type="date"] {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-group input[type="date"]:focus {
+  background: white;
+  border-color: #3a8cd6;
+  box-shadow: 0 0 0 2px rgba(58,140,214,0.2);
+}
+
+.date-inputs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+  .search-input { width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .filter-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filter-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filter-group select {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   EXPANDABLE DETAIL ROW (DÒNG CHI TIẾT)
+========================================== */
+.row-active {
+    background: #f0f7ff !important;
+    border-left: 4px solid #3a8cd6;
+  }
+  
+  .detail-row td {
+    padding: 0 !important;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  
+  .detail-box {
+    background: #f8fafc;
+    padding: 16px 20px;
+    box-shadow: inset 0px 4px 6px rgba(0,0,0,0.02);
+    border-bottom: 1px solid #e2e8f0;
+    animation: slideDown 0.25s ease-out forwards;
+    overflow: hidden;
+  }
+  
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px dashed #cbd5e1;
+  }
+  
+  .detail-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+  }
+  
+  .d-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  
+  .d-val {
+    font-size: 14px;
+    color: #1e293b;
+  }
+  
+  /* Badge Tên Tài Khoản */
+  .account-badge {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+    width: fit-content;
+  }

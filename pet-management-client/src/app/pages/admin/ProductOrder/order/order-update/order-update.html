@@ -1,0 +1,49 @@
+<div class="overlay" (click)="close()"></div>
+
+<div class="drawer">
+  <h2>✏️ Cập nhật đơn hàng</h2>
+  
+  <!-- 👉 Đã xóa dấu ? ở order?.maDonHang và order?.tenNguoiNhan -->
+  <div style="text-align: center; color: #64748b; margin-top: -10px; margin-bottom: 15px; font-size: 14px;">
+    <b>#{{ order.maDonHang }}</b> - {{ order.tenNguoiNhan || 'Khách vãng lai' }}
+  </div>
+
+  <div class="form-group">
+    <label>Trạng thái đơn hàng</label>
+    <select [(ngModel)]="updateData.trangThai">
+      <option [ngValue]="0">Chờ xác nhận</option>
+      <option [ngValue]="1">Đã xác nhận</option>
+      <option [ngValue]="2">Đang giao</option>
+      <option [ngValue]="3">Đã nhận</option>
+      <option [ngValue]="4">Giao thất bại</option>
+      <option [ngValue]="5">Xét hủy</option>
+      <option [ngValue]="6">Đã hủy</option>
+      <option [ngValue]="7">Hoàn trả</option>
+      <option [ngValue]="8">Hoàn thành (Quy trình cuối)</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Ngày giao dự kiến</label>
+    <input type="datetime-local" [(ngModel)]="ngayGiaoDuKienStr">
+  </div>
+
+  <div class="form-group">
+    <label>Ngày nhận thực tế</label>
+    <input type="datetime-local" [(ngModel)]="ngayNhanStr">
+  </div>
+
+  <div class="form-group">
+    <label>Ghi chú đơn hàng</label>
+    <textarea rows="3" [(ngModel)]="updateData.ghiChu" placeholder="Ghi chú thêm về đơn hàng..."></textarea>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="save" (click)="save()">
+      Cập nhật
+    </button>
+    <button type="button" class="cancel" (click)="close()">
+      Đóng
+    </button>
+  </div>
+</div>

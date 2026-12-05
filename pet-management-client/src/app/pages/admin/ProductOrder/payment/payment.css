@@ -1,0 +1,198 @@
+.payment-page {
+    padding: 20px;
+  }
+  
+  /* TOP HEADER BAR */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 20px;
+    box-shadow: 6px 6px 15px rgba(0,0,0,0.1), -5px -5px 15px rgba(255,255,255,0.7);
+  }
+  
+  .top-bar h2 {
+    margin: 0;
+    font-weight: 600;
+    color: #10b981; /* Đổi sang màu xanh lá của tiền tệ */
+    font-size: 22px;
+  }
+  
+  /* KHU VỰC TÌM KIẾM & THAO TÁC */
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .actions input {
+    height: 40px;
+    width: 280px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: #f5f7fa;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+    transition: .25s;
+  }
+  
+  .actions input:focus {
+    background: white;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,.1), 0 0 0 2px rgba(16,185,129,.2);
+  }
+  
+  .actions button {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(145deg, #f0f4f8, #d9e2ec);
+    color: #486581;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.05);
+  }
+  
+  .actions .btn-add-payment {
+    background: linear-gradient(145deg, #10b981, #059669); /* Xanh ngọc lục bảo */
+    color: white;
+    box-shadow: 0 4px 10px rgba(16,185,129,0.25);
+  }
+  
+  .actions button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 14px rgba(0,0,0,.15);
+  }
+  
+  /* FILTER SECTION */
+  .filter-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.05), -4px -4px 10px rgba(255,255,255,0.8);
+    flex-wrap: wrap;
+  }
+  
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .filter-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+  }
+  
+  .filter-group input[type="date"],
+  .filter-group select {
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  .filter-group input[type="date"]:focus,
+  .filter-group select:focus {
+    background: white;
+    border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16,185,129,0.2);
+  }
+  
+  /* BẢNG HIỂN THỊ DANH SÁCH */
+  .table-container {
+    background: white;
+    border-radius: 20px;
+    overflow-x: auto;
+    box-shadow: 8px 8px 20px rgba(0,0,0,.08), -5px -5px 15px rgba(255,255,255,.7);
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  thead {
+    background: #f0fdf4; /* Xanh lá nhạt */
+  }
+  
+  th, td {
+    padding: 14px;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  th {
+    color: #059669;
+    font-weight: 600;
+  }
+  
+  tbody tr {
+    border-bottom: 1px solid #f0f4f8;
+    transition: .2s;
+  }
+  
+  tbody tr:hover {
+    background: #fdfeff;
+    transform: scale(1.005);
+  }
+  
+  .btn-action {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+    margin: 0 4px;
+    transition: .2s;
+  }
+  
+  .btn-action:hover {
+    transform: scale(1.25);
+  }
+  
+  /* ĐỊNH DẠNG BADGE */
+  .status-badge {
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+  }
+  
+  .status-success { background: #d4edda; color: #155724; }
+  .status-warning { background: #fff3cd; color: #856404; }
+  .status-danger { background: #f8d7da; color: #721c24; }
+  
+  .money {
+    font-weight: bold;
+    color: #dc2626; /* Màu đỏ cho tiền tệ rõ ràng */
+  }
+  
+  .no-data {
+    padding: 30px;
+    color: #999;
+    font-style: italic;
+  }
+  
+  @media (max-width: 900px) {
+    .top-bar { flex-direction: column; align-items: stretch; gap: 15px; }
+    .actions, .actions input { width: 100%; }
+  }

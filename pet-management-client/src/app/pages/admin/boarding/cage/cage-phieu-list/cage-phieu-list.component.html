@@ -1,0 +1,107 @@
+<div class="modal-overlay">
+
+  <div class="modal-content-large">
+
+    <!-- HEADER -->
+    <div class="header">
+
+      <h2>
+        🏠 Danh sách thú cưng đang ở
+        <b>{{ tenChuong }}</b>
+      </h2>
+
+      <button
+        class="btn-close"
+        (click)="close()">
+        ✖
+      </button>
+
+    </div>
+
+    <!-- LOADING -->
+    <div *ngIf="loading" class="loading">
+      Đang tải dữ liệu...
+    </div>
+
+    <!-- DATA -->
+    <ng-container *ngIf="!loading">
+
+      <div
+        *ngIf="listPhieu.length === 0"
+        class="empty">
+
+        Không có thú cưng nào đang ở chuồng này 🐾
+
+      </div>
+
+      <div
+        *ngIf="listPhieu.length > 0"
+        class="phieu-grid">
+
+        <div
+          class="phieu-card"
+          *ngFor="let item of listPhieu">
+
+          <!-- HEADER -->
+          <div class="phieu-header">
+
+            <h3>
+              #{{ item.maPhieuGui }}
+            </h3>
+
+            <span class="status-badge">
+              {{ item.trangThai }}
+            </span>
+
+          </div>
+
+          <!-- BODY -->
+          <div class="phieu-body">
+
+            <div class="info">
+              <span>👤 Khách hàng</span>
+              <b>{{ item.tenKhachHang }}</b>
+            </div>
+
+            <div class="info">
+              <span>📞 SĐT</span>
+              <b>{{ item.soDienThoai }}</b>
+            </div>
+
+            <div class="info">
+              <span>🐶 Thú cưng</span>
+              <b>{{ item.tenThuCung }}</b>
+            </div>
+
+            <div class="info">
+              <span>📅 Ngày gửi</span>
+              <b>
+                {{ item.ngayGui | date:'dd/MM/yyyy' }}
+              </b>
+            </div>
+
+            <div class="info">
+              <span>📅 Ngày nhận</span>
+              <b>
+                {{ item.ngayNhan | date:'dd/MM/yyyy' }}
+              </b>
+            </div>
+
+            <div class="info price">
+              <span>💰 Tổng tiền</span>
+              <b>
+                {{ item.tongTien | number }}đ
+              </b>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+
+</div>

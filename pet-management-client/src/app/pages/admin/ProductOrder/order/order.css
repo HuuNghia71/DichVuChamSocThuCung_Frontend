@@ -1,0 +1,505 @@
+.supplier {
+  padding: 20px;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 20px;
+  box-shadow: 6px 6px 15px rgba(0,0,0,0.1), -5px -5px 15px rgba(255,255,255,0.7);
+}
+
+.top-bar h2 {
+  margin: 0;
+  font-weight: 600;
+  color: #3a8cd6;
+}
+
+/* =========================
+   ACTIONS & FILTERS
+========================= */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.actions input {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: #f5f7fa;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+  transition: .25s;
+  width: 280px;
+}
+
+.actions input:focus {
+  background: white;
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,.1), 0 0 0 2px rgba(58,140,214,.2);
+}
+
+.actions button {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(145deg,#4fa3e3,#3a8cd6);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.actions button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 14px rgba(0,0,0,.2);
+}
+
+/* =========================
+   ACTIONS & FILTERS
+========================= */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Định dạng chung cho Input và Select */
+.actions input,
+.actions select {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: #f5f7fa;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+  transition: .25s;
+}
+
+.actions input {
+  width: 250px;
+}
+
+.actions select {
+  cursor: pointer;
+  color: #334155;
+  font-weight: 500;
+  width: 170px;
+}
+
+.actions input:focus,
+.actions select:focus {
+  background: white;
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,.1), 0 0 0 2px rgba(58,140,214,.2);
+}
+
+.actions button {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(145deg,#4fa3e3,#3a8cd6);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.actions button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 14px rgba(0,0,0,.2);
+}
+
+/* Ở media query cho mobile, cho select tràn viền */
+@media (max-width: 900px) {
+  .actions input, .actions select { 
+    width: 100%; 
+  }
+}
+
+
+/* =========================
+   TABLE
+========================= */
+.table-container {
+  background: white;
+  border-radius: 20px;
+  overflow-x: auto;
+  box-shadow: 8px 8px 20px rgba(0,0,0,.1), -5px -5px 15px rgba(255,255,255,.7);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f1faff;
+}
+
+th, td {
+  padding: 13px;
+  text-align: center;
+}
+
+th {
+  color: #3a8cd6;
+  font-weight: 600;
+}
+
+tbody tr {
+  transition: .2s;
+}
+
+tbody tr:hover {
+  background: #f9f9f9;
+}
+
+.customer-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-sub {
+  font-size: 12px;
+  color: #888;
+}
+
+/* =========================
+   BADGES & STATUS
+========================= */
+.badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge-online { background-color: #e0f2fe; color: #0369a1; }
+.badge-offline { background-color: #f1f5f9; color: #475569; }
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.status-pending { background: #fff3cd; color: #856404; }
+.status-confirmed { background: #cce5ff; color: #004085; }
+.status-shipping { background: #d1ecf1; color: #0c5460; }
+.status-completed { background: #d4edda; color: #155724; }
+.status-canceled, .status-default { background: #f8d7da; color: #721c24; }
+
+/* =========================
+   MONEY & BUTTONS
+========================= */
+.money {
+  font-weight: bold;
+  color: #ff7b00;
+}
+
+.btn-action {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  transition: .25s;
+  margin: 0 4px;
+}
+
+.btn-action:hover {
+  transform: scale(1.25);
+}
+
+.product-img {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   DETAIL & MODAL EXPAND
+========================= */
+.detail-expand {
+  padding: 20px;
+  background: linear-gradient(145deg,#f8fbff,#eef5fb);
+  border-radius: 18px;
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+  box-shadow: 6px 6px 15px rgba(0,0,0,.08), -4px -4px 10px rgba(255,255,255,.8);
+}
+
+.section {
+  background: white;
+  padding: 18px;
+  grid-column: span 2;
+  border-radius: 15px;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,.05), inset -2px -2px 5px rgba(255,255,255,.8);
+}
+
+.section h4 {
+  margin: 0 0 12px 0;
+  color: #3a8cd6;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 6px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px 30px;
+}
+
+.info-grid b {
+  color: #3a8cd6;
+}
+
+/* =========================
+   MODAL OVERLAY (XEM CHI TIẾT)
+========================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #f8fafc;
+  border-radius: 20px 20px 0 0;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 4px;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+.close-btn:hover { background: #fee2e2; color: #ef4444; }
+
+.modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.product-table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+}
+
+.product-table th {
+  background: #eef8ff;
+  color: #3a8cd6;
+  padding: 10px;
+}
+
+.product-table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.summary-section {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 2px dashed #e2e8f0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.total-row {
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  background: #f8fafc;
+  border-radius: 0 0 20px 20px;
+}
+
+.btn-primary {
+  background: #3a8cd6;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-primary:hover { background: #2b73b5; }
+
+.btn-cancel {
+  background: #fee2e2;
+  color: #ef4444;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn-cancel:hover { background: #fecaca; }
+
+.no-data {
+  padding: 25px;
+  text-align: center;
+  color: #999;
+  font-style: italic;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+  .actions { width: 100%; }
+  .actions input { width: 100%; }
+  .detail-expand { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================
+   FILTER SECTION (BỘ LỌC ĐƠN HÀNG)
+========================= */
+.filter-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 4px 4px 10px rgba(0,0,0,0.05), -4px -4px 10px rgba(255,255,255,0.8);
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.filter-group input[type="date"],
+.filter-group select {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  cursor: pointer;
+  transition: 0.2s;
+  min-width: 160px;
+}
+
+.filter-group input[type="date"]:focus,
+.filter-group select:focus {
+  background: white;
+  border-color: #3a8cd6;
+  box-shadow: 0 0 0 2px rgba(58,140,214,0.2);
+}
+
+/* =========================
+   RESPONSIVE (Tự động co giãn trên điện thoại)
+========================= */
+@media (max-width: 768px) {
+  .filter-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filter-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filter-group input[type="date"],
+  .filter-group select {
+    width: 100%;
+  }
+}
+

@@ -1,0 +1,155 @@
+<div class="container pet mt-4">
+
+    <!-- HEADER -->
+    <div class="top-bar">
+      <h2>🐶 Quản lý thú cưng</h2>
+  
+      <div class="actions">
+        <select [(ngModel)]="selectedLoai" (change)="filterLoai()">
+          <option value="">Tất cả loài</option>
+          <option value="L001">Chó</option>
+          <option value="L002">Mèo</option>
+        </select>
+  
+        <select [(ngModel)]="filterType">
+          <option value="cannang">Cân nặng (kg)</option>
+          <option value="tuoi">Tuổi (năm)</option>
+          <option value="tiemphong">Số mũi tiêm</option>
+          <option value="tiemdai_chua">Chưa tiêm dại</option>
+          <option value="tiemdai_da">Đã tiêm dại</option>
+        </select>
+  
+        <ng-container *ngIf="filterType !== 'tiemdai_chua' && filterType !== 'tiemdai_da'">
+          <input type="number" placeholder="Min" [(ngModel)]="filterMin">
+          <input type="number" placeholder="Max" [(ngModel)]="filterMax">
+        </ng-container>
+
+        <button (click)="applyFilter()">Lọc</button>
+        <button (click)="openAdd()">+ Thêm</button>
+      </div>
+    </div>
+  
+    <!-- TABLE -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã</th>
+            <th>Ảnh</th> <!-- ✅ THÊM -->
+            <th>Tên</th>
+            <th>Loài</th>
+            <th>Giống</th>
+            <th>Cân nặng</th>
+            <th>Tiêm</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+  
+        <tbody>
+          <ng-container *ngFor="let p of pets">
+  
+            <tr>
+              <td>{{ p.maThuCung }}</td>
+  
+              <!-- ✅ ẢNH -->
+              <td>
+                <img *ngIf="p.hinhAnh" [src]="getImage(p.hinhAnh)" class="pet-image">
+              </td>
+  
+              <td>{{ p.tenThuCung }}</td>
+              <td>{{ p.tenLoai }}</td>
+              <td>{{ p.giong }}</td>
+              <td>{{ p.canNang }} kg</td>
+  
+              <!-- ✅ BADGE TIÊM -->
+              <td>
+                <span 
+                  class="vaccine-badge"
+                  [ngClass]="'vaccine-' + p.soMuiDaTiem">
+                  {{ p.soMuiDaTiem }}/3
+                </span>
+              </td>
+  
+              <td>
+                <button (click)="viewDetail(p.maThuCung)">👁️</button>
+                <button (click)="edit(p)">✏️</button>
+                <button (click)="delete(p.maThuCung)">🗑️</button>
+              </td>
+            </tr>
+  
+            <!-- DETAIL -->
+            <tr *ngIf="expandedId === p.maThuCung && detail">
+              <td colspan="8">
+                <div class="detail-expand" *ngIf="detail">
+            
+                  <!-- 🧾 THÔNG TIN -->
+                  <div class="section">
+                    <h4>📋 Thông tin cơ bản</h4>
+                    <div><b>Ngày sinh:</b> {{ detail.ngaySinh }}</div>
+                    <div><b>Tuổi:</b> {{ detail.tuoi }}</div>
+                    <div><b>Giới tính:</b> {{ detail.gioiTinh }}</div>
+                    <div><b>Chủ nuôi:</b> {{ detail.tenKhachHang }}</div>
+                    <div><b>SĐT:</b> {{ detail.soDienThoai }}</div>
+                  </div>
+            
+                  <!-- 💉 TIÊM -->
+                  <div class="section">
+                    <h4>💉 Tiêm phòng</h4>
+                    <div class="field">Mũi 1: <input type="date" [(ngModel)]="detail.tiemPhongMui1"></div>
+                    <div class="field">Mũi 2: <input type="date" [(ngModel)]="detail.tiemPhongMui2"></div>
+                    <div class="field">Mũi 3: <input type="date" [(ngModel)]="detail.tiemPhongMui3"></div>
+                  </div>
+            
+                  <!-- 🦠 TIÊM DẠI -->
+                  <div class="section">
+                    <h4>🦠 Tiêm dại</h4>
+                    <div><b>Ngày gần nhất:</b> <input type="date" [(ngModel)]="detail.ngayTiemGanNhat"></div>
+                    <div><b>Chưa tiêm lại:</b> {{ detail.thoiGianChuaTiem }}</div>
+                  </div>
+
+                  <!-- 🩺 TIỀN SỬ BỆNH -->
+                  <div class="section full-width">
+                    <h4>🩺 Tiền sử bệnh</h4>
+                    <textarea [(ngModel)]="detail.tienSuBenh" placeholder="Nhập tiền sử bệnh hoặc ghi chú y tế..."></textarea>
+                  </div>
+
+                  <div class="action-save">
+                    <button class="btn-save-yte" (click)="saveYTe(p.maThuCung)" style="background-color: #3a8cd6; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; transition: background 0.3s;">
+                      💾 Lưu thông tin y tế
+                    </button>
+                  </div>
+            
+                </div>
+              </td>
+            </tr>
+           
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  
+  </div>
+  
+  <!-- FORM -->
+  <div class="modal-overlay" *ngIf="isOpenModal" (click)="close()">
+
+    <!-- 👈 PANEL TRÁI -->
+    <app-pet-customer-form
+      (onSelect)="onSelectCustomer($event)"
+      (click)="$event.stopPropagation()">
+    </app-pet-customer-form>
+  
+    <!-- 👉 FORM PHẢI -->
+    <app-pet-form
+      (click)="$event.stopPropagation()"
+      [data]="selectedPet"
+      [selectedCustomer]="selectedCustomer"
+      (onSuccess)="success($event)"
+      (onError)="handleError($event)"
+      (onClose)="close()">
+    </app-pet-form>
+  
+  </div>
+
+  <!-- ✅ THÊM COMPONENT THÔNG BÁO -->
+  <app-notification (onConfirm)="handleConfirm($event)"></app-notification>

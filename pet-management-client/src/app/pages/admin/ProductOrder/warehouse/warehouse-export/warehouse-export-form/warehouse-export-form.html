@@ -1,0 +1,110 @@
+<!-- ========================================== -->
+<!-- BƯỚC 1: CHỌN HÀNG HÓA VÀ NHẬP SỐ LƯỢNG      -->
+<!-- ========================================== -->
+<div class="step-wrapper" *ngIf="step === 1">
+    <div class="top-bar">
+      <h3 style="color: #e67e22; margin: 0;">📤 Bước 1: Chọn hàng hóa cần xuất</h3>
+      <div class="actions">
+        <!-- Chỗ để chọn loại xuất kho -->
+        <select class="search-input" [(ngModel)]="selectedMaHoatDong" style="width: 180px; cursor: pointer;">
+          <option [ngValue]="3">Hủy</option>
+          <option [ngValue]="4">Xuất bán lẻ</option>
+          <option [ngValue]="5">Xuất cho phiếu gửi</option>
+          <option [ngValue]="6">Xuất tiêm phòng</option>
+          <option [ngValue]="7">Xuất chữa bệnh</option>
+          <option [ngValue]="8">Xuất chăm sóc</option>
+          <option [ngValue]="9">Xuất sử dụng</option>
+        </select>
+
+        <input type="text" class="search-input" placeholder="🔍 Tìm tên hàng, nhà cung cấp..." [(ngModel)]="keyword">
+        <button type="button" class="cancel" (click)="onClose.emit(false)">Hủy bỏ</button>
+        <button type="button" class="save" (click)="nextStep()">Tiếp tục ➡️</button>
+      </div>
+    </div>
+    
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 70px;">Hình ảnh</th>
+            <th>Sản phẩm</th>
+            <th>Nhà cung cấp</th>
+            <th>Tồn nguyên</th>
+            <th>Tồn lẻ</th>
+            <th>Trạng thái</th>
+            <th style="width: 100px;">Xuất nguyên</th> 
+            <th style="width: 100px;">Xuất lẻ</th> 
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of filteredProducts">
+            <td><img [src]="getImage(p.hinhAnh)" alt="Ảnh sản phẩm" class="product-img" /></td>
+            <td style="text-align: left;">
+              <b>{{ p.tenHang }}</b> <br>
+              <small style="color: #888;">{{ p.donVi }} ( {{ p.khoiLuongTinh }} {{ p.donViKhoiLuongTinh }} )</small>
+            </td>
+            <td>{{ p.tenNhaCungCap }}</td>
+            <td style="color: #27ae60; font-weight: bold;">{{ p.soLuongNguyenTon }}</td>
+            <td style="color: #27ae60; font-weight: bold;">{{ p.khoiLuongTinhTon }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="p.trangThai === 0 || p.trangThai === 2 ? 'active' : 'inactive'">
+                {{ p.trangThai === 0 ? 'Đang bán' : (p.trangThai === 2 ? 'Sắp hết' : 'Hết/Ngưng') }}
+              </span>
+            </td>
+            <!-- NHẬP XUẤT NGUYÊN -->
+            <td>
+              <input type="number" class="qty-input" min="0" [(ngModel)]="p.soLuongXuat" placeholder="0">
+            </td>
+            <!-- NHẬP XUẤT LẺ -->
+            <td>
+              <input type="number" class="qty-input" min="0" [(ngModel)]="p.soLuongLeXuat" placeholder="0">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <!-- ========================================== -->
+  <!-- BƯỚC 2: XÁC NHẬN DANH SÁCH XUẤT KHO        -->
+  <!-- ========================================== -->
+  <div class="step-wrapper" *ngIf="step === 2">
+    <div class="top-bar">
+      <h3 style="color: #d35400; margin: 0;">📤 Bước 2: Xác nhận xuất kho</h3>
+      <div class="actions">
+        <button type="button" class="cancel" (click)="backStep()">⬅️ Quay lại</button>
+        <button type="button" class="save-export" (click)="confirmExport()">✅ Xác nhận xuất kho</button>
+      </div>
+    </div>
+  
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 70px;">Hình ảnh</th>
+            <th>Sản phẩm</th>
+            <th>ĐVT</th>
+            <th>Xuất nguyên</th>
+            <th>Xuất lẻ</th>
+            <th>Giá xuất (Giá bán)</th>
+            <th>Thành tiền (Quy đổi)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of selectedItems">
+            <td><img [src]="getImage(item.hinhAnh)" class="product-img" /></td>
+            <td style="text-align: left;"><b>{{ item.tenHang }}</b></td>
+            <td>{{ item.donVi }}</td>
+            <td style="color: #d35400;"><b>{{ item.soLuongXuat }}</b></td>
+            <td style="color: #d35400;"><b>{{ item.soLuongLeXuat }}</b></td>
+            <td>
+                <input type="number" class="qty-input price-input" min="0" [(ngModel)]="item.giaBanXuat" placeholder="0">
+            </td>
+            <td class="money">{{ (item.soLuongXuat * item.giaBanXuat) | number }}đ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <app-notification></app-notification>

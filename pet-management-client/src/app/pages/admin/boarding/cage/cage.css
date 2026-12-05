@@ -1,0 +1,190 @@
+.cage { padding: 20px; }
+.top-bar {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+  background: white; padding: 15px 20px; border-radius: 20px; box-shadow: 6px 6px 15px rgba(0,0,0,0.1);
+}
+.top-bar h2 { color: #3a8cd6; margin: 0; }
+/* ===== ACTIONS (UI CHUẨN) ===== */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* SELECT + INPUT */
+.actions select,
+.actions input {
+  height: 40px;
+  padding: 0 14px;
+
+  border-radius: 12px;
+  border: none;
+  outline: none;
+
+  font-size: 14px;
+  background: #f5f7fa;
+
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+  transition: 0.25s;
+}
+
+/* focus nổi */
+.actions select:focus,
+.actions input:focus {
+  background: #fff;
+  box-shadow:
+    inset 1px 1px 3px rgba(0,0,0,0.1),
+    0 0 0 2px rgba(58, 140, 214, 0.2);
+}
+
+/* BUTTON */
+.actions button {
+  height: 40px;
+  padding: 0 16px;
+
+  border-radius: 12px;
+  border: none;
+
+  background: linear-gradient(145deg, #4fa3e3, #3a8cd6);
+  color: white;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+/* hover */
+.actions button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+.table-container { background: white; border-radius: 20px; overflow: hidden; box-shadow: 8px 8px 20px rgba(0,0,0,0.1); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; text-align: center; }
+thead { background: #f1faff; }
+tbody tr:hover { background: #f9f9f9; }
+
+.status-badge { padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.status-Trống { background: #d4edda; color: #155724; }
+.status-Đang\ dùng { background: #fff3cd; color: #856404; }
+.status-Bảo\ trì { background: #e2e3e5; color: #383d41; }
+.status-Hỏng { background: #ffd6d6; color: #b30000; }
+
+td button { border: none; background: transparent; cursor: pointer; font-size: 16px; margin: 0 5px; transition: 0.2s; }
+td button:hover { transform: scale(1.2); }
+
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal-content {
+  background: white; padding: 25px; border-radius: 20px; width: 400px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.form-group { margin-bottom: 15px; display: flex; flex-direction: column; gap: 5px; }
+.form-group label { font-weight: 600; color: #555; }
+.form-group input, .form-group select { padding: 10px; border-radius: 8px; border: 1px solid #ddd; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.modal-actions button { padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; }
+.btn-save { background: #3a8cd6; color: white; }
+
+/* ===== GRID ===== */
+.cage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* ===== CARD ===== */
+.cage-card {
+  background: linear-gradient(145deg, #ffffff, #e6f7ff);
+  border-radius: 20px;
+  padding: 18px;
+
+  transition: all 0.3s ease;
+
+  /* 🔥 3D shadow */
+  box-shadow:
+    6px 6px 15px rgba(0,0,0,0.15),
+    -5px -5px 12px rgba(255,255,255,0.7);
+
+  position: relative;
+}
+
+/* hover nổi lên */
+.cage-card:hover {
+  transform: translateY(-8px) scale(1.02);
+
+  box-shadow:
+    10px 15px 25px rgba(0,0,0,0.25),
+    -5px -5px 15px rgba(255,255,255,0.8);
+}
+
+/* ===== HEADER ===== */
+.cage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.cage-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #3a8cd6;
+}
+
+/* ===== BODY ===== */
+.cage-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.6);
+  padding: 8px 10px;
+  border-radius: 10px;
+
+  font-size: 14px;
+}
+
+/* ===== ACTION ===== */
+.cage-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.cage-actions button {
+  border: none;
+  background: #f1faff;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cage-actions button:hover {
+  transform: scale(1.2);
+  background: #dff6ff;
+}
+
+/* ===== STATUS BADGE (FIX LẠI) ===== */
+.status-badge {
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ⚠️ IMPORTANT: dùng số thay vì chữ */
+.status-1 { background: #fff3cd; color: #856404; } /* đang dùng */
+.status-2 { background: #e2e3e5; color: #383d41; } /* bảo trì */
+.status-3 { background: #ffd6d6; color: #b30000; } /* hỏng */
+.status-4 { background: #d4edda; color: #155724; } /* trống */

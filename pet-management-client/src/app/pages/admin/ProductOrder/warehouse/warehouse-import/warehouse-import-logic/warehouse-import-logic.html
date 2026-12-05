@@ -1,0 +1,89 @@
+<!-- ========================================== -->
+<!-- BƯỚC 1: CHỌN HÀNG HÓA VÀ NHẬP SỐ LƯỢNG     -->
+<!-- ========================================== -->
+<div class="step-wrapper" *ngIf="step === 1">
+    <div class="top-bar">
+      <h3 style="color: #3a8cd6; margin: 0;">🛒 Bước 1: Chọn hàng hóa cần nhập lẻ</h3>
+      <div class="actions">
+        <input type="text" class="search-input" placeholder="🔍 Tìm tên hàng, nhà cung cấp..." [(ngModel)]="keyword">
+        <button type="button" class="cancel" (click)="onClose.emit()">Hủy bỏ</button>
+        <button type="button" class="save" (click)="nextStep()">Tiếp tục ➡️</button>
+      </div>
+    </div>
+    
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 70px;">Hình ảnh</th>
+            <th>Sản phẩm</th>
+            <th>Nhà cung cấp</th>
+            <th>Tồn nguyên</th>
+            <th>Tồn lẻ</th>
+            <th>Trạng thái</th>
+            <th style="width: 150px;">Số lượng nhập</th> 
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of filteredProducts">
+            <td><img [src]="getImage(p.hinhAnh)" alt="Ảnh sản phẩm" class="product-img" /></td>
+            <td style="text-align: left;">
+              <b>{{ p.tenHang }}</b> <br>
+              <small style="color: #888;">{{ p.donVi }} ( {{ p.khoiLuongTinh }} {{ p.donViKhoiLuongTinh }} )</small>
+            </td>
+            <td>{{ p.tenNhaCungCap }}</td>
+            <td>{{ p.soLuongNguyenTon }}</td>
+            <td>{{ p.khoiLuongTinhTon }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="p.trangThai ? 'active' : 'inactive'">
+                {{ p.trangThai ? 'Đang bán' : 'Ngừng bán' }}
+              </span>
+            </td>
+            <td>
+              <input type="number" class="qty-input" min="0" [(ngModel)]="p.soLuongNhap" placeholder="0">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <!-- ========================================== -->
+  <!-- BƯỚC 2: XÁC NHẬN DANH SÁCH NHẬP LẺ         -->
+  <!-- ========================================== -->
+  <div class="step-wrapper" *ngIf="step === 2">
+    <div class="top-bar">
+      <h3 style="color: #155724; margin: 0;">📥 Bước 2: Xác nhận nhập kho lẻ</h3>
+      <div class="actions">
+        <button type="button" class="cancel" (click)="backStep()">⬅️ Quay lại</button>
+        <button type="button" class="save" style="background: #d4edda; color: #155724; padding: 10px;" (click)="confirmImport()">✅ Xác nhận nhập kho</button>
+      </div>
+    </div>
+  
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 70px;">Hình ảnh</th>
+            <th>Sản phẩm</th>
+            <th>Đơn vị tính</th>
+            <th>Số lượng nhập</th>
+            <th>Đơn giá nhập</th>
+            <th>Thành tiền</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of selectedItems">
+            <td><img [src]="getImage(item.hinhAnh)" class="product-img" /></td>
+            <td style="text-align: left;"><b>{{ item.tenHang }}</b></td>
+            <td>{{ item.donVi }}</td>
+            <td><b>{{ item.soLuongNhap }}</b></td>
+            <td>{{ item.giaNhap | number }}đ</td>
+            <td class="money">{{ (item.soLuongNhap * item.giaNhap) | number }}đ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <app-notification></app-notification>

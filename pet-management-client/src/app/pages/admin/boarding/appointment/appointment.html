@@ -1,0 +1,142 @@
+<div class="step-wrapper mt-4">
+  
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <h3 style="color: #3a8cd6; margin: 0;">📅 Quản Lý Lịch Hẹn Thú Cưng</h3>
+    
+    <div class="actions">
+      <input type="text" class="search-input" placeholder="🔍 Tìm mã lịch, tên KH, thú cưng..." 
+             [ngModel]="keyword" (ngModelChange)="keyword = $event; applyFilter(); cdr.detectChanges()">
+      
+      <button type="button" class="btn-import" style="background: #64748b;" (click)="resetFilter()">Làm mới</button>
+    </div>
+  </div>
+
+  <!-- THANH BỘ LỌC DỮ LIỆU LỊCH HẸN -->
+  <div class="filter-section">
+    <div class="filter-group">
+      <label>Loại dịch vụ:</label>
+      <select [ngModel]="selectedLoaiDichVu" (ngModelChange)="selectedLoaiDichVu = $event; applyFilter()">
+        <option value="">Tất cả dịch vụ</option>
+        <option value="1">🐾 Gửi nội trú</option>
+        <option value="2">🩺 Khám sức khỏe</option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label>Trạng thái lịch:</label>
+      <select [ngModel]="selectedTrangThai" (ngModelChange)="selectedTrangThai = $event; applyFilter()">
+        <option [ngValue]="-1">Tất cả trạng thái</option>
+        <option [ngValue]="0">Chờ xác nhận</option>
+        <option [ngValue]="1">Đã xác nhận</option>
+        <option [ngValue]="2">Hoàn thành</option>
+        <option [ngValue]="3">Đã hủy</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Lọc thời gian:</label>
+      <select [ngModel]="filterDateType" (ngModelChange)="filterDateType = $event; applyFilter()">
+        <option value="">Tất cả thời gian</option>
+        <option value="ngaydat">Ngày đặt</option>
+        <option value="ngayhen">Ngày hẹn</option>
+      </select>
+    </div>
+
+    <div class="filter-group date-inputs" *ngIf="filterDateType !== ''">
+      <input type="date" [ngModel]="fromDate" (ngModelChange)="fromDate = $event; applyFilter()">
+      <span style="font-weight: bold; color: #64748b; margin: 0 5px;">-</span>
+      <input type="date" [ngModel]="toDate" (ngModelChange)="toDate = $event; applyFilter()">
+    </div>
+
+  </div>
+  
+  <!-- BẢNG HIỂN THỊ DANH SÁCH -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 70px;">Mã</th>
+          <th>Tên Khách Hàng</th>
+          <th>Tên Thú Cưng</th>
+          <th>Loại Dịch Vụ</th>
+          <th>Ngày Đặt / Hẹn</th>
+          <th>Trạng Thái</th>
+          <th style="width: 120px;">Hành Động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filteredAppointments">
+          <td><b>#{{ item.maDatLich }}</b></td>
+          <td><b>{{ getCustomerName(item.maKhachHang) }}</b></td>
+          <td><span style="color: #2b6cb0; font-weight: 500;">{{ getPetName(item.maThuCung) }}</span></td>
+          <td>
+            <span style="font-weight: 600; color: #2b6cb0;">
+              {{ item.loaiDichVu == 1 ? '🐾 Gửi nội trú' : (item.loaiDichVu == 2 ? '🩺 Khám sức khỏe' : 'Khác') }}
+            </span>
+          </td>
+          <td>
+            <div style="font-size: 13px;">Đặt: {{ item.ngayDat | date:'dd/MM/yyyy HH:mm' }}</div>
+            <div style="font-size: 13px; color: #d97706; font-weight: bold;">Hẹn: {{ item.ngayHen | date:'dd/MM/yyyy HH:mm' }}</div>
+          </td>
+          <td>
+            <span
+              class="status-badge"
+              [ngClass]="{
+                'status-0': item.trangThai === 0,
+                'status-1': item.trangThai === 1,
+                'status-2': item.trangThai === 2,
+                'status-3': item.trangThai === 3
+              }">
+              {{ 
+                item.trangThai === 0 ? '🟡 Chờ xác nhận' : 
+                item.trangThai === 1 ? '🔵 Đã xác nhận' : 
+                item.trangThai === 2 ? '🟢 Hoàn thành' : '🔴 Đã hủy' 
+              }}
+            </span>
+          </td>
+          
+          <td>
+            <div style="display: flex; gap: 10px; justify-content: center; align-items: center;">
+              <button *ngIf="item.ghiChu" type="button" class="icon-btn" (click)="showNote(item.ghiChu)" title="Xem ghi chú">📝</button>
+              <button type="button" class="icon-btn" (click)="openEditDrawer(item)" title="Cập nhật">✏️</button>
+              <button type="button" class="icon-btn" (click)="deleteAppointment(item.maDatLich)" title="Xóa">🗑️</button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredAppointments.length === 0">
+          <td colspan="7" class="no-data">Không tìm thấy lịch hẹn nào phù hợp.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FORM CHỈNH SỬA LỊCH HẸN -->
+<app-appointment-form
+*ngIf="showEditDrawer"
+[appointmentData]="selectedAppointment"
+(onClose)="closeEditDrawer()"
+(onSaveSuccess)="onSaveSuccess()"
+(onOpenBoarding)="showEditDrawer = false; showBoardingDrawer = true"
+(onOpenHealthcare)="showEditDrawer = false; showHealthcareDrawer = true">
+</app-appointment-form>
+
+<!-- FORM TẠO PHIẾU GỬI -->
+<app-appointment-form-listboarding
+*ngIf="showBoardingDrawer"
+[appointmentData]="selectedAppointment"
+(onClose)="showBoardingDrawer = false; selectedAppointment = null"
+(onSaveSuccess)="onSaveSuccess()">
+</app-appointment-form-listboarding>
+
+<!-- 👉 FORM TẠO PHIẾU KHÁM TỪ LỊCH HẸN (ĐÃ BỔ SUNG) -->
+<app-appointment-form-healthcare
+*ngIf="showHealthcareDrawer"
+[isOpenModal]="showHealthcareDrawer"
+[appointmentData]="selectedAppointment"
+(onClose)="showHealthcareDrawer = false; selectedAppointment = null"
+(onSuccess)="onSaveSuccess()"
+(onError)="onSaveSuccess()">
+</app-appointment-form-healthcare>

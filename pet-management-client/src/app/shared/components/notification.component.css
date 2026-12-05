@@ -1,0 +1,95 @@
+/* overlay mờ nhẹ */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(4px);
+
+  z-index: 9998;
+}
+
+/* box chính */
+.notify-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+
+  min-width: 300px;
+  max-width: 360px;
+
+  padding: 25px 20px;
+  border-radius: 24px;
+
+  text-align: center;
+
+  background: white;
+  color: #333;
+
+  z-index: 9999;
+
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+
+  animation: popup 0.3s ease forwards;
+}
+
+/* mèo */
+.cat img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+/* message */
+.message {
+  font-size: 16px;
+  margin: 10px 0 18px;
+}
+
+/* buttons */
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.actions button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* nút OK (tone chính của bạn) */
+.ok {
+  background: linear-gradient(135deg, #6ec1ff, #4fa3e3);
+  color: white;
+}
+
+.ok:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(79,163,227,0.4);
+}
+
+/* nút cancel */
+.cancel {
+  background: #f1f1f1;
+  color: #555;
+}
+
+.cancel:hover {
+  background: #e0e0e0;
+}
+
+/* animation */
+@keyframes popup {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

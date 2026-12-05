@@ -1,0 +1,149 @@
+<div class="container auditlog mt-4">
+
+    <!-- HEADER -->
+    <div class="top-bar">
+  
+      <h2>📜 Lịch sử hoạt động</h2>
+  
+      <div class="actions">
+  
+        <!-- Tên đăng nhập -->
+        <div class="search-box">
+          <input
+            type="text"
+            [(ngModel)]="tenDangNhap"
+            (keyup.enter)="filter()"
+            placeholder="Tên đăng nhập..." />
+        </div>
+  
+        <!-- Từ ngày -->
+        <div class="date-box">
+          <label>Từ ngày</label>
+          <input
+            type="date"
+            [(ngModel)]="fromDate">
+        </div>
+  
+        <!-- Đến ngày -->
+        <div class="date-box">
+          <label>Đến ngày</label>
+          <input
+            type="date"
+            [(ngModel)]="toDate">
+        </div>
+  
+        <!-- Lọc -->
+        <button
+          class="btn-filter"
+          (click)="filter()">
+          🔍 Lọc
+        </button>
+  
+        <!-- Refresh -->
+        <button
+          class="btn-refresh"
+          (click)="refresh()">
+          ↻ Làm mới
+        </button>
+  
+      </div>
+  
+    </div>
+  
+    <!-- Loading -->
+  
+    <div
+      class="loading"
+      *ngIf="loading">
+  
+      Đang tải dữ liệu...
+  
+    </div>
+  
+    <!-- TABLE -->
+  
+    <div
+      class="table-container"
+      *ngIf="!loading">
+  
+      <table>
+  
+        <thead>
+  
+          <tr>
+  
+            <th style="width:70px">STT</th>
+  
+            <th>Tên đăng nhập</th>
+  
+            <th>Hành động</th>
+  
+            <th>Đối tượng</th>
+  
+            <th>Nội dung chi tiết</th>
+  
+            <th>Thời gian</th>
+  
+            <th>Địa chỉ IP</th>
+  
+          </tr>
+  
+        </thead>
+  
+        <tbody>
+  
+          <tr *ngFor="let item of logs; let i = index">
+  
+            <td>{{ i + 1 }}</td>
+  
+            <td>{{ item.tenDangNhap }}</td>
+  
+            <td>
+  
+              <span
+                class="status-badge"
+                [ngClass]="getActionClass(item.hanhDong)">
+  
+                {{ item.hanhDong }}
+  
+              </span>
+  
+            </td>
+  
+            <td>{{ item.doiTuong }}</td>
+  
+            <td>{{ item.noiDungChiTiet }}</td>
+  
+            <td>
+  
+              {{ item.thoiGian | date:'dd/MM/yyyy HH:mm:ss' }}
+  
+            </td>
+  
+            <td>
+  
+              {{ item.diaChiIp || '-' }}
+  
+            </td>
+  
+          </tr>
+  
+          <tr *ngIf="logs.length === 0">
+  
+            <td
+              colspan="7"
+              class="empty">
+  
+              Không có dữ liệu
+  
+            </td>
+  
+          </tr>
+  
+        </tbody>
+  
+      </table>
+  
+    </div>
+  
+  </div>

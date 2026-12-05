@@ -1,0 +1,93 @@
+<div class="overlay" *ngIf="isOpenModal" (click)="close()"></div>
+
+<!-- PANEL KHÁCH (CHỈ HIỆN KHI TẠO MỚI) -->
+<app-listboarding-customer-form
+  *ngIf="isOpenModal && isAdd"
+  (onSelect)="handleSelectCustomer($event)"
+  (onSelectPet)="selectPet($event)">
+</app-listboarding-customer-form>
+
+<div class="drawer" *ngIf="isOpenModal">
+
+  <div class="drawer-header">
+    <h3>
+      {{ isView ? '👁️ Chi Tiết Phiếu Khám' : (isEdit ? '✏️ Cập nhật Phiếu Khám' : '➕ Tạo Phiếu Khám Mới') }}
+    </h3>
+    <button class="close-btn" (click)="close()">×</button>
+  </div>
+
+  <form (ngSubmit)="save()" class="drawer-body">
+
+    <!-- Disable (khóa) các trường cơ bản khi đang Xem hoặc Sửa -->
+    <div class="form-group">
+      <label>Tên Khách Hàng *</label>
+      <input type="text" [(ngModel)]="formData.tenKhachHang" name="tenKhachHang" 
+             [disabled]="!isAdd" 
+             placeholder="{{ isAdd ? 'Chọn từ danh sách bên trái...' : '' }}" required>
+    </div>
+
+    <div class="form-group">
+      <label>Số điện thoại</label>
+      <input type="text" [(ngModel)]="formData.soDienThoai" name="soDienThoai" [disabled]="!isAdd">
+    </div>
+
+    <div class="form-group">
+      <label>Tên Thú Cưng *</label>
+      <input type="text" [(ngModel)]="formData.tenThuCung" name="tenThuCung" 
+             [disabled]="!isAdd" 
+             placeholder="{{ isAdd ? 'Chọn thú cưng bên trái...' : '' }}" required>
+    </div>
+
+    <hr style="border: 0.5px dashed #ccc; margin: 10px 0;">
+
+    <!-- Khóa các trường y tế và tiền khi đang trong chế độ Xem -->
+    <div class="form-group">
+      <label>Nhiệt độ (°C)</label>
+      <input type="number" step="0.1" [(ngModel)]="formData.nhietDo" name="nhietDo" (ngModelChange)="checkTrangThai()" [disabled]="isView">
+    </div>
+
+    <div class="form-group">
+      <label>Triệu chứng</label>
+      <textarea [(ngModel)]="formData.trieuChung" name="trieuChung" rows="2" (ngModelChange)="checkTrangThai()" [disabled]="isView"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Kết luận chẩn đoán</label>
+      <textarea [(ngModel)]="formData.ketLuanDoan" name="ketLuanDoan" rows="3" (ngModelChange)="checkTrangThai()" [disabled]="isView"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Tổng tiền (VNĐ)</label>
+      <input type="number" [(ngModel)]="formData.tongTien" name="tongTien" [disabled]="isView">
+    </div>
+
+    <div class="form-group">
+      <label>Trạng thái (Hệ thống tự nhận diện)</label>
+      <!-- Luôn disable trường trạng thái để chặn người dùng thao tác trực tiếp -->
+      <select [(ngModel)]="formData.trangThai" name="trangThai" disabled>
+        <option [value]="0">🟡 Chờ khám</option>
+        <option [value]="1">🟢 Đã xong</option>
+      </select>
+    </div>
+
+  </form>
+
+  <div class="drawer-footer">
+    <!-- NẾU LÀ VIEW THÌ CHỈ HIỂN THỊ NÚT ĐÓNG -->
+    <button *ngIf="isView" type="button" class="cancel" (click)="close()" style="width: 100%;">
+      Đóng
+    </button>
+    
+    <!-- NẾU KHÔNG PHẢI VIEW THÌ HIỂN THỊ LƯU/HỦY NHƯ BÌNH THƯỜNG -->
+    <ng-container *ngIf="!isView">
+      <button type="submit" class="save" (click)="save()" [disabled]="isSaving || !formData?.tenKhachHang || !formData?.tenThuCung">
+        {{ isSaving ? 'Đang lưu...' : 'Lưu Phiếu' }}
+      </button>
+
+      <button type="button" class="cancel" (click)="close()" [disabled]="isSaving">
+        Hủy
+      </button>
+    </ng-container>
+  </div>
+
+</div>

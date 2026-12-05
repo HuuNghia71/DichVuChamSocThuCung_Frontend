@@ -1,0 +1,191 @@
+<div class="container goods mt-4">
+
+  <div class="top-bar">
+    <h2>🏷️ Quản lý hàng hóa</h2>
+
+    <div class="actions">
+
+      <div class="search-box">
+        <input
+          type="text"
+          placeholder="Mã hoặc tên hàng..."
+          [(ngModel)]="keyword"
+          (keyup.enter)="search()">
+          
+        <button class="btn-search" (click)="search()" title="Tìm kiếm">
+          🔍
+        </button>
+      </div>
+
+      <div class="custom-dropdown">
+        <div class="dropdown-selected" (click)="toggleLoaiDropdown()">
+          {{ getSelectedLoaiName() }}
+          <span class="dropdown-arrow">▼</span>
+        </div>
+
+        <div class="dropdown-list" *ngIf="isLoaiDropdownOpen">
+          <div class="dropdown-item" (click)="selectLoai('')">
+            Tất cả loại hàng
+          </div>
+          
+          <div class="dropdown-item"
+               *ngFor="let item of loaiHangList"
+               (click)="selectLoai(item.maLoai)"
+               (mouseenter)="onLoaiHover(item.maLoai, $event)"
+               (mouseleave)="onLoaiLeave()"
+               (mousemove)="onLoaiMouseMove($event)">
+            {{ item.tenLoai }}
+          </div>
+        </div>
+      </div>
+
+      <div class="custom-dropdown">
+        <div class="dropdown-selected" (click)="toggleNCCDropdown()">
+          {{ getSelectedNCCName() }}
+          <span class="dropdown-arrow">▼</span>
+        </div>
+
+        <div class="dropdown-list" *ngIf="isNCCDropdownOpen">
+          <div class="dropdown-item" (click)="selectNCC('')">
+            Tất cả nhà cung cấp
+          </div>
+          
+          <div class="dropdown-item"
+               *ngFor="let item of nhaCungCaps"
+               (click)="selectNCC(item.maNhaCungCap)">
+            {{ item.tenNhaCungCap }}
+          </div>
+        </div>
+      </div>
+
+      <button (click)="openAdd()">
+        ➕ Thêm
+      </button>
+
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Ảnh</th>
+          <th>Tên hàng</th>
+          <th>Loại</th>
+          <th>Nhà cung cấp</th>
+          <th>Trạng thái</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      
+      <tbody>
+        <ng-container *ngFor="let item of goods">
+          <tr>
+            <td>{{ item.maHangHoa }}</td>
+            <td>
+              <img
+                *ngIf="item.hinhAnh"
+                [src]="getImage(item.hinhAnh)"
+                class="goods-image">
+            </td>
+            <td>{{ item.tenHang }}</td>
+            <td>{{ item.loaiHang }}</td>
+            <td>{{ item.tenNhaCungCap }}</td>
+            <td>
+              <span
+                class="status-badge"
+                [ngClass]="item.trangThai ? 'active' : 'inactive'">
+                {{ item.trangThai ? 'Đang bán' : 'Ngừng bán' }}
+              </span>
+            </td>
+            <td>
+              <button (click)="viewDetail(item.maHangHoa)">👁️</button>
+              <button (click)="edit(item)">✏️</button>
+            </td>
+          </tr>
+
+          <tr *ngIf="expandedId === item.maHangHoa && detail">
+            <td colspan="7">
+              <div class="detail-expand">
+                <div class="section">
+                  <h4>📦 Thông tin hàng hóa</h4>
+                  <div><b>Đơn vị:</b> {{ detail.donVi }}</div>
+                  <div>
+                    <b>Khối lượng:</b> 
+                    {{ detail.khoiLuongTinh }} {{ detail.donViKhoiLuongTinh }}
+                  </div>
+                  <div><b>Ngày tạo:</b> {{ detail.ngayTao | date:'dd/MM/yyyy' }}</div>
+                </div>
+
+                <div class="section">
+                  <h4>💰 Giá</h4>
+                  <div><b>Giá nhập:</b> {{ detail.giaNhap | number }}</div>
+                  <div><b>Giá bán:</b> {{ detail.giaBan | number }}</div>
+                </div>
+
+                <div class="section">
+                  <h4>🏬 Tồn kho</h4>
+                  <div><b>Số lượng nguyên:</b> {{ detail.soLuongNguyenTon }}</div>
+                  <div>
+                    <b>Khối lượng tồn:</b> 
+                    {{ detail.khoiLuongTinhTon }} {{ detail.donViKhoiLuongTinh }}
+                  </div>
+                </div>
+
+                <div class="section">
+                  <h4>🏷️ Mã vạch</h4>
+                  <div class="barcode-container">
+                    <img [src]="getBarcodeImage(item.maHangHoa)" alt="Barcode" class="barcode-img">
+                    <div class="barcode-text">{{ detail.maVach }}</div>
+
+                    <div class="barcode-print-actions">
+                      <div class="qty-input">
+                        <label>SL in:</label>
+                        <input type="number" [(ngModel)]="printQuantity" min="1" max="100">
+                      </div>
+                      <button type="button" class="btn-print-barcode" (click)="printBarcode(item)">
+                        🖨️ Xuất PDF / In
+                      </button>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="section full-width">
+                  <h4>📝 Mô tả</h4>
+                  <textarea readonly>{{ detail.moTa }}</textarea>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+
+        <tr *ngIf="goods.length === 0">
+          <td colspan="7" class="no-data">Không có dữ liệu hàng hóa</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<div class="modal-overlay" *ngIf="isOpenModal" (click)="close()"></div>
+
+<div class="floating-tooltip"
+     *ngIf="showTooltip && detailLoai?.moTa"
+     [style.left.px]="tooltipX"
+     [style.top.px]="tooltipY">
+  {{ detailLoai?.moTa }}
+</div>
+
+<app-goods-form
+  *ngIf="isOpenModal"
+  [data]="selectedGoods"
+  [loaiHangList]="loaiHangList"
+  [nhaCungCaps]="nhaCungCaps"
+  (onSuccess)="success()"
+  (onClose)="close()">
+</app-goods-form>
+
+<!-- ===== NOTIFICATION ===== -->
+<app-notification (onConfirm)="handleConfirm($event)"></app-notification>

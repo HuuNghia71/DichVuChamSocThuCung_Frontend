@@ -1,0 +1,144 @@
+/* ==========================================
+   WRAPPER HIỆU ỨNG CHUYỂN TRANG
+========================================== */
+.step-wrapper {
+  animation: fadeIn 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   TOP BAR ĐỒNG BỘ VỚI TRANG CHÍNH
+========================================== */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 20px;
+  box-shadow: 6px 6px 15px rgba(0,0,0,0.1), -5px -5px 15px rgba(255,255,255,0.7);
+  
+  /* 👉 THÊM 2 DÒNG NÀY ĐỂ ÉP CHIỀU CAO BẰNG BƯỚC 1 */
+  min-height: 75px; 
+  box-sizing: border-box;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.actions button {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+  font-size: 14px;
+}
+
+.cancel { background: #f0f4f8; color: #486581; box-shadow: 3px 3px 8px rgba(0,0,0,0.05); }
+.save { background: linear-gradient(145deg, #4fa3e3, #3a8cd6); color: white; box-shadow: 0 4px 10px rgba(58,140,214,0.25); }
+.actions button:hover { transform: translateY(-2px) scale(1.03); }
+
+/* ==========================================
+   BẢNG & KHỐI NHÀ CUNG CẤP
+========================================== */
+.form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.supplier-group {
+  background: #fdfdfd;
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 4px 4px 10px rgba(0,0,0,0.03), -4px -4px 10px rgba(255,255,255,0.8);
+  border: 1px solid #f0f4f8;
+  margin-bottom: 25px;
+}
+
+.supplier-header {
+  font-weight: bold;
+  color: #555;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+.supplier-header span { color: #3a8cd6; }
+
+.table-container {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.05);
+}
+
+table { width: 100%; border-collapse: collapse; }
+thead { background: #f1faff; }
+th, td { padding: 12px 14px; text-align: center; font-size: 14px; }
+th { color: #3a8cd6; font-weight: 600; }
+tbody tr { border-bottom: 1px solid #f0f4f8; }
+
+/* ==========================================
+   DÒNG TỔNG TIỀN & GHI CHÚ
+========================================== */
+.total-row {
+  background: #fbfdff; 
+  border-top: 2px dashed #dbe9f6;
+}
+
+.money { font-weight: bold; color: #ff7b00; }
+.total-money { font-size: 16px; }
+
+.inline-note {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  height: 100%;
+}
+
+.note-title {
+  font-size: 12px;
+  color: #3a8cd6;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.inline-note .note-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px dashed #cce3f6; 
+  background: rgba(255, 255, 255, 0.5); 
+  box-shadow: none; 
+  font-family: inherit;
+  font-size: 13px;
+  color: #444;
+  min-height: 55px;
+  resize: vertical;
+  transition: all 0.3s ease;
+}
+
+.inline-note .note-textarea::placeholder { color: #9cb1c5; font-style: italic; }
+
+.inline-note .note-textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-style: solid;
+  border-color: #4fa3e3;
+  box-shadow: 0 4px 15px rgba(79, 163, 227, 0.15); 
+}

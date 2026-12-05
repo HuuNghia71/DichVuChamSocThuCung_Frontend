@@ -1,0 +1,141 @@
+<div class="container restock mt-4 step-wrapper" *ngIf="!showRestockForm && !showImportLogicForm">
+  <div class="top-bar">
+    <h2>Lịch sử Nhập Kho</h2>
+    <div class="actions">
+      <!-- Cập nhật ô input để gọi cdr.detectChanges() mượt hơn -->
+      <input type="text" placeholder="🔍 Tìm mã phiếu, tài khoản, số tiền..." 
+       [ngModel]="keyword" 
+       (ngModelChange)="keyword = $event; cdr.detectChanges()">
+      
+      <!-- Thêm nút Làm mới -->
+      <button type="button" class="btn-import-le" style="background: #64748b;" (click)="resetFilter()">Làm mới</button>
+      
+      <button type="button" class="btn-cancel" (click)="closeForm()">⬅️ Trở về</button>
+      <button class="btn-import-don" (click)="openRestockForm()">+ Nhập theo đơn</button>
+      <button class="btn-import-le" (click)="openImportLogicForm()">+ Nhập lẻ</button>
+    </div>    
+  </div>
+  
+  <!-- THANH BỘ LỌC DỮ LIỆU NHẬP KHO -->
+  <div class="filter-section">
+    <div class="filter-group">
+      <label>Từ ngày:</label>
+      <input type="date" [ngModel]="tuNgay" (ngModelChange)="tuNgay = $event; load()">
+    </div>
+    
+    <div class="filter-group">
+      <label>Đến ngày:</label>
+      <input type="date" [ngModel]="denNgay" (ngModelChange)="denNgay = $event; load()">
+    </div>
+    
+    <div class="filter-group">
+      <label>Loại hoạt động:</label>
+      <select [ngModel]="maHoatDong" (ngModelChange)="maHoatDong = $event; load()">
+        <option [ngValue]="-1">Tất cả hoạt động</option>
+        <option [ngValue]="1">Nhập theo đơn đặt</option>
+        <option [ngValue]="2">Nhập lẻ</option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label>Trạng thái:</label>
+      <select [ngModel]="trangThai" (ngModelChange)="trangThai = $event; load()">
+        <option [ngValue]="-1">Tất cả trạng thái</option>
+        <option [ngValue]="0">Đủ / Hoàn tất</option>
+        <option [ngValue]="1">Lệch</option>
+      </select>
+    </div>
+  </div>
+ 
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã phiếu nhập</th>
+          <th style="text-align: left;">Loại hoạt động</th>
+          <th>Mã phiếu đặt</th>
+          <th>Tài khoản nhập</th>
+          <th>Ngày lập</th>
+          <th>Tổng tiền vốn</th>
+          <th>Trạng thái</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      
+      <tbody>
+        <ng-container *ngFor="let phieu of filteredPhieuNhaps">
+          <tr>
+            <td><b>#{{ phieu.maPhieuTdk }}</b></td>
+            <td style="text-align: left;">
+              <span class="status-badge" style="background: #eef5fb; color: #3a8cd6;">
+                {{ phieu.tenHoatDong || 'Nhập kho hệ thống' }}
+              </span>
+            </td>
+            <td><b>#{{ phieu.maPhieuDatHang }}</b></td>
+            <td>{{ phieu.tenTaiKhoan || 'Chưa xác định' }}</td>
+            <td>{{ phieu.ngayLap | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td><span class="money">{{ (phieu.tongTien || 0) | number }} đ</span></td>
+            <td>
+              <span class="status-badge" [ngClass]="{
+                  'status-success': phieu.trangThai === 0,
+                  'status-warning': phieu.trangThai === 1
+              }">
+                {{ phieu.trangThai === 0 ? '✅ Hoàn tất' : '⚠️ Lệch' }}
+              </span>
+            </td>
+            <td>
+              <button title="Xem chi tiết phiếu nhập" class="btn-action" (click)="toggleDetail(phieu)">🧾</button>
+            </td>
+          </tr>
+
+          <tr *ngIf="expandedPhieuId === phieu.maPhieuTdk" class="detail-row">
+            <td colspan="8">
+              <div class="detail-container">
+                <div *ngIf="isLoadingDetail" class="loading">⏳ Đang lấy chi tiết...</div>
+                
+                <table class="sub-table" *ngIf="!isLoadingDetail">
+                  <thead>
+                    <tr>
+                      <th>Hình ảnh</th>
+                      <th>Tên hàng hóa</th>
+                      <th>Số lượng nhập</th>
+                      <th>Giá nhập</th>
+                      <th>Thành tiền</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of chiTietThayDoi">
+                      <td><img [src]="getImage(item.hinhAnh)" class="sub-product-img"></td>
+                      <td style="text-align: left;"><b>{{ item.tenHang }}</b></td>
+                      <td><b>{{ item.soLuong }}</b></td>
+                      <td>{{ item.giaNhap | number }}đ</td>
+                      <td class="money">{{ item.thanhTien | number }}đ</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+
+        <tr *ngIf="filteredPhieuNhaps.length === 0">
+          <td colspan="8" class="no-data">Không tìm thấy phiếu nhập kho nào.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CÁC COMPONENT FORM CON -->
+<app-warehouse-import-restock 
+  *ngIf="showRestockForm" 
+  (onClose)="closeRestockForm($event)"> 
+</app-warehouse-import-restock>
+
+<app-warehouse-import-logic 
+  *ngIf="showImportLogicForm" 
+  (onClose)="closeImportLogicForm($event)">
+</app-warehouse-import-logic>
+
+<!-- Component thông báo cho toàn bộ trang -->
+<app-notification></app-notification>

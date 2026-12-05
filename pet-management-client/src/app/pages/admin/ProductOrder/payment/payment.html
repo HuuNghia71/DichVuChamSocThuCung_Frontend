@@ -1,0 +1,140 @@
+<div class="container payment-page mt-4">
+
+    <div class="top-bar">
+      <h2>💸 Quản lý Thanh toán & Giao dịch</h2>
+      
+      <div class="actions">
+        <!-- Tìm kiếm theo Tên tài khoản, Số tiền, Mã thanh toán -->
+        <input type="text" placeholder="🔍 Tìm mã TT, số tiền, tên TK..." [(ngModel)]="keyword">
+        <button (click)="resetFilter()">Làm mới</button>
+        <button class="btn-add-payment" (click)="openAddPayment()">+ 💰 phiếu thu</button>
+        <button class="btn-add-payment" >+ 💰 phiếu trả</button>
+      </div>
+    </div>
+  
+    <!-- THANH BỘ LỌC DỮ LIỆU -->
+    <div class="filter-section">
+          
+      <div class="filter-group">
+        <label>Từ ngày:</label>
+        <input type="date" [ngModel]="tuNgay" (ngModelChange)="tuNgay = $event; load()">
+      </div>
+      
+      <div class="filter-group">
+        <label>Đến ngày:</label>
+        <input type="date" [ngModel]="denNgay" (ngModelChange)="denNgay = $event; load()">
+      </div>
+      
+      <div class="filter-group">
+        <label>Loại giao dịch:</label>
+        <select [ngModel]="loaiGiaoDich" (ngModelChange)="loaiGiaoDich = $event; load()">
+          <option [ngValue]="-1">Tất cả</option>
+          <option [ngValue]="1">Tiền bán hàng / Dịch vụ</option>
+          <option [ngValue]="2">Trả công nợ NCC</option>
+          <option [ngValue]="3">Chi phí vận hành</option>
+        </select>
+      </div>
+  
+      <div class="filter-group">
+        <label>Phương thức:</label>
+        <select [ngModel]="phuongThuc" (ngModelChange)="phuongThuc = $event; load()">
+          <option [ngValue]="-1">Tất cả</option>
+          <option [ngValue]="1">💵 Tiền mặt</option>
+          <option [ngValue]="2">💳 Chuyển khoản (VNPay/Momo)</option>
+        </select>
+      </div>
+  
+      <div class="filter-group">
+        <label>Loại phiếu xuất:</label>
+        <select [ngModel]="laXuatLe" (ngModelChange)="laXuatLe = $event; load()">
+          <option [ngValue]="null">Tất cả (Lẻ + Hóa đơn)</option>
+          <option [ngValue]="true">Xuất lẻ (Kèm phiếu kho)</option>
+          <option [ngValue]="false">Theo hóa đơn</option>
+        </select>
+      </div>
+  
+    </div>
+    
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã TT</th>
+            <th>Người thực hiện</th>
+            <th>Ngày giao dịch</th>
+            <th>Loại GD</th>
+            <th>Combo áp dụng</th>
+            <th>Phương thức</th>
+            <th>Tổng tiền</th>
+            <th>Thành tiền (Thực tế)</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        
+        <tbody>
+          <ng-container *ngFor="let item of filteredPayments">
+            
+            <tr>
+              <td><b>#{{ item.maThanhToan }}</b></td>
+              <td><span style="color: #3a8cd6; font-weight: 500;">{{ item.tenTaiKhoan || 'Unknown' }}</span></td>
+              <td>{{ item.ngayThanhToan | date:'dd/MM/yyyy HH:mm' }}</td>
+              
+              <!-- LOẠI GIAO DỊCH -->
+              <td>
+                <span class="status-badge" 
+                  [ngClass]="{
+                    'status-success': item.loaiGiaoDich === 1,
+                    'status-warning': item.loaiGiaoDich === 2,
+                    'status-danger': item.loaiGiaoDich === 3
+                  }">
+                  {{ item.loaiGiaoDich === 1 ? 'Thu tiền' : 
+                     item.loaiGiaoDich === 2 ? 'Trả nợ NCC' : 'Chi phí khác' }}
+                </span>
+              </td>
+  
+              <td>{{ item.tenCombo || '-' }}</td>
+              
+              <td>
+                <b style="color: #486581;">
+                  {{ item.phuongThucThanhToan === 1 ? '💵 Tiền mặt' : '💳 Chuyển khoản' }}
+                </b>
+              </td>
+  
+              <td>{{ (item.tongTien || 0) | number }} đ</td>
+              <td>
+                <span class="money">{{ (item.thanhTien || 0) | number }} đ</span>
+              </td>
+  
+              <td>
+                <button title="Sửa thông tin" class="btn-action" (click)="editPayment(item.maThanhToan)">✏️</button>
+                <button title="Xóa giao dịch" class="btn-action" (click)="deletePayment(item.maThanhToan)">🗑️</button>
+              </td>
+            </tr>
+  
+          </ng-container>
+  
+          <tr *ngIf="filteredPayments.length === 0">
+            <td colspan="9" class="no-data">Không tìm thấy giao dịch nào phù hợp.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+  </div>
+  
+  <!-- THÔNG BÁO GÓC MÀN HÌNH -->
+  <app-notification></app-notification>
+
+  <app-payment-order 
+  *ngIf="showPaymentOrder" 
+  (onClose)="closePaymentOrder()" 
+  (onSuccess)="handlePaymentSuccess()">
+</app-payment-order>
+
+
+<app-payment-update 
+  *ngIf="selectedPaymentIdForEdit !== null" 
+  [thanhToanId]="selectedPaymentIdForEdit" 
+  (onClose)="selectedPaymentIdForEdit = null" 
+  (onSuccess)="handleUpdateSuccess()">
+</app-payment-update>

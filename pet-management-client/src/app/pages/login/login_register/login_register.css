@@ -1,0 +1,112 @@
+.registration-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f4f8;
+    padding: 20px;
+  }
+  
+  .login-card, .info-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 600px;
+  }
+  
+  .btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .btn-google:hover { background: #f9f9f9; }
+  .btn-google img { width: 24px; }
+  
+  /* Styles cho Form */
+  .section-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .section-box h3 { margin-top: 0; color: #0f172a; font-size: 16px; margin-bottom: 15px;}
+  
+  .grid-2-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  
+  .col-span-2 { grid-column: span 2; }
+  
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #475569;
+  }
+  
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+  }
+  
+  .form-group input:focus, .form-group select:focus {
+    border-color: #0ea5e9;
+  }
+  
+  /* Checkbox Toggle */
+  .add-pet-toggle {
+    margin-bottom: 20px;
+    padding: 0 10px;
+  }
+  
+  .checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #0284c7;
+  }
+  
+  /* Upload Box */
+  .upload-wrapper { display: flex; align-items: center; gap: 15px; }
+  .img-preview { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+  .btn-upload { background: #e0f2fe; color: #0284c7; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold;}
+  
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .btn-primary:hover { background: #0284c7; }
+  
+  .back-btn {
+    background: none; border: none; color: #64748b; display: flex; align-items: center; gap: 5px; cursor: pointer; margin-bottom: 20px; font-weight: 500;
+  }

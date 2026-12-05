@@ -1,0 +1,134 @@
+<div class="step-wrapper mt-4">
+    <!-- TOP BAR VÀ FILTER SECTION GIỮ NGUYÊN BÊN TRÊN NHÉ... -->
+    <div class="top-bar">
+      <h3 style="color: #3a8cd6; margin: 0;">🩺 Quản Lý Phiếu Khám Bệnh</h3>
+      <div class="actions">
+        <input type="text" class="search-input" placeholder="🔍 Tên KH, thú cưng, số tiền (VD: 123,000)..." 
+               [ngModel]="keyword" (ngModelChange)="keyword = $event; applyFilter(); cdr.detectChanges()">
+        <button type="button" class="btn-import" style="background: #64748b;" (click)="resetFilter()">Làm mới</button>
+        <button type="button" class="btn-import" style="background: #10b981;" (click)="openAddDrawer()">+ Tạo phiếu</button>
+      </div>
+    </div>
+  
+    <div class="filter-section">
+      <div class="filter-group">
+        <label>Trạng thái khám:</label>
+        <select [ngModel]="selectedTrangThai" (ngModelChange)="selectedTrangThai = $event; applyFilter()">
+          <option [ngValue]="-1">Tất cả trạng thái</option>
+          <option [ngValue]="0">🟡 Chờ khám</option>
+          <option [ngValue]="1">🟢 Đã xong</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Lọc theo ngày khám:</label>
+        <div class="date-inputs">
+          <input type="date" [ngModel]="fromDate" (ngModelChange)="fromDate = $event; applyFilter()">
+          <span style="font-weight: bold; color: #64748b; margin: 0 5px;">-</span>
+          <input type="date" [ngModel]="toDate" (ngModelChange)="toDate = $event; applyFilter()">
+        </div>
+      </div>
+    </div>
+    
+    <!-- BẢNG HIỂN THỊ DANH SÁCH -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 70px;">Mã</th>
+            <th>Tên Khách Hàng</th>
+            <th>Tên Thú Cưng</th>
+            <th>Số Điện Thoại</th>
+            <th>Ngày Khám</th>
+            <th>Tổng Tiền</th>
+            <th>Trạng Thái</th>
+            <th style="width: 130px;">Hành Động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 👉 SỬ DỤNG NG-CONTAINER ĐỂ NHÓM 2 DÒNG -->
+          <ng-container *ngFor="let item of filteredPhieuKhams">
+            
+            <!-- DÒNG CHÍNH -->
+            <tr [class.row-active]="expandedPhieuId === item.maPhieuKham">
+              <td><b>#{{ item.maPhieuKham }}</b></td>
+              <td><b>{{ item.tenKhachHang || '---' }}</b></td>
+              <td><span style="color: #2b6cb0; font-weight: 500;">{{ item.tenThuCung || '---' }}</span></td>
+              <td>{{ item.soDienThoai || '---' }}</td>
+              <td>
+                <div style="font-size: 13px; font-weight: bold; color: #d97706;">
+                  {{ item.ngayKham | date:'dd/MM/yyyy HH:mm' }}
+                </div>
+              </td>
+              <td>
+                <b style="color: #059669;">{{ item.tongTien ? (item.tongTien | number) + 'đ' : '0đ' }}</b>
+              </td>
+              <td>
+                <span class="status-badge" [ngClass]="{'status-0': item.trangThai === 0, 'status-2': item.trangThai === 1}">
+                  {{ item.trangThai === 0 ? '🟡 Chờ khám' : item.trangThai === 1 ? '🟢 Đã xong' : 'Không xác định' }}
+                </span>
+              </td>
+              <td>
+                <div style="display: flex; gap: 8px; justify-content: center; align-items: center;">
+                  <!-- Bấm để gọi hàm toggleDetail mở/đóng dòng ẩn -->
+                  <button type="button" class="icon-btn" (click)="toggleDetail(item)" title="Xem chi tiết">
+                    {{ expandedPhieuId === item.maPhieuKham ? '🔽' : '👁️' }}
+                  </button>
+                  <button type="button" class="icon-btn" (click)="openEditDrawer(item)" title="Cập nhật">✏️</button>
+                  <button type="button" class="icon-btn" (click)="deletePhieuKham(item.maPhieuKham)" title="Xóa">🗑️</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 👉 DÒNG CHI TIẾT (Chỉ xổ xuống khi bấm 👁️) -->
+            <tr *ngIf="expandedPhieuId === item.maPhieuKham" class="detail-row">
+              <td colspan="8">
+                <div class="detail-box">
+                  
+                  <div *ngIf="isLoadingDetail" style="padding: 10px; color: #64748b;">
+                    ⏳ Đang tải dữ liệu chi tiết...
+                  </div>
+
+                  <div *ngIf="!isLoadingDetail && expandedDetail" class="detail-grid">
+                    <div class="detail-col">
+                      <span class="d-label">Bác sĩ / Người lập phiếu:</span>
+                      <span class="d-val account-badge">🧑‍⚕️ {{ expandedDetail.tenTaiKhoan || '---' }}</span>
+                    </div>
+                    <div class="detail-col">
+                      <span class="d-label">Nhiệt độ cơ thể:</span>
+                      <span class="d-val">{{ expandedDetail.nhietDo ? expandedDetail.nhietDo + ' °C' : '---' }}</span>
+                    </div>
+                    <div class="detail-col">
+                      <span class="d-label">Triệu chứng ban đầu:</span>
+                      <span class="d-val">{{ expandedDetail.trieuChung || 'Không ghi nhận' }}</span>
+                    </div>
+                    <div class="detail-col">
+                      <span class="d-label">Kết luận chẩn đoán:</span>
+                      <span class="d-val" style="color: #b30000; font-weight: bold;">
+                        {{ expandedDetail.ketLuanDoan || 'Chưa có kết luận' }}
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
+              </td>
+            </tr>
+
+          </ng-container>
+  
+          <tr *ngIf="filteredPhieuKhams.length === 0">
+            <td colspan="8" class="no-data">Không tìm thấy phiếu khám nào phù hợp.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+</div>
+
+<app-healthcare-form
+  *ngIf="isOpenModal"
+  [isOpenModal]="isOpenModal"
+  [data]="selectedPhieu"
+  [mode]="modalMode"
+  (onClose)="closeModal()"
+  (onSuccess)="handleSuccess($event)"
+  (onError)="handleError($event)">
+</app-healthcare-form>

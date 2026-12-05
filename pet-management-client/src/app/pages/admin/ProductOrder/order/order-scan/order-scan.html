@@ -1,0 +1,90 @@
+<div class="step-wrapper">
+    <div class="top-bar">
+      <h3 style="color: #2980b9; margin: 0;">📷 Quét mã vạch sản phẩm tạo đơn</h3>
+      <div class="actions">
+        <button type="button" class="cancel" (click)="closeScan()">⬅️ Quay lại danh sách</button>
+      </div>
+    </div>
+  
+    <div class="scan-layout">
+      
+     
+  
+      <!-- CỘT Trái: KẾT QUẢ QUÉT ĐƯỢC -->
+      <div class="result-pane">
+        <h4>📋 Hàng hóa đã quét ({{ scannedItems.length }})</h4>
+        
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 60px;">Hình ảnh</th>
+                <th>Sản phẩm</th>
+                <th>Nhà cung cấp</th>
+                <th>Tồn nguyên</th>
+                <th>Trạng thái</th>
+                <th style="width: 110px;">Số lượng bán</th>
+                <th style="width: 50px;">Xóa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let p of scannedItems">
+                <td><img [src]="getImage(p.hinhAnh)" alt="Ảnh" class="product-img" /></td>
+                <td style="text-align: left;">
+                  <b>{{ p.tenHang }}</b><br>
+                  <small style="color: #888;">{{ p.donVi }} ( {{ p.khoiLuongTinh }} {{ p.donViKhoiLuongTinh }} )</small>
+                </td>
+                <td>{{ p.tenNhaCungCap }}</td>
+                <td style="color: #27ae60; font-weight: bold;">{{ p.soLuongNguyenTon }}</td>
+                <td>
+                  <span class="status-badge" [ngClass]="p.trangThai === 0 || p.trangThai === 2 ? 'active' : 'inactive'">
+                    {{ p.trangThai === 0 ? 'Đang bán' : (p.trangThai === 2 ? 'Sắp hết' : 'Hết/Ngưng') }}
+                  </span>
+                </td>
+                <td>
+                  <input type="number" class="qty-input" min="1" [(ngModel)]="p.soLuongXuat" placeholder="1">
+                </td>
+                <td>
+                  <button type="button" class="btn-delete" (click)="removeItem(p)" title="Xóa">❌</button>
+                </td>
+              </tr>
+  
+              <tr *ngIf="scannedItems.length === 0">
+                <td colspan="7" class="no-data">Chưa có sản phẩm nào được quét. Hãy hướng camera vào mã vạch!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+  
+        <div class="scan-actions" *ngIf="scannedItems.length > 0">
+          <button type="button" class="save-export" (click)="confirm()">Xác nhận chọn các món này ➡️</button>
+        </div>
+  
+      </div>
+
+       <!-- CỘT Phải: CAMERA DROIDCAM -->
+       <div class="camera-pane">
+        <h4>Thiết lập DroidCam</h4>
+        <div class="connection-form">
+          <input [(ngModel)]="ipAddress" placeholder="IP DroidCam">
+          <input [(ngModel)]="port" style="width: 70px;">
+          <button type="button" class="btn-connect" (click)="startCamera()" *ngIf="!isStreaming">Kết nối</button>
+          <button type="button" class="btn-disconnect" (click)="stopCamera()" *ngIf="isStreaming">Ngắt</button>
+        </div>
+  
+        <div class="video-section">
+          <img #cameraFeed 
+               *ngIf="isStreaming" 
+               [src]="streamUrl" 
+               crossOrigin="anonymous" 
+               class="live-feed">
+               
+          <div *ngIf="!isStreaming" class="placeholder">
+            <p>Chưa có tín hiệu camera</p>
+            <span>Nhập IP DroidCam và ấn Kết nối để quét</span>
+          </div>
+        </div>
+      </div>
+  
+    </div>
+  </div>

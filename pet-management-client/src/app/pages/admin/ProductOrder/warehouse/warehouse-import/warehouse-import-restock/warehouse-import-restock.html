@@ -1,0 +1,117 @@
+<div class="container restock mt-4 step-wrapper" *ngIf="!importDetails">
+  <div class="top-bar">
+    <h2>🛒 Chọn đơn đặt hàng (Restock)</h2>
+    <div class="actions">
+      <input type="text" placeholder="🔍 Tìm mã phiếu..." [(ngModel)]="keyword">
+      <button class="btn-cancel" (click)="onClose.emit()">Hủy bỏ</button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã phiếu</th>
+          <th>Nhà cung cấp</th>
+          <th>Ngày đặt</th>
+          <th>Tổng tiền</th>
+          <th>Trạng thái</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let order of filteredOrders">
+          <tr>
+            <td><b>#{{ order.maPhieuDatHang }}</b></td>
+            <td>{{ order.tenNhaCungCap }}</td>
+            <td>{{ order.ngayDat | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td><span class="money">{{ (order.tongTien || 0) | number }} đ</span></td>
+            <td>
+              <span class="status-badge" 
+                [ngClass]="{
+                  'status-pending': order.trangThai === 0,
+                  'status-warning': order.trangThai === 2
+                }">
+                {{ order.trangThai === 0 ? '⏳ Chờ xác nhận' : '⚠️ Đã nhập lệch' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn-action" title="Xem chi tiết" (click)="toggleDetail(order.maPhieuDatHang)">🧾</button>
+              <button class="btn-action" title="Nhập kho" (click)="startImport(order)">📥</button>
+            </td>
+          </tr>
+          <tr *ngIf="expandedOrderId === order.maPhieuDatHang" class="detail-row">
+            <td colspan="6">
+              <div class="detail-container">
+                <div *ngIf="isLoadingDetail" class="loading">⏳ Đang tải...</div>
+                <table class="sub-table" *ngIf="!isLoadingDetail">
+                  <thead>
+                    <tr>
+                      <th>Hình ảnh</th>
+                      <th>Tên hàng</th>
+                      <th>Đã đặt</th>
+                      <th>Đã nhập</th>
+                      <th>Trạng thái</th>
+                      <th>Đơn giá</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of orderDetails">
+                      <td><img [src]="getImage(item.hinhAnh)" class="sub-product-img"></td>
+                      <td style="text-align: left;">{{ item.tenHang }}</td>
+                      <td>{{ item.soLuongDat }}</td>
+                      <td><b>{{ item.soLuongDaNhap }}</b></td>
+                      <td>
+                        <span class="status-badge" [ngClass]="{
+                          'status-pending': item.trangThai === 0,
+                          'status-success': item.trangThai === 1,
+                          'status-warning': item.trangThai === 2
+                        }">
+                          {{ item.trangThai === 1 ? '✅ Đủ' : (item.trangThai === 2 ? '⚠️ Lệch' : '⏳ Chưa') }}
+                        </span>
+                      </td>
+                      <td>{{ item.donGiaDat | number }}đ</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="container restock mt-4 step-wrapper" *ngIf="importDetails">
+  <div class="top-bar">
+    <div class="info-header">
+      <h2>📥 Nhập kho đơn #{{ selectedOrder?.maPhieuDatHang }}</h2>
+    </div>
+    <div class="actions">
+      <button class="btn-cancel" (click)="importDetails = null">⬅️ Quay lại</button>
+      <button class="btn-action" style="background: #d4edda; color: #155724; padding: 10px;" (click)="confirmImport()">✅ Xác nhận nhập kho</button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr><th>Hình ảnh</th><th>Tên hàng</th><th>Số lượng đặt</th><th>Số lượng nhập</th><th>Đã nhập</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of importDetails">
+          <td><img [src]="getImage(item.hinhAnh)" class="sub-product-img"></td>
+          <td style="text-align: left;">{{ item.tenHang }}</td>
+          <td>{{ item.soLuongDat }}</td>
+          <td><b>{{ item.soLuongDaNhap }}</b></td>
+          <td>
+            <input type="number" class="qty-input" [(ngModel)]="item.soLuongNhap" min="0">
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-notification></app-notification>

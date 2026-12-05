@@ -1,0 +1,73 @@
+<div class="container combo mt-4">
+    <div class="top-bar">
+        <h2>🎁 Gói dịch vụ (Combo)</h2>
+        <div class="actions">
+          <button (click)="openAdd()">+ Thêm Combo</button>
+        </div>
+    </div>
+
+  <div class="combo-grid">
+
+    <div class="combo-card" *ngFor="let c of combos">
+  
+      <!-- HEADER -->
+      <div class="combo-header">
+        <h3>{{ c.tenCombo }}</h3>
+  
+        <span 
+          class="status-badge"
+          [ngClass]="{
+            'status-active': c.trangThai === 'Đang sử dụng',
+            'status-inactive': c.trangThai !== 'Đang sử dụng'
+          }">
+          {{ c.trangThai }}
+        </span>
+      </div>
+  
+      <!-- BODY -->
+      <div class="combo-body">
+  
+        <div class="combo-info">
+          <span>💰 Giá</span>
+          <b class="price">{{ c.gia | number }}đ</b>
+        </div>
+  
+        <div class="combo-info">
+          <span>📊 Lượt dùng</span>
+          <b>{{ c.soLanSuDung }} lần</b>
+        </div>
+  
+        <div class="combo-desc">
+          {{ c.moTa || 'Không có mô tả' }}
+        </div>
+  
+      </div>
+  
+      <!-- ACTION -->
+      <div class="combo-actions">
+        <button class="btn-edit" (click)="edit(c)">✏️</button>
+  
+        <button 
+          class="btn-toggle"
+          (click)="toggleStatus(c)">
+          {{ c.trangThai === 'Đang sử dụng' ? '🚫' : '✅' }}
+        </button>
+      </div>
+  
+    </div>
+  
+  </div>
+
+  <!-- Nhúng form thêm/sửa vào đây -->
+  <app-combo-form
+    [combo]="selectedCombo"
+    [isOpenModal]="isOpenModal"
+    (onClose)="close()"
+    (onSuccess)="handleSuccess($event)"
+    (onError)="handleError($event)">
+  </app-combo-form>
+
+</div>
+
+
+<app-notification></app-notification>

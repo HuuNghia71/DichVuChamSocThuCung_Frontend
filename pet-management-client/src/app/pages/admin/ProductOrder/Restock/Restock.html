@@ -1,0 +1,181 @@
+<div class="container restock mt-4">
+
+  <div class="top-bar" *ngIf="!showStep1 && !showStep2">
+    <h2>🚚 Quản lý đặt hàng (Restock)</h2>
+    
+    <div class="actions">
+      <input type="text" placeholder="🔍 Tìm theo mã phiếu, số tiền..." [(ngModel)]="keyword">
+      <!-- Đổi nút Làm mới thành Gọi hàm resetFilter -->
+      <button (click)="resetFilter()">Làm mới</button>
+      <button class="btn-add-order" (click)="openAddOrder()">+ 🛒 Đặt hàng</button>
+    </div>
+  </div>
+
+ <!-- THANH BỘ LỌC DỮ LIỆU -->
+ <div class="filter-section" *ngIf="!showStep1 && !showStep2">
+        
+  <div class="filter-group">
+    <label>Từ ngày:</label>
+    <!-- Ép gán tuNgay = $event trước, sau đó mới gọi load() -->
+    <input type="date" [ngModel]="tuNgay" (ngModelChange)="tuNgay = $event; load()">
+  </div>
+  
+  <div class="filter-group">
+    <label>Đến ngày:</label>
+    <input type="date" [ngModel]="denNgay" (ngModelChange)="denNgay = $event; load()">
+  </div>
+  
+  <div class="filter-group">
+    <label>Nhà cung cấp:</label>
+    <select [ngModel]="maNhaCungCap" (ngModelChange)="maNhaCungCap = $event; load()">
+      <option value="">Tất cả NCC</option>
+      <option *ngFor="let ncc of nhaCungCaps" [value]="ncc.maNhaCungCap">
+        {{ ncc.tenNhaCungCap }}
+      </option>
+    </select>
+  </div>
+  
+  <div class="filter-group">
+    <label>Trạng thái:</label>
+    <select [ngModel]="trangThai" (ngModelChange)="trangThai = $event; load()">
+      <option [ngValue]="-1">Tất cả trạng thái</option>
+      <option [ngValue]="0">Chờ xác nhận</option>
+      <option [ngValue]="1">Đã nhập kho</option>
+      <option [ngValue]="2">Đã nhập lệch</option>
+      <option [ngValue]="3">Đã hủy đơn</option>
+    </select>
+  </div>
+
+</div>
+  
+    <div class="table-container" *ngIf="!showStep1 && !showStep2">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã phiếu</th>
+            <th>Nhà cung cấp</th>
+            <th>Ngày đặt</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        
+        <tbody>
+          <ng-container *ngFor="let order of filteredOrders">
+            
+            <tr>
+              <td><b>#{{ order.maPhieuDatHang }}</b></td>
+              <td>{{ order.tenNhaCungCap }}</td>
+              <td>{{ order.ngayDat | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>
+                <span class="money">{{ (order.tongTien || 0) | number }} đ</span>
+              </td>
+              <td>
+                <span class="status-badge" 
+                  [ngClass]="{
+                    'status-pending': order.trangThai === 0,
+                    'status-success': order.trangThai === 1,
+                    'status-warning': order.trangThai === 2,
+                    'status-danger': order.trangThai === 3
+                  }">
+                  {{ order.trangThai === 0 ? '⏳ Chờ xác nhận' : 
+                     order.trangThai === 1 ? '✅ Đã nhập kho' : 
+                     order.trangThai === 2 ? '⚠️ Đã nhập lệch' : '❌ Đã hủy đơn' }}
+                </span>
+              </td>
+              <td>
+                <button title="In phiếu đặt hàng" class="btn-action" (click)="printOrder(order)">
+                  🖨️
+                </button>
+                <button title="Xem chi tiết đơn" class="btn-action" (click)="toggleDetail(order.maPhieuDatHang)">
+                  🧾
+                </button>
+                <button title="Hủy phiếu đặt" class="btn-action" *ngIf="order.trangThai === 0" (click)="deleteOrder(order.maPhieuDatHang)">
+                  🗑️
+                </button>
+                <button title="Xem ghi chú" class="btn-action" *ngIf="order.ghiChu" (click)="viewNote(order.ghiChu)">
+                  ⚠️
+                </button>
+              </td>
+            </tr>
+
+            <tr *ngIf="expandedOrderId === order.maPhieuDatHang" class="detail-row">
+              <td colspan="6">
+                <div class="detail-container">
+                  
+                  <div *ngIf="isLoadingDetail" class="loading">⏳ Đang lấy chi tiết đơn hàng...</div>
+                  
+                  <table class="sub-table" *ngIf="!isLoadingDetail">
+                    <thead>
+                      <tr>
+                        <th style="width: 70px;">Hình ảnh</th>
+                        <th style="text-align: left;">Tên hàng hóa</th>
+                        <th>Số lượng đặt</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of orderDetails">
+                        <td>
+                          <img [src]="getImage(item.hinhAnh)" class="sub-product-img">
+                        </td>
+                        <td style="text-align: left;">
+                          <b>{{ item.tenHang }}</b> <br>
+                          <small style="color: #888;">Đơn vị: {{ item.donVi }}</small>
+                        </td>
+                        <td><b>{{ item.soLuongDat }}</b></td>
+                        <td>{{ item.donGiaDat | number }}đ</td>
+                        <td class="money">{{ (item.soLuongDat * item.donGiaDat) | number }}đ</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                </div>
+              </td>
+            </tr>
+
+          </ng-container>
+
+          <tr *ngIf="filteredOrders.length === 0">
+            <td colspan="6" class="no-data">Không tìm thấy phiếu đặt hàng nào.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <app-restock-form 
+      *ngIf="showStep1" 
+      (onClose)="closeForms()" 
+      (onNext)="goToStep2($event)">
+    </app-restock-form>
+  </div>
+  
+  <app-notification></app-notification>
+
+<app-restock-detail 
+  *ngIf="showStep2" 
+  [selectedItems]="cartData" 
+  (onBack)="openAddOrder()" 
+  (onSuccess)="finishOrder()">
+</app-restock-detail>
+
+
+<div class="note-overlay" *ngIf="selectedNote" (click)="closeNote()">
+  <div class="note-modal" (click)="$event.stopPropagation()">
+    
+    <div class="note-header">
+      <h3>⚠️ Ghi chú đơn hàng</h3>
+      <button class="close-btn" (click)="closeNote()">✖</button>
+    </div>
+    
+    <div class="note-body">
+      {{ selectedNote }}
+    </div>
+    
+    <div class="actions" style="margin-top: 15px; border-top: none; padding-top: 0;">
+      <button class="cancel" style="width: 100%;" (click)="closeNote()">Đóng</button>
+    </div>
+    
+  </div>
+</div>

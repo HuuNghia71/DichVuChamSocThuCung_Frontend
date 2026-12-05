@@ -1,0 +1,253 @@
+<div class="container supplier mt-4">
+
+    <!-- HEADER -->
+    <div class="top-bar">
+  
+      <h2>🏢 Quản lý nhà cung cấp</h2>
+  
+      <div class="actions">
+  
+        <input
+          type="text"
+          placeholder="🔍 Tìm theo mã, tên hoặc SĐT..."
+          [(ngModel)]="keyword">
+  
+        <button (click)="load()">Làm mới</button>
+  
+        <button (click)="openAdd()">+ Thêm</button>
+  
+      </div>
+  
+    </div>
+  
+    <!-- TABLE -->
+    <div class="table-container">
+  
+      <table>
+  
+        <thead>
+  
+          <tr>
+            <th>Mã NCC</th>
+            <th>Tên nhà cung cấp</th>
+            <th>Số điện thoại</th>
+            <th>Công nợ</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+  
+        </thead>
+  
+        <tbody>
+  
+          <ng-container *ngFor="let s of filteredSuppliers">
+  
+            <tr>
+  
+              <td>{{ s.maNhaCungCap }}</td>
+  
+              <td>{{ s.tenNhaCungCap }}</td>
+  
+              <td>{{ s.soDienThoai }}</td>
+  
+              <td>
+  
+                <span class="money">
+  
+                  {{ (s.congNo || 0) | number }}
+  
+                  đ
+  
+                </span>
+  
+              </td>
+  
+              <td>
+  
+                <span
+                  class="status-badge"
+                  [ngClass]="s.trangThai ? 'status-active' : 'status-inactive'">
+  
+                  {{ s.trangThai ? 'Đang hoạt động' : 'Ngưng hoạt động' }}
+  
+                </span>
+  
+              </td>
+  
+              <td>
+  
+                <button
+                  title="Chi tiết"
+                  (click)="viewDetail(s.maNhaCungCap)">
+  
+                  👁️
+  
+                </button>
+
+                <button
+                  title="Danh sách sản phẩm"
+                  (click)="viewProducts(s.maNhaCungCap)">
+                  📋
+                </button>
+  
+                <button
+                  title="Sửa"
+                  (click)="edit(s)">
+  
+                  ✏️
+  
+                </button>
+  
+                <button
+                  class="btn-action"
+                  [title]="
+                    s.trangThai
+                      ? 'Khóa nhà cung cấp'
+                      : 'Mở khóa nhà cung cấp'
+                  "
+                  (click)="delete(s.maNhaCungCap)">
+
+                  {{
+                    s.trangThai
+                      ? '🔒'
+                      : '🔓'
+                  }}
+
+                </button>
+  
+              </td>
+  
+            </tr>
+  
+            <!-- DETAIL -->
+  
+            <tr
+              *ngIf="expandedId === s.maNhaCungCap && detail">
+  
+              <td colspan="6">
+  
+                <div class="detail-expand">
+  
+                  <!-- CHI TIẾT -->
+  
+                  <div class="section">
+
+                    <h4>📍 Thông tin liên hệ</h4>
+                
+                    <div class="info-grid">
+                
+                        <div>
+                            <b>Email:</b><br>
+                            {{ detail.email || 'Chưa có' }}
+                        </div>
+                
+                        <div>
+                            <b>Mã số thuế:</b><br>
+                            {{ detail.maSoThue || 'Chưa có' }}
+                        </div>
+                
+                        <div>
+                            <b>Địa chỉ:</b><br>
+                            {{ detail.diaChi || 'Chưa có' }}
+                        </div>
+                
+                        <div>
+                            <b>Người liên hệ:</b><br>
+                            {{ detail.tenNguoiLienHe || 'Chưa có' }}
+                        </div>
+                
+                    </div>
+                
+                </div>
+  
+                </div>
+  
+              </td>
+  
+            </tr>
+
+            <!-- DANH SÁCH HÀNG HÓA -->
+
+            <tr *ngIf="expandedProductId===s.maNhaCungCap">
+
+              <td colspan="6">
+          
+                  <div class="detail-expand">
+          
+                      <div class="section" style="grid-column:span 2;">
+          
+                          <h4>📋 Danh sách sản phẩm</h4>
+          
+                          <table class="product-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã</th>
+                                    <th>Hình ảnh</th> <th>Tên hàng</th>
+                                    <th>Giá nhập</th>
+                                    <th>Đơn vị</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let p of products">
+                                    <td>{{p.maHangHoa}}</td>
+                                    
+                                    <td>
+                                      <img [src]="getImage(p.hinhAnh)" alt="Ảnh sản phẩm" class="product-img" />
+                                    
+                                      <span *ngIf="!p.hinhAnh" class="no-img">Không có ảnh</span>
+                                    </td>
+                        
+                                    <td>{{p.tenHang}}</td>
+                                    <td>{{p.giaNhap | number}} đ</td>
+                                    <td>{{p.donVi}}</td>
+                                </tr>
+                                <tr *ngIf="products.length==0">
+                                    <td colspan="5"> Nhà cung cấp chưa có sản phẩm.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+          
+                      </div>
+          
+                  </div>
+          
+              </td>
+          
+          </tr>
+  
+          </ng-container>
+  
+          <!-- EMPTY -->
+  
+          <tr *ngIf="filteredSuppliers.length === 0">
+  
+            <td colspan="6" class="no-data">
+  
+              Không có nhà cung cấp nào.
+  
+            </td>
+  
+          </tr>
+  
+        </tbody>
+  
+      </table>
+  
+    </div>
+  
+  </div>
+  
+
+  <app-supplier-form
+    *ngIf="isOpenModal"
+    [data]="selectedSupplier"
+    (onClose)="close()"
+    (onSuccess)="success($event)"
+    (onError)="handleError($event)">
+  </app-supplier-form>
+  
+  <!-- Notification -->
+  
+  <app-notification>
+  </app-notification>

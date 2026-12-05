@@ -1,0 +1,243 @@
+.account {
+    padding: 20px;
+  }
+  
+  /* HEADER */
+  
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    background: white;
+  
+    padding: 15px 20px;
+  
+    border-radius: 20px;
+  
+    margin-bottom: 20px;
+  
+    box-shadow:
+      6px 6px 15px rgba(0,0,0,0.1),
+      -5px -5px 15px rgba(255,255,255,0.7);
+  }
+  
+  .actions {
+    display: flex;
+    gap: 10px;
+  }
+  
+  /* ===== SEARCH BOX ===== */
+
+.search-box {
+  display: flex;
+  align-items: center;
+
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+
+  height: 42px;
+
+  box-shadow:
+    inset 2px 2px 6px rgba(0,0,0,0.1);
+
+  transition: 0.3s;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+
+  padding: 0 14px;
+  height: 100%;
+
+  width: 220px;
+  font-size: 14px;
+
+  background: transparent;
+
+  transition: 0.3s;
+}
+
+/* kéo dài khi focus */
+.search-box input:focus {
+  width: 320px;
+}
+
+/* viền sáng khi focus */
+.search-box:focus-within {
+  box-shadow:
+    inset 2px 2px 6px rgba(0,0,0,0.1),
+    0 0 0 2px rgba(58,140,214,0.15);
+}
+
+.search-box button {
+  border: none;
+
+  height: 100%;
+  width: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    145deg,
+    #4fa3e3,
+    #3a8cd6
+  );
+
+  color: white;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+.search-box button:hover {
+  background: linear-gradient(
+    145deg,
+    #3a8cd6,
+    #2f7dc4
+  );
+}
+  
+.actions > button {
+  border: none;
+
+  padding: 10px 16px;
+
+  color: white;
+
+  cursor: pointer;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #4fa3e3,
+      #3a8cd6
+    );
+
+  transition: all 0.3s ease;
+}
+
+/* hiệu ứng nổi */
+.actions > button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 18px rgba(58,140,214,0.35);
+}
+
+/* hiệu ứng bấm */
+.actions > button:active {
+  transform: translateY(0);
+}
+  
+  /* TABLE */
+  
+  .table-container {
+  
+    background: white;
+  
+    border-radius: 20px;
+  
+    overflow: hidden;
+  
+    box-shadow:
+      8px 8px 20px rgba(0,0,0,0.1),
+      -5px -5px 15px rgba(255,255,255,0.7);
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  thead {
+    background: #f2f8ff;
+  }
+  
+  th,
+  td {
+    padding: 12px;
+    text-align: center;
+  }
+  
+ 
+  tbody tr {
+    transition: 0.25s;
+  }
+  
+  tbody tr:hover {
+    background: #f9f9f9;
+    transform: scale(1.01);
+  }
+  
+  /* STATUS */
+  
+  .status-badge {
+  
+    padding: 5px 12px;
+  
+    border-radius: 20px;
+  
+    font-size: 13px;
+  
+    font-weight: 600;
+  }
+  
+  .active {
+    background: #d4edda;
+    color: #155724;
+  }
+  
+  .inactive {
+    background: #f8d7da;
+    color: #721c24;
+  }
+  
+  /* ACTION */
+  
+  .btn-action {
+  
+    border: none;
+  
+    background: transparent;
+  
+    cursor: pointer;
+  
+    font-size: 18px;
+  
+    margin: 0 5px;
+  }
+  
+  .btn-action:hover {
+    transform: scale(1.2);
+  }
+
+  .status-badge{
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .active{
+    background: #d4edda;
+    color: #155724;
+  }
+  
+  .locked{
+    background: #f8d7da;
+    color: #721c24;
+  }
+
+  .top-bar:hover {
+    box-shadow:
+      8px 8px 20px rgba(0,0,0,0.12),
+      -5px -5px 15px rgba(255,255,255,0.8);
+  }

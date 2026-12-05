@@ -1,0 +1,189 @@
+/* ===== OVERLAY ===== */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(2px);
+    z-index: 998;
+  }
+  
+  /* ===== DRAWER ===== */
+  .drawer {
+    position: fixed;
+  
+    top: 10vh;               /* Cố định top giống Pet Form */
+    right: 0;                /* Đưa sát về lề phải */
+  
+    width: 440px;            /* Tăng độ rộng cho cân đối khi ở giữa */
+    max-width: 100%;
+  
+    height: auto;
+    max-height: 90vh; /* 👈 tránh tràn màn */
+  
+    background: linear-gradient(145deg, #f8fbff, #eef5fb);
+  
+    display: flex;
+    flex-direction: column;
+  
+    overflow: hidden;
+  
+    border-radius: 20px 0 0 20px; /* Chỉ bo góc trái giống Pet Form */
+  
+    box-shadow:
+      -6px 0 12px rgba(255,255,255,0.9),
+      -4px 0 10px rgba(0,0,0,0.05);
+  
+    z-index: 999;
+    animation: slideIn 0.3s ease;
+  }
+  
+  /* ===== ANIMATION ===== */
+  @keyframes slideIn {
+    from { right: -460px; opacity: 0; }
+    to { right: 0; opacity: 1; }
+  }
+  
+  /* ===== HEADER ===== */
+  .drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .drawer-header h3 {
+    margin: 0;
+    color: #3a8cd6;
+    font-size: 16px;
+  }
+  
+  /* CLOSE BUTTON */
+  .close-btn {
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    color: #999;
+    transition: 0.2s;
+  }
+  
+  .close-btn:hover {
+    color: #f44336;
+    transform: scale(1.2);
+  }
+  
+  /* ===== BODY ===== */
+  .drawer-body {
+    padding: 12px 16px;
+    overflow-y: auto;
+  }
+  
+  /* ===== FORM ===== */
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .form-group {
+    flex: 1 1 45%;
+    display: flex;
+    flex-direction: column;
+    min-width: 140px;
+  }
+  
+  .form-group.full-width {
+    flex: 1 1 100%;
+  }
+  
+  .form-group label {
+    font-size: 12px;
+    margin-bottom: 3px;
+    color: #555;
+  }
+  
+  /* INPUT */
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 95%; /* 👈 KHÔNG TRÀN */
+    box-sizing: border-box;
+  
+    padding: 7px 9px;
+  
+    border-radius: 10px;
+    border: none;
+    outline: none;
+  
+    background: #fff;
+    font-size: 13px;
+  
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  /* FOCUS */
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    box-shadow:
+      0 0 0 2px #4fa3e3,
+      inset 2px 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  /* TEXTAREA */
+  textarea {
+    min-height: 60px;
+    resize: none;
+  }
+  
+  /* ===== FOOTER ===== */
+  .drawer-footer {
+    display: flex;
+    gap: 10px;
+  
+    padding: 12px 16px;
+    border-top: 1px solid #eee;
+  
+    margin-top: 6px;
+  }
+  
+  .drawer-footer button {
+    flex: 1;
+    padding: 9px;
+  
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  
+  /* SAVE */
+  .save {
+    background: linear-gradient(145deg, #4fa3e3, #3a8cd6);
+    color: white;
+  }
+  
+  /* CANCEL */
+  .cancel {
+    background: linear-gradient(145deg, #ff5f5f, #e04848);
+    color: white;
+  }
+  
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .drawer {
+      width: 100%;
+      border-radius: 0;
+    }
+  
+    .form-row {
+      flex-direction: column;
+    }
+  
+    .form-group {
+      flex: 1 1 100%;
+    }
+  } 

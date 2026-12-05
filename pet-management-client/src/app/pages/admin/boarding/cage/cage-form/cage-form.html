@@ -1,0 +1,56 @@
+<div *ngIf="isOpenModal">
+  <div class="overlay" (click)="close()"></div>
+
+  <div class="drawer">
+    <h2>
+      {{ isEdit ? '✏️ Cập nhật Chuồng' : '➕ Thêm Chuồng mới' }}
+    </h2>
+
+    <div class="form-group">
+      <label>Tên chuồng</label>
+      <input type="text" [(ngModel)]="formData.tenChuong" placeholder="Nhập tên chuồng...">
+    </div>
+
+    <div class="form-group">
+      <label>Kích cỡ</label>
+      <select [(ngModel)]="formData.kichCo">
+        <option value="Nhỏ">Nhỏ</option>
+        <option value="Vừa">Vừa</option>
+        <option value="Lớn">Lớn</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Giá theo ngày (VNĐ)</label>
+      <input type="number" [(ngModel)]="formData.giaTheoNgay">
+    </div>
+
+    <div class="form-group">
+      <label>Sức chứa tối đa</label>
+      <input type="number" [(ngModel)]="formData.soLuongToiDa">
+    </div>
+
+    <div class="form-group" *ngIf="isEdit">
+      <label>Trạng thái</label>
+      <select [(ngModel)]="formData.maTrangThai">
+        <option [value]="4" *ngIf="formData.soLuongToiDa >= 4">Đủ cho 4 bé</option>
+        <option [value]="3" *ngIf="formData.soLuongToiDa >= 3">Đủ cho 3 bé</option>
+        <option [value]="2" *ngIf="formData.soLuongToiDa >= 2">Đủ cho 2 bé</option>
+        <option [value]="1" *ngIf="formData.soLuongToiDa >= 1">Đủ cho 1 bé</option>
+      </select>
+      <small style="color: red; font-size: 11px;" *ngIf="formData.maTrangThai > formData.soLuongToiDa">
+        ⚠️ Trạng thái không thể lớn hơn sức chứa!
+      </small>
+    </div>
+
+    <div class="actions">
+      <button class="save" (click)="save()" [disabled]="isSaving || !formData.tenChuong || (isEdit && formData.maTrangThai > formData.soLuongToiDa)">
+        {{ isSaving ? 'Đang lưu...' : (isEdit ? 'Cập nhật' : 'Thêm') }}
+      </button>
+
+      <button class="cancel" (click)="close()" [disabled]="isSaving">
+        Đóng
+      </button>
+    </div>
+  </div>
+</div>

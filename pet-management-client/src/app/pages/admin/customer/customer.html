@@ -1,0 +1,194 @@
+<div class="container customer mt-4">
+
+    <!-- ===== HEADER ===== -->
+    <div class="top-bar">
+      <h2>👥 Quản lý khách hàng</h2>
+  
+      <div class="actions">
+        <div class="search-box">
+          <input type="text" [(ngModel)]="keyword" (keyup.enter)="search()" placeholder="Tìm kiếm...">
+          <button (click)="search()">🔍</button>
+        </div>
+  
+        <select class="custom-select" [(ngModel)]="selectedHang" (change)="onFilter()">
+          <option value="">Tất cả hạng</option>
+          <option value="Thuong">Thường</option>
+          <option value="Bac">Bạc</option>
+          <option value="Vang">Vàng</option>
+          <option value="Kimcuong">Kim cương</option>
+        </select>
+  
+        <button (click)="openAdd()">+ Thêm</button>
+      </div>
+    </div>
+  
+    <!-- ===== TABLE ===== -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã</th>
+            <th>Tên</th>
+            <th>SĐT</th>
+            <th>Giới tính</th>
+            <th>Hạng</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+  
+        <tbody>
+          <ng-container *ngFor="let item of customers">
+        
+            <!-- ===== ROW CHÍNH ===== -->
+            <tr>
+              <td>{{ item.maKhachHang }}</td>
+              <td>{{ item.tenKhachHang }}</td>
+              <td>{{ item.soDienThoai }}</td>
+              <td>{{ item.gioiTinh }}</td>
+        
+              <td>
+                <span class="custom-badge"
+                      [ngClass]="getBadgeClass(item.hangThanhVien)">
+                  {{ getHangLabel(item.hangThanhVien) }}
+                </span>
+              </td>
+        
+              <td>
+                <button (click)="viewDetail(item.maKhachHang)">👁️</button>
+                <button (click)="edit(item)">✏️</button>
+                <button (click)="delete(item.maKhachHang)">🗑️</button>
+              </td>
+            </tr>
+        
+            <!-- ===== ROW DETAIL ===== -->
+            <tr *ngIf="expandedRowId === item.maKhachHang">
+              <td colspan="6">
+            
+                <div class="detail-expand">
+            
+                  <div class="section">
+                    <h4>📋 Thông tin khách hàng</h4>
+                    <div class="grid">
+                      <div><b>Địa chỉ:</b> {{ customerDetails[item.maKhachHang]?.diaChi }}</div>
+                      <div><b>Ngày sinh:</b> {{ customerDetails[item.maKhachHang]?.ngaySinh | date:'dd/MM/yyyy' }}</div>
+                      <div><b>Ngày đăng ký:</b> {{ customerDetails[item.maKhachHang]?.ngayDangKy | date:'dd/MM/yyyy' }}</div>
+                      <div><b>Điểm:</b> {{ customerDetails[item.maKhachHang]?.diemThanhVien }}</div>
+                    </div>
+                  </div>
+        
+                  <!-- ===== THÚ CƯNG ===== -->
+                  <div class="section">
+                    <h4>🐶 Thú cưng</h4>
+        
+                    <table class="mini-table">
+                      <tr>
+                        <th>Tên</th>
+                        <th>Giống</th>
+                        <th>Loài</th>
+                        <th>Cân nặng</th>
+                      </tr>
+        
+                      <tr *ngFor="let tc of customerDetails[item.maKhachHang]?.thuCungs">
+                        <td>{{ tc.tenThuCung }}</td>
+                        <td>{{ tc.giong }}</td>
+                        <td>{{ tc.tenLoai }}</td>
+                        <td>{{ tc.canNang }} kg</td>
+                      </tr>
+                    </table>
+                  </div>
+        
+                  <!-- ===== TÀI KHOẢN ===== -->
+                  <div class="section">
+                    <h4>🔐 Tài khoản</h4>
+        
+                    <table class="mini-table">
+                      <tr>
+                        <th>Tên đăng nhập</th>
+                        <th>Quyền</th>
+                        <th>Trạng thái</th>
+                        <th>Ngày tạo</th>
+                      </tr>
+        
+                      <tr *ngFor="let tk of customerDetails[item.maKhachHang]?.taiKhoans">
+                        <td>{{ tk.tenDangNhap }}</td>
+                        <td>{{ tk.tenQuyen }}</td>
+                        <td>{{ tk.trangThai }}</td>
+                        <td>{{ tk.ngayTao | date:'dd/MM/yyyy' }}</td>
+                      </tr>
+                    </table>
+                  </div>
+        
+                </div>
+        
+              </td>
+            </tr>
+        
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  
+  </div>
+  
+  <!-- ===== MODAL FORM ===== -->
+  <div class="modal-overlay" *ngIf="isOpenModal" (click)="closeModal()">
+    <app-customer-form
+      (click)="$event.stopPropagation()"
+      class="modal-content"
+      [data]="selectedCustomer"
+      (onSuccess)="handleSuccess($event)"
+      (onError)="handleError($event)"
+      (onClose)="closeModal()">
+    </app-customer-form>
+  </div>
+
+  <!-- ===== MODAL CHI TIẾT ===== -->
+  <div class="modal-overlay" *ngIf="showDetail && customerDetail">
+    <div class="detail-card">
+  
+      <!-- HEADER -->
+      <div class="detail-header">
+        <div>
+          <h3>{{ customerDetail.tenKhachHang }}</h3>
+          <span class="code">#{{ customerDetail.maKhachHang }}</span>
+        </div>
+  
+        <span class="badge" [ngClass]="getBadgeClass(customerDetail.hangThanhVien)">
+          {{ getHangLabel(customerDetail.hangThanhVien) }}
+        </span>
+      </div>
+  
+      <!-- INFO GRID -->
+      <div class="detail-grid">
+        <div><strong>SĐT:</strong> {{ customerDetail.soDienThoai }}</div>
+        <div><strong>Giới tính:</strong> {{ customerDetail.gioiTinh }}</div>
+        <div><strong>Ngày sinh:</strong> {{ customerDetail.ngaySinh | date:'dd/MM/yyyy' }}</div>
+        <div><strong>Địa chỉ:</strong> {{ customerDetail.diaChi }}</div>
+      </div>
+  
+      <!-- PET LIST -->
+      <div class="pet-section">
+        <h4>🐶 Thú cưng</h4>
+  
+        <div *ngIf="customerDetail.thuCungs.length; else noPet">
+          <div class="pet-card" *ngFor="let tc of customerDetail.thuCungs">
+            <div class="pet-name">{{ tc.tenThuCung }}</div>
+            <div class="pet-info">
+              {{ tc.giong }} • {{ tc.tenLoai }}
+            </div>
+          </div>
+        </div>
+  
+        <ng-template #noPet>
+          <p class="no-data">Chưa có thú cưng</p>
+        </ng-template>
+      </div>
+  
+      <!-- ACTION -->
+      <button class="btn-close" (click)="closeModal()">Đóng</button>
+  
+    </div>
+  </div>
+  
+  <!-- ===== NOTIFICATION ===== -->
+  <app-notification (onConfirm)="handleConfirm($event)"></app-notification>

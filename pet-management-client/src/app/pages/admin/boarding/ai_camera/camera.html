@@ -1,0 +1,103 @@
+<div class="camera-container">
+  <div class="header">
+    <h2>📷 Giám sát Thú cưng AI</h2>
+    <div class="connection-form">
+      <input [(ngModel)]="ipAddress" placeholder="Nhập IP DroidCam (e.g. 192.168.1.5)">
+      <input [(ngModel)]="port" placeholder="Port" style="width: 80px;">
+      <button class="btn-start" (click)="startCamera()" *ngIf="!isStreaming">Kết nối Camera</button>
+      <button class="btn-stop" (click)="stopCamera()" *ngIf="isStreaming">Ngắt kết nối</button>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <!-- VIDEO FEED -->
+    <div class="video-section">
+      <div class="camera-feed" style="position: relative; display: inline-block;">
+        <img #cameraFeed 
+             *ngIf="isStreaming" 
+             [src]="streamUrl" 
+             alt="DroidCam Feed"
+             crossOrigin="anonymous">
+
+        <!-- LỚP PHỦ NHẬN DIỆN (Bounding Boxes & Labels) -->
+        <ng-container *ngIf="isStreaming">
+          <div *ngFor="let p of activePredictions"
+              [style.border]="p.class === 'text' ? '2px solid #ffcc00' : '2px solid #00ff00'"
+              style="position: absolute; pointer-events: none;"
+              [style.left.px]="p.bbox[0]"
+              [style.top.px]="p.bbox[1]"
+              [style.width.px]="p.bbox[2]"
+              [style.height.px]="p.bbox[3]">
+
+            <span 
+              [style.background]="p.class === 'text' ? '#ffcc00' : '#00ff00'"
+              style="position:absolute; top:-20px; color:#000; font-size:12px; padding:2px 4px; border-radius:4px;">
+              
+              {{ p.class === 'text' ? 'TEXT' : p.class }}
+              ({{ (p.score * 100).toFixed(0) }}%)
+            </span>
+
+          </div>
+        </ng-container>
+
+        <div *ngIf="!isStreaming" class="placeholder">
+          <p>Chưa có tín hiệu video</p>
+          <span>Vui lòng mở DroidCam trên iPhone và nhấn "Kết nối"</span>
+        </div>
+        <div class="status-overlay" [class.active]="isStreaming" 
+             style="position: absolute; top: 10px; left: 10px; z-index: 100; background: rgba(0,0,0,0.6); padding: 5px 12px; border-radius: 8px; color: white; font-weight: 500; pointer-events: none;">
+          {{ currentStatus }}
+        </div>
+      </div>
+    </div>
+
+    <!-- AI ANALYSIS SIDEBAR -->
+    <div class="ai-sidebar">
+      <h3>Hoạt động nhận diện</h3>
+      <div class="log-container">
+        <div *ngFor="let item of detections" class="log-item" [ngClass]="item.type">
+
+          <div class="time">
+            {{ item.time | date:'HH:mm:ss' }} - Tin cậy: {{ (item.confidence * 100).toFixed(0) }}%
+          </div>
+        
+          <div class="info">
+            <strong [style.color]="item.type === 'abnormal' ? '#ff4d4f' : '#52c41a'">
+              {{ item.behavior }} 
+              <span *ngIf="item.cageId"> - 🏠 {{ item.cageId }}</span>
+            </strong>
+            <p>{{ item.detail }}</p>
+          </div>
+        
+        </div>
+        <div *ngIf="detections.length === 0" class="no-data">
+          Đang phân tích hành vi...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DANH SÁCH CÁC CHỈ SỐ AI THEO DÕI -->
+  <div class="ai-capabilities">
+    <div class="capability-group">
+      <h4>✅ Hành vi thường ngày:</h4>
+      <div class="tags">
+        <span class="tag">Ăn</span> <span class="tag">Nằm</span> <span class="tag">Ngồi</span>
+        <span class="tag">Đứng</span> <span class="tag">Vẫy đuôi</span> <span class="tag">Gãi</span>
+        <span class="tag">Liếm</span> <span class="tag">Đi vệ sinh</span>
+      </div>
+    </div>
+    
+    <div class="capability-group mt-3">
+      <h4>⚠️ Cảnh báo bất thường:</h4>
+      <div class="tags">
+        <span class="tag danger">Ói mửa</span> <span class="tag danger">Co giật</span>
+        <span class="tag danger">Hung hăng</span> <span class="tag danger">Liếm vết thương</span>
+        <span class="tag danger">Đánh nhau</span> <span class="tag danger">Nằm quá lâu</span>
+        <span class="tag danger">Sổ mũi</span> <span class="tag danger">Cào cấu phá hoại</span>
+        <span class="tag danger">Đuôi dựng/co</span> <span class="tag danger">Chảy nước dãi</span>
+        <span class="tag danger">Vệ sinh bất thường</span> <span class="tag danger">Bỏ ăn</span>
+      </div>
+    </div>
+  </div>
+</div>

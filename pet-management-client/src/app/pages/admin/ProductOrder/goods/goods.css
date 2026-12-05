@@ -1,0 +1,413 @@
+.goods {
+  padding: 20px;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 20px;
+  box-shadow:
+      6px 6px 15px rgba(0,0,0,.1),
+      -5px -5px 15px rgba(255,255,255,.7);
+}
+
+.top-bar h2 {
+  margin: 0;
+  color: #3a8cd6;
+  font-weight: 600;
+}
+
+/* ================= ACTIONS CHUNG ================= */
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Đồng bộ cấu trúc ô Input và Select giống trang Thú cưng */
+.actions input,
+.actions select {
+  height: 40px;
+  padding: 0 14px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #f5f7fa;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+  transition: 0.25s;
+}
+
+.actions input:focus,
+.actions select:focus {
+  background: white;
+  box-shadow:
+      inset 1px 1px 3px rgba(0,0,0,0.1),
+      0 0 0 2px rgba(58,140,214,0.2);
+}
+
+/* ================= SEARCH BOX (Ô TÌM KIẾM CO GIÃN) ================= */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box input {
+  width: 220px; /* Độ dài ban đầu */
+  padding-right: 44px; /* Chừa khoảng khoảng trống rìa phải để chữ không chạm nút */
+  /* Hiệu ứng mượt khi giãn rộng */
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s, box-shadow 0.25s;
+}
+
+.search-box input:focus {
+  width: 270px; /* Đã thu ngắn độ dài mở rộng lại 1/2 (chỉ tăng +50px thay vì +100px như trước) */
+}
+
+/* Nút kính lúp lọt lòng và ôm khít sát rìa phải input, bỏ hẳn margin lệch */
+.btn-search {
+  position: absolute;
+  right: 0; /* Sát khít cạnh phải */
+  top: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 40px !important; /* Cao bằng đúng khung input */
+  width: 42px !important;
+  border: none;
+  outline: none;
+  
+  /* Chỉ bo tròn 2 góc bên phải để ôm khít theo khung của input */
+  border-top-right-radius: 12px !important;
+  border-bottom-right-radius: 12px !important;
+  border-top-left-radius: 12px !important;
+  border-bottom-left-radius: 12px !important;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(145deg, #4fa3e3, #3a8cd6);
+  transition: all 0.2s ease;
+}
+
+.btn-search:hover {
+  transform: scale(1.03) !important; /* Tăng nhẹ kích thước khi di chuột, không đổi trục Y */
+}
+
+/* Tooltip hiển thị mô tả loại sản phẩm */
+.loai-tooltip {
+  font-size: 13px;
+  color: #666;
+  background: #eef5fb;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border-left: 3px solid #3a8cd6;
+}
+
+/* Nút Thêm chung hệ thống */
+.actions button {
+  height: 40px;
+  border: none;
+  padding: 0 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  background: linear-gradient(145deg, #4fa3e3, #3a8cd6);
+  transition: all 0.25s ease;
+}
+
+.actions button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+/* ================= TABLE ĐỊNH DẠNG KHUNG DỮ LIỆU (ĐÃ KHÔI PHỤC) ================= */
+.table-container {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+      8px 8px 20px rgba(0,0,0,.1),
+      -5px -5px 15px rgba(255,255,255,.7);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f1faff;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+}
+
+tbody tr {
+  transition: .25s;
+}
+
+tbody tr:hover {
+  background: #fafafa;
+  transform: scale(1.005);
+}
+
+/* ================= IMAGE SẢN PHẨM ================= */
+.goods-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow:
+      2px 2px 6px rgba(0,0,0,.12),
+      -2px -2px 6px rgba(255,255,255,.7);
+}
+
+/* ================= STATUS BADGE ================= */
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.active {
+  background: #d4edda;
+  color: #155724;
+}
+
+.inactive {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* ================= BUTTONS TRONG TABLE ================= */
+td button {
+  margin: 0 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  transition: .2s;
+}
+
+td button:hover {
+  transform: scale(1.2);
+}
+
+/* ================= DETAIL EXPAND (CHI TIẾT SẢN PHẨM) ================= */
+.detail-expand {
+  margin-top: 10px;
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #f8fbff, #eef5fb);
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+  box-shadow:
+      6px 6px 15px rgba(0,0,0,.08),
+      -4px -4px 10px rgba(255,255,255,.8);
+}
+
+.section {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow:
+      inset 2px 2px 5px rgba(0,0,0,.05),
+      inset -2px -2px 5px rgba(255,255,255,.8);
+}
+
+.section h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #3a8cd6;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 6px;
+}
+
+.section div {
+  margin-bottom: 8px;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: none;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  padding: 12px;
+  background: #f5f7fa;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,.1);
+  font-family: inherit;
+}
+
+/* ================= MODAL OVERLAY ================= */
+.modal-overlay {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,.25);
+  backdrop-filter: blur(3px);
+  z-index: 999;
+}
+
+/* ================= TRẠNG THÁI TRỐNG ================= */
+.no-data {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+}
+
+/* ================= SCROLLBAR VÀ RESPONSIVE ================= */
+.table-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #3a8cd6;
+  border-radius: 20px;
+}
+
+@media(max-width:1100px){
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .actions {
+    width: 100%;
+  }
+  .actions input {
+    flex: 1;
+  }
+  .detail-expand {
+    grid-template-columns: 1fr;
+  }
+  .full-width {
+    grid-column: span 1;
+  }
+}
+
+/* ================= CUSTOM DROPDOWN LOẠI HÀNG ================= */
+.custom-dropdown {
+  position: relative;
+  width: 180px;
+}
+
+.dropdown-selected {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #f5f7fa;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.dropdown-selected:hover {
+  background: white;
+  box-shadow:
+      inset 1px 1px 3px rgba(0,0,0,0.1),
+      0 0 0 2px rgba(58,140,214,0.2);
+}
+
+.dropdown-arrow {
+  font-size: 10px;
+  color: #666;
+}
+
+.dropdown-list {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  z-index: 1000;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease;
+}
+
+.dropdown-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.dropdown-item:hover {
+  background: #f1faff;
+  color: #3a8cd6;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= FLOATING TOOLTIP ================= */
+.floating-tooltip {
+  position: fixed; /* Fixed để chạy mượt theo khung màn hình */
+  z-index: 9999; /* Luôn nằm trên cùng */
+  pointer-events: none; /* Tránh cản trở chuột khi lướt */
+  
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(5px);
+  color: #333;
+  padding: 8px 14px;
+  
+  border-radius: 8px;
+  border-left: 4px solid #3a8cd6;
+  box-shadow: 2px 6px 15px rgba(0,0,0,0.15);
+  
+  font-size: 13px;
+  max-width: 250px;
+  line-height: 1.4;
+}
+
+/* ================= HIỂN THỊ MÃ VẠCH ================= */
+.barcode-container {
+  text-align: center;
+  padding: 10px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px dashed #ccc;
+}
+
+.barcode-img {
+  max-width: 100%;
+  height: 60px; /* Chỉnh chiều cao mã vạch cho vừa vặn */
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+
+.barcode-text {
+  font-family: monospace; /* Đổi sang font chữ số chuẩn của mã vạch */
+  font-size: 14px;
+  letter-spacing: 2px; /* Kéo giãn khoảng cách các số ra một chút */
+  font-weight: bold;
+}

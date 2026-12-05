@@ -1,0 +1,137 @@
+<div class="container list-boarding mt-4"> 
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <h2>📋 Danh sách Phiếu Gửi</h2>
+
+    <div class="actions">
+
+      <!-- SEARCH -->
+      <div class="search-box">
+        <!-- 👉 Đổi placeholder để người dùng biết có thể tìm theo mã lịch -->
+        <input type="text"
+               [(ngModel)]="keyword"
+               (keyup.enter)="onSearch()"
+               placeholder="Tìm mã phiếu, SĐT, khách, mã lịch...">
+        <button (click)="onSearch()">🔍</button>
+      </div>
+    
+      <!-- FILTER -->
+      <select class="custom-select" [(ngModel)]="filterType" (change)="fromDate=''; toDate=''">
+        <option value="all">🔎 Xem tất cả</option>
+        <optgroup label="📅 Lọc theo thời gian">
+          <option value="ngaygui">Ngày gửi</option>
+          <option value="ngaynhan">Ngày nhận</option>
+        </optgroup>
+        <optgroup label="🏷️ Lọc theo trạng thái">
+          <option value="7">Đặt trước</option>
+          <option value="8">Chờ xác nhận</option>
+          <option value="9">Đã hủy</option>
+          <option value="10">Đang gửi (Đã thanh toán)</option>
+          <option value="11">Đang gửi (Chưa thanh toán)</option>
+          <option value="12">Đã nhận (Đã thanh toán)</option>
+          <option value="13">Đã nhận (Chưa thanh toán)</option>
+          <option value="14">Quá hạn (Đã thanh toán)</option>
+          <option value="15">Quá hạn (Chưa thanh toán)</option>
+        </optgroup>
+      </select>
+
+      <ng-container *ngIf="filterType === 'ngaygui' || filterType === 'ngaynhan'">
+        <input type="date" [(ngModel)]="fromDate" class="custom-select">
+        <input type="date" [(ngModel)]="toDate" class="custom-select">
+      </ng-container>
+
+      <button (click)="onFilter()">Lọc</button>
+    
+      <!-- ADD -->
+      <button (click)="openAdd()">+ Tạo phiếu</button>
+    
+    </div>
+  </div>
+
+  <!-- GRID CARD -->
+  <div class="phieu-grid">
+    <div class="phieu-card" *ngFor="let item of listPhieu">
+
+      <!-- HEADER -->
+      <div class="phieu-header">
+        
+        <!-- 👉 Nhóm các phần tử bên trái lại để hiển thị badge Đẹp hơn -->
+        <div class="header-info">
+          <h3>#{{item.maPhieuGui}}</h3>
+          <span *ngIf="item.laHoiVien" class="member-star" title="Khách hàng hội viên">⭐</span>
+          
+          <!-- 👉 BADGE HIỂN THỊ MÃ ĐẶT LỊCH -->
+          <span *ngIf="item.maDatLich" class="badge-datlich" title="Phiếu được tạo từ Lịch hẹn">
+            📅 Lịch #{{item.maDatLich}}
+          </span>
+        </div>
+
+        <span class="status-badge">{{item.trangThai}}</span>
+      </div>
+
+      <!-- BODY -->
+      <div class="phieu-body">
+
+        <div class="info">
+          <span>👤 Khách</span>
+          <b>{{item.tenKhachHang}}</b>
+        </div>
+
+        <div class="info">
+          <span>📞 SĐT</span>
+          <b>{{item.soDienThoai}}</b>
+        </div>
+
+        <div class="info">
+          <span>🐶 Thú cưng</span>
+          <b>{{item.tenThuCung}}</b>
+        </div>
+
+        <div class="info">
+          <span>📅 Gửi</span>
+          <b>{{item.ngayGui | date: 'dd-MM-yyyy'}}</b>
+        </div>
+
+        <div class="info">
+          <span>📅 Nhận</span>
+          <b>{{item.ngayNhan | date: 'dd-MM-yyyy'}}</b>
+        </div>
+
+        <div class="info price">
+          <span>💰 Tổng</span>
+          <b>{{item.tongTien | number}}đ</b>
+        </div>
+
+      </div>
+
+      <!-- ACTION -->
+      <div class="phieu-actions">
+        <button *ngIf="item.maTrangThai !== 12 && item.maTrangThai !== 13" 
+          (click)="hoanThanhPhieu(item)" 
+          title="Hoàn thành phiếu gửi">
+          ✅
+        </button>
+        <button (click)="openEdit(item)">✏️</button>
+        <button (click)="deletePhieu(item.maPhieuGui)">🗑️</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EMPTY -->
+  <div *ngIf="listPhieu.length === 0" class="empty">
+    Không có dữ liệu
+  </div>
+
+  <app-listboarding-form
+    *ngIf="isOpenModal"
+    [isOpenModal]="isOpenModal"
+    [data]="selectedPhieu"
+    (onClose)="closeModal()"
+    (onSuccess)="handleSuccess($event)"
+    (onError)="handleError($event)">
+  </app-listboarding-form>
+
+  <app-notification (onConfirm)="handleConfirm($event)"></app-notification>
+</div>

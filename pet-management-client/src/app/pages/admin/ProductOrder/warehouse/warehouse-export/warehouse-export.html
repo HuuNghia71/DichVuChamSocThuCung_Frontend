@@ -1,0 +1,155 @@
+<div class="container restock mt-4 step-wrapper" *ngIf="!showExportForm">
+  <div class="top-bar">
+    <h2>Lịch sử Xuất Kho</h2>
+    <div class="actions">
+      <!-- Ô tìm kiếm thông minh -->
+      <input type="text" placeholder="🔍 Tìm mã phiếu, tài khoản, số tiền..." 
+             [ngModel]="keyword" (ngModelChange)="keyword = $event; cdr.detectChanges()">
+      
+      <!-- Nút Làm mới -->
+      <button type="button" class="btn-cancel" style="background: #64748b;" (click)="resetFilter()">Làm mới</button>
+      
+      <button type="button" class="btn-cancel" (click)="closeForm()">⬅️ Trở về</button>
+      <button class="btn-export" (click)="openExportForm()">+ Tạo phiếu xuất</button>
+    </div>
+  </div>
+
+  <!-- 👉 THANH BỘ LỌC DỮ LIỆU XUẤT KHO -->
+  <div class="filter-section">
+    <div class="filter-group">
+      <label>Từ ngày:</label>
+      <input type="date" [ngModel]="tuNgay" (ngModelChange)="tuNgay = $event; load()">
+    </div>
+    
+    <div class="filter-group">
+      <label>Đến ngày:</label>
+      <input type="date" [ngModel]="denNgay" (ngModelChange)="denNgay = $event; load()">
+    </div>
+    
+    <div class="filter-group">
+      <label>Loại hoạt động:</label>
+      <select [ngModel]="maHoatDong" (ngModelChange)="maHoatDong = $event; load()">
+        <option [ngValue]="-1">Tất cả hoạt động</option>
+        <option [ngValue]="3">Hủy</option>
+        <option [ngValue]="4">Xuất Bán lẻ</option>
+        <option [ngValue]="5">Xuất cho phiếu gửi</option>
+        <option [ngValue]="6">Xuất tiêm phòng</option>
+        <option [ngValue]="7">Xuất chữa bệnh</option>
+        <option [ngValue]="8">Xuất chăm sóc</option>
+        <option [ngValue]="9">Xuất sử dụng</option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label>Trạng thái:</label>
+      <select [ngModel]="trangThai" (ngModelChange)="trangThai = $event; load()">
+        <option [ngValue]="-1">Tất cả trạng thái</option>
+        <option [ngValue]="0">Đủ / Hoàn tất</option>
+        <option [ngValue]="1">Lệch</option>
+      </select>
+    </div>
+  </div>
+  
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã phiếu xuất</th>
+          <th style="text-align: left;">Loại hoạt động</th>
+          <th>Mã phiếu đặt</th>
+          <th>Tài khoản xuất</th>
+          <th>Ngày lập</th>
+          <th>Tổng tiền xuất</th>
+          <th>Trạng thái</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let phieu of filteredPhieuXuats">
+          <tr>
+            <td><b>#{{ phieu.maPhieuTdk }}</b></td>
+            <td style="text-align: left;">
+              <span class="status-badge" style="background: #fff4e5; color: #d35400;">
+                {{ phieu.tenHoatDong || 'Xuất kho hệ thống' }}
+              </span>
+            </td>
+            <td><b>{{ phieu.maPhieuDatHang ? '#' + phieu.maPhieuDatHang : '-' }}</b></td>
+            <td>{{ phieu.tenTaiKhoan || 'Chưa xác định' }}</td>
+            <td>{{ phieu.ngayLap | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <span class="money">{{ (phieu.tongTien || 0) | number }} đ</span>
+            </td>
+            <td>
+              <span class="status-badge" [ngClass]="{
+                'status-success': phieu.trangThai === 0,
+                'status-warning': phieu.trangThai === 1
+              }">
+                {{ phieu.trangThai === 0 ? '✅ Hoàn tất' : '⚠️ Lỗi/Hủy' }}
+              </span>
+            </td>
+            <td>
+              <button title="Xem chi tiết phiếu xuất" class="btn-action" (click)="toggleDetail(phieu)">
+                🧾
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="expandedPhieuId === phieu.maPhieuTdk" class="detail-row">
+            <td colspan="8">
+              <div class="detail-container">
+                <div *ngIf="isLoadingDetail" class="loading">⏳ Đang lấy chi tiết...</div>
+                
+                <table class="sub-table" *ngIf="!isLoadingDetail">
+                  <thead>
+                    <tr>
+                      <th style="width: 80px; text-align: center;">Hình ảnh</th>
+                      <th style="text-align: left;">Tên hàng hóa</th>
+                      <th style="text-align: center;">Số lượng nguyên</th>
+                      <th style="text-align: center;">Số lượng lẻ</th>
+                      <th style="text-align: right;">Đơn giá</th>
+                      <th style="text-align: right;">Thành tiền</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of chiTietThayDoi">
+                      <td style="text-align: center;">
+                        <img [src]="getImage(item.hinhAnh)" class="sub-product-img" alt="Ảnh SP">
+                      </td>
+                      <td style="text-align: left;">
+                        <b class="product-name">{{ item.tenHang }}</b>
+                      </td>
+                      <td style="text-align: center;">
+                        <span class="qty-badge qty-nguyen" *ngIf="item.soLuong > 0">
+                          <b>{{ item.soLuong }}</b> <small>{{ item.donVi }}</small>
+                        </span>
+                        <span *ngIf="!item.soLuong || item.soLuong === 0" style="color: #000000;">0</span>
+                      </td>
+                      <td style="text-align: center;">
+                        <span class="qty-badge qty-le" *ngIf="item.soLuongLe > 0">
+                          <b>{{ item.soLuongLe }}</b> <small>{{ item.donViLe }}</small>
+                        </span>
+                        <span *ngIf="!item.soLuongLe || item.soLuongLe === 0" style="color: #000000;">0</span>
+                      </td>
+                      <td style="text-align: right; color: #555;">{{ item.giaNhap | number }}đ</td>
+                      <td style="text-align: right;" class="money-text">{{ item.thanhTien | number }}đ</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+
+        <tr *ngIf="filteredPhieuXuats.length === 0">
+          <td colspan="8" class="no-data">Không tìm thấy phiếu xuất kho nào.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-warehouse-export-form *ngIf="showExportForm" (onClose)="closeExportForm($event)">
+</app-warehouse-export-form>
+
+<!-- Component thông báo -->
+<app-notification></app-notification>

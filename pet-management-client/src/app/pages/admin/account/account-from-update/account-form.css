@@ -1,0 +1,576 @@
+/* ==========================
+        OVERLAY
+========================== */
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.18);
+  backdrop-filter:blur(2px);
+  z-index:998;
+  animation:fadeIn .25s;
+}
+
+/* ==========================
+      DRAWER
+========================== */
+
+.drawer{
+
+  position:fixed;
+
+  top:50%;
+  right:20px;
+
+  transform:translateY(-50%);
+
+  width:380px;
+
+  max-height:85vh;
+
+  overflow-y:auto;
+
+  padding:22px;
+
+  border-radius:20px;
+
+  background:linear-gradient(
+      to bottom,
+      #f8fbff,
+      #eef6ff
+  );
+
+  box-shadow:
+      8px 8px 20px rgba(0,0,0,.2),
+      -3px -3px 10px rgba(255,255,255,.6);
+
+  z-index:999;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:15px;
+
+  animation:popupRight .3s;
+}
+
+.drawer h2{
+
+  text-align:center;
+
+  color:#3a8cd6;
+
+  margin:0;
+}
+
+/* ==========================
+      FORM
+========================== */
+
+.form-group{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:6px;
+}
+
+.form-group label{
+
+  font-size:13px;
+
+  color:#555;
+
+  font-weight:600;
+}
+
+.form-group input,
+.form-group select{
+
+  padding:11px 14px;
+
+  border:none;
+
+  outline:none;
+
+  border-radius:12px;
+
+  background:white;
+
+  box-shadow:
+      inset 2px 2px 5px rgba(0,0,0,.08),
+      inset -2px -2px 5px rgba(255,255,255,.8);
+
+  transition:.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+
+  box-shadow:
+      0 0 0 2px #4fa3e3,
+      inset 2px 2px 5px rgba(0,0,0,.08);
+}
+
+/* ==========================
+      CUSTOMER PANEL
+========================== */
+
+.customer-panel{
+
+  background:white;
+
+  padding:15px;
+
+  border-radius:16px;
+
+  box-shadow:
+      inset 2px 2px 6px rgba(0,0,0,.08);
+}
+
+.customer-panel h3{
+
+  margin:0 0 12px;
+
+  color:#3a8cd6;
+}
+
+/* ==========================
+      SEARCH BOX
+========================== */
+
+.search-box{
+
+  display:flex;
+
+  align-items:center;
+
+  height:44px;
+
+  border-radius:14px;
+
+  overflow:hidden;
+
+  background:white;
+
+  box-shadow:
+      inset 2px 2px 6px rgba(0,0,0,.08);
+
+  transition:.25s;
+}
+
+.search-box:focus-within{
+
+  box-shadow:
+      inset 2px 2px 6px rgba(0,0,0,.08),
+      0 0 0 2px rgba(79,163,227,.2);
+}
+
+.search-box input{
+
+  flex:1;
+
+  height:100%;
+
+  border:none;
+
+  outline:none;
+
+  background:transparent;
+
+  padding:0 15px;
+}
+
+.search-box button{
+
+  width:52px;
+
+  height:100%;
+
+  border:none;
+
+  cursor:pointer;
+
+  color:white;
+
+  font-size:18px;
+
+  background:linear-gradient(
+      145deg,
+      #4fa3e3,
+      #3a8cd6
+  );
+
+  transition:.25s;
+}
+
+.search-box button:hover{
+
+  background:linear-gradient(
+      145deg,
+      #3a8cd6,
+      #2b78c3
+  );
+}
+
+/* ==========================
+      LIST
+========================== */
+
+.list{
+
+  margin-top:12px;
+
+  max-height:250px;
+
+  overflow-y:auto;
+}
+
+.item{
+
+  padding:12px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  margin-bottom:8px;
+
+  background:#f8fbff;
+
+  transition:.25s;
+}
+
+.item:hover{
+
+  background:#e9f5ff;
+}
+
+.item.active{
+
+  background:linear-gradient(
+      145deg,
+      #4fa3e3,
+      #3a8cd6
+  );
+
+  color:white;
+}
+
+.item b{
+
+  display:block;
+
+  margin-bottom:3px;
+}
+
+.empty-user{
+
+  margin-top:12px;
+
+  color:#999;
+
+  text-align:center;
+
+  font-size:13px;
+}
+
+/* ==========================
+      ACTION BUTTON
+========================== */
+
+.actions{
+
+  display:flex;
+
+  gap:10px;
+
+  margin-top:20px;
+}
+
+.actions button{
+
+  flex:1;
+
+  border:none;
+
+  border-radius:12px;
+
+  padding:11px;
+
+  cursor:pointer;
+
+  font-weight:600;
+
+  transition:.25s;
+}
+
+.save{
+
+  color:white;
+
+  background:linear-gradient(
+      145deg,
+      #4fa3e3,
+      #3a8cd6
+  );
+}
+
+.cancel{
+
+  color:white;
+
+  background:linear-gradient(
+      145deg,
+      #ff6464,
+      #e04848
+  );
+}
+
+.actions button:hover{
+
+  transform:translateY(-2px);
+
+  box-shadow:0 8px 16px rgba(0,0,0,.15);
+}
+
+/* ==========================
+      POPUP
+========================== */
+
+.account-popup-overlay{
+
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(0,0,0,.35);
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  z-index:2000;
+
+  animation:fadeIn .25s;
+}
+
+.account-popup{
+
+  width:550px;
+
+  max-width:100%;
+
+  background:white;
+
+  border-radius:22px;
+
+  padding:28px;
+
+  position:relative;
+
+  box-shadow:
+      0 20px 60px rgba(0,0,0,.28);
+
+  animation:popupScale .25s;
+}
+
+.account-popup h3{
+
+  margin-top:0;
+
+  margin-bottom:20px;
+
+  color:#3a8cd6;
+
+  text-align:center;
+}
+
+/* ==========================
+      CLOSE BUTTON
+========================== */
+
+.popup-close{
+
+  position:absolute;
+
+  top:15px;
+
+  right:15px;
+
+  width:34px;
+
+  height:34px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:#f2f2f2;
+
+  cursor:pointer;
+
+  font-size:18px;
+
+  transition:.2s;
+}
+
+.popup-close:hover{
+
+  background:#ff5555;
+
+  color:white;
+}
+
+/* ==========================
+      SELECTED USER
+========================== */
+
+.selected-user{
+
+  background:#eef6ff;
+
+  border-left:5px solid #3a8cd6;
+
+  border-radius:14px;
+
+  padding:15px;
+
+  margin-bottom:18px;
+}
+
+.selected-user b{
+
+  font-size:17px;
+
+  color:#2b6cb0;
+}
+
+/* ==========================
+      EMAIL BOX
+========================== */
+
+.email-box{
+
+  background:#eef8ff;
+
+  border-left:5px solid #4fa3e3;
+
+  border-radius:12px;
+
+  padding:14px;
+
+  margin-top:10px;
+
+  color:#2d6fa3;
+
+  font-size:14px;
+}
+
+/* ==========================
+      SCROLLBAR
+========================== */
+
+.drawer::-webkit-scrollbar,
+.list::-webkit-scrollbar{
+
+  width:6px;
+}
+
+.drawer::-webkit-scrollbar-thumb,
+.list::-webkit-scrollbar-thumb{
+
+  background:#4fa3e3;
+
+  border-radius:20px;
+}
+
+/* ==========================
+      ANIMATION
+========================== */
+
+@keyframes fadeIn{
+
+  from{
+      opacity:0;
+  }
+
+  to{
+      opacity:1;
+  }
+}
+
+@keyframes popupRight{
+
+  from{
+
+      opacity:0;
+
+      right:-250px;
+
+      transform:translateY(-50%) scale(.9);
+  }
+
+  to{
+
+      opacity:1;
+
+      right:20px;
+
+      transform:translateY(-50%) scale(1);
+  }
+}
+
+@keyframes popupScale{
+
+  from{
+
+      opacity:0;
+
+      transform:scale(.85);
+  }
+
+  to{
+
+      opacity:1;
+
+      transform:scale(1);
+  }
+}
+
+.keyboard-container{
+
+  margin-top:20px;
+
+  border-top:1px solid #ddd;
+
+  padding-top:15px;
+}
+
+.simple-keyboard{
+
+  width:100%;
+}
+
+.close-keyboard{
+
+  width:100%;
+
+  margin-top:10px;
+
+  padding:12px;
+
+  border:none;
+
+  border-radius:10px;
+
+  background:#ff5f5f;
+
+  color:white;
+
+  cursor:pointer;
+}

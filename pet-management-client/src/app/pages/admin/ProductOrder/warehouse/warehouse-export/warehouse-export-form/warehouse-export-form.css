@@ -1,0 +1,195 @@
+/* ==========================================
+BỐ CỤC CHUNG
+========================================== */
+.mt-4 { margin-top: 1.5rem; padding: 0 20px;}
+
+.step-wrapper { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   TOP BAR
+========================================== */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  background: white;
+  padding: 15px 20px;
+  border-radius: 20px;
+  box-shadow: 6px 6px 15px rgba(0,0,0,0.1), -5px -5px 15px rgba(255,255,255,0.7);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-input {
+  width: 250px;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: none;
+  background: #f5f7fa;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  transition: 0.25s;
+}
+
+.search-input:focus {
+  background: white;
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,.1), 0 0 0 2px rgba(230, 126, 34,.2); /* Đổi shadow focus sang Cam */
+}
+
+/* Nút bấm trên Top Bar */
+.actions button {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+  font-size: 14px;
+}
+
+.save {
+  background: linear-gradient(145deg, #f39c12, #e67e22); /* Đổi sang Cam Đỏ cho nút Tiếp tục */
+  color: white;
+  box-shadow: 0 4px 10px rgba(230, 126, 34, 0.25);
+}
+
+.save-export {
+  background: #fcead7;
+  color: #d35400;
+  padding: 10px 20px;
+}
+
+.actions button:hover { transform: translateY(-2px) scale(1.03); }
+
+/* ==========================================
+   BẢNG HÀNG HÓA CHUẨN NEUMORPHISM
+========================================== */
+.table-container {
+  background: white;
+  border-radius: 20px;
+  overflow-x: auto;
+  box-shadow: 8px 8px 20px rgba(0,0,0,.08), -5px -5px 15px rgba(255,255,255,.7);
+}
+
+table { width: 100%; border-collapse: collapse; }
+thead { background: #fdf5ec; /* Màu nền header cam nhạt */ }
+th, td { padding: 14px; text-align: center; font-size: 14px; vertical-align: middle; }
+th { color: #d35400; font-weight: 600; } /* Header màu cam đậm */
+tbody tr { border-bottom: 1px solid #f0f4f8; transition: .2s; }
+tbody tr:hover { background: #fffcf8; transform: scale(1.005); }
+
+.money { font-weight: bold; color: #d35400; }
+
+.no-data {
+  padding: 25px;
+  color: #999;
+  font-style: italic;
+}
+
+/* ==========================================
+   PRODUCT IMAGE & STATUS
+========================================== */
+.product-img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover; 
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: block; 
+  margin: 0 auto;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Trạng thái cũ (active/inactive) */
+.active { 
+  background: #d4edda; 
+  color: #155724; 
+}
+.inactive { 
+  background: #ffd6d6; 
+  color: #b30000; 
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+.table-container::-webkit-scrollbar { height: 6px; }
+.table-container::-webkit-scrollbar-thumb { background: #e67e22; border-radius: 20px; }
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media (max-width: 900px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+  .search-input { width: 100%; }
+}
+
+/* ==========================================
+   BỔ SUNG CÁC CLASS BỊ THIẾU
+========================================== */
+/* Nút hủy bỏ (màu xám nhạt) */
+.cancel {
+  background: #f0f4f8;
+  color: #486581;
+  box-shadow: 3px 3px 8px rgba(0,0,0,0.05);
+}
+
+.cancel:hover { background: #fff2f2; color: #ff4d4f; }
+
+/* Khung nhập số lượng */
+.qty-input {
+  width: 80px;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+  text-align: center;
+  outline: none;
+  background: #f9f9f9;
+  transition: 0.2s;
+  color: #d35400; /* Nhấn mạnh số đang nhập xuất bằng màu cam */
+  font-weight: bold;
+}
+
+.qty-input:focus {
+  box-shadow: inset 1px 1px 3px rgba(0,0,0,.1), 0 0 0 2px rgba(230, 126, 34,.2);
+  background: #fff;
+}
+
+/* Ô nhập Giá bán dài hơn */
+.price-input {
+  width: 120px;
+  color: #2c3e50;
+}
+
+/* Xóa nút mũi tên của input type number */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}

@@ -1,0 +1,40 @@
+<!-- OVERLAY -->
+<div class="overlay" *ngIf="isOpenModal" (click)="close()"></div>
+
+<!-- DRAWER -->
+<div class="drawer" *ngIf="isOpenModal">
+
+  <h2>
+    {{ isEdit ? '✏️ Cập nhật Combo' : '➕ Thêm Combo' }}
+  </h2>
+
+  <form (ngSubmit)="save()">
+
+    <div class="form-group">
+      <label>Tên gói dịch vụ</label>
+      <input type="text" [(ngModel)]="formData.tenCombo" name="tenCombo" required>
+    </div>
+
+    <div class="form-group">
+      <label>Giá tiền (VNĐ)</label>
+      <input type="number" [(ngModel)]="formData.gia" name="gia">
+    </div>
+
+    <div class="form-group">
+      <label>Mô tả dịch vụ</label>
+      <textarea [(ngModel)]="formData.moTa" name="moTa" rows="3"></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="save" [disabled]="isSaving || !formData?.tenCombo">
+        {{ isSaving ? 'Đang lưu...' : 'Lưu' }}
+      </button>
+
+      <button type="button" class="cancel" (click)="close()" [disabled]="isSaving">
+        Hủy
+      </button>
+    </div>
+
+  </form>
+
+</div>

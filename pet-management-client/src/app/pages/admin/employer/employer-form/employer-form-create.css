@@ -1,0 +1,166 @@
+/* ===== OVERLAY ===== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.15);
+  backdrop-filter: blur(2px);
+
+  z-index: 998;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ===== DRAWER (FIX CHUẨN) ===== */
+.drawer {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+
+  width: 350px;
+  max-height: 85vh;
+  overflow-y: auto;
+
+  padding: 20px;
+  border-radius: 20px;
+
+  background: linear-gradient(to bottom, #f8fbff, #eef6ff);
+
+  box-shadow:
+    8px 8px 20px rgba(0,0,0,0.2),
+    -3px -3px 10px rgba(255,255,255,0.6);
+
+  z-index: 999;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  animation: popupRight 0.3s ease;
+}
+
+/* ANIMATION */
+@keyframes popupRight {
+  from {
+    right: -300px;
+    opacity: 0;
+    transform: translateY(-50%) scale(0.9);
+  }
+  to {
+    right: 20px;
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+  
+
+  @keyframes slideIn {
+    from {
+      right: -400px;
+      opacity: 0;
+    }
+    to {
+      right: 0;
+      opacity: 1;
+    }
+  }
+  
+ 
+
+  
+  
+  /* ===== TITLE ===== */
+  .drawer h2 {
+    text-align: center;
+    color: #3a8cd6;
+    margin-bottom: 10px;
+  }
+  
+  /* ===== FORM GROUP ===== */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .form-group label {
+    font-size: 13px;
+    color: #555;
+  }
+  
+  /* ===== INPUT ===== */
+  .form-group input,
+  .form-group select {
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+  
+    background: #ffffff;
+  
+    box-shadow:
+      inset 2px 2px 5px rgba(0,0,0,0.1),
+      inset -2px -2px 5px rgba(255,255,255,0.7);
+  
+    transition: 0.2s;
+  }
+  
+  .form-group input:focus,
+  .form-group select:focus {
+    box-shadow:
+      0 0 0 2px #4fa3e3,
+      inset 2px 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  /* ===== BUTTON ===== */
+  .actions {
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+  }
+  
+  .actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+  
+    font-weight: 500;
+  
+    transition: 0.25s;
+  }
+  
+  /* SAVE */
+  .save {
+    background: linear-gradient(145deg, #4fa3e3, #3a8cd6);
+    color: white;
+  }
+  
+  /* CANCEL */
+  .cancel {
+    background: linear-gradient(145deg, #ff5f5f, #e04848);
+    color: white;
+  }
+  
+  .actions button:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+
+  .drawer::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .drawer::-webkit-scrollbar-thumb {
+    background: #4fa3e3;
+    border-radius: 10px;
+  }

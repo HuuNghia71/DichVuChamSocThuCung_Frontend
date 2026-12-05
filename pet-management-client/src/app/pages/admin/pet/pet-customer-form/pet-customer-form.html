@@ -1,0 +1,24 @@
+<div class="customer-panel">
+
+    <h3>🔍 Tìm khách hàng</h3>
+  
+    <input 
+      [(ngModel)]="keyword"
+      (input)="search()"
+      placeholder="Tên hoặc SĐT">
+  
+    <div class="list" *ngIf="customers.length">
+      <div 
+        class="item"
+        *ngFor="let c of customers"
+        (click)="selectCustomer(c)">
+  
+        <div>
+          <b>{{ c.tenKhachHang }}</b>
+          <div>{{ c.soDienThoai }}</div>
+        </div>
+  
+      </div>
+    </div>
+  
+  </div>

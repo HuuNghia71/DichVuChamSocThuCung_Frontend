@@ -1,0 +1,47 @@
+<div class="customer-panel">
+
+    <h3>🔍 Tìm khách hàng</h3>
+  
+    <input 
+      [(ngModel)]="keyword"
+      (input)="search()"
+      placeholder="Tên / SĐT / Thú cưng">
+  
+    <!-- LIST KHÁCH -->
+    <div class="list" *ngIf="customers.length">
+  
+      <div 
+        class="item"
+        *ngFor="let c of customers"
+        [class.active]="selectedCustomer?.maKhachHang === c.maKhachHang"
+        (click)="selectCustomer(c)">
+  
+        <div>
+          <b>{{ c.tenKhachHang }}</b>
+          <div>{{ c.soDienThoai }}</div>
+        </div>
+  
+      </div>
+  
+    </div>
+  
+    <!-- DANH SÁCH PET -->
+    <div *ngIf="selectedCustomer?.danhSachThuCung?.length" class="pet-section">
+  
+      <h4>🐾 Thú cưng</h4>
+  
+      <div 
+        class="pet-item"
+        *ngFor="let p of selectedCustomer.danhSachThuCung"
+        (click)="selectPet(p)">
+  
+        <div>
+          <b>{{ p.tenThuCung }}</b>
+          <div>{{ p.tenLoai }} - {{ p.canNang }} kg</div>
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </div>

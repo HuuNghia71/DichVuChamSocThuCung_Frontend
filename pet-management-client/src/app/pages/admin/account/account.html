@@ -1,0 +1,147 @@
+<div class="container account mt-4">
+
+  <!-- HEADER -->
+  <div class="top-bar">
+
+    <h2>🔐 Quản lý tài khoản</h2>
+
+    <div class="actions">
+
+      <div class="search-box">
+
+        <input
+          type="text"
+          [(ngModel)]="keyword"
+          (keyup.enter)="search()"
+          placeholder="Tìm tài khoản..." />
+
+        <button (click)="search()">
+          🔍
+        </button>
+
+      </div>
+
+      <button (click)="openAdd()">
+        + Thêm tài khoản
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- DEBUG -->
+  <!-- Xóa dòng này sau khi test -->
+
+  <!-- TABLE -->
+
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>Mã TK</th>
+
+          <th>Tên đăng nhập</th>
+
+          <th>Quyền</th>
+
+          <th>Nhân viên</th>
+
+          <th>Khách hàng</th>
+
+          <th>Trạng thái</th>
+
+          <th>Ngày tạo</th>
+
+          <th>Hành động</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of accounts">
+
+          <td>{{ item.maTaiKhoan }}</td>
+
+          <td>{{ item.tenDangNhap }}</td>
+
+          <td>{{ item.tenQuyen }}</td>
+
+          <td>{{ item.tenNhanVien || '-' }}</td>
+
+          <td>{{ item.tenKhachHang || '-' }}</td>
+
+          <td>
+
+            <span
+              class="status-badge"
+              [ngClass]="item.trangThai === 'Hoạt động'
+                ? 'active'
+                : 'locked'">
+
+              {{
+                item.trangThai === 'Hoạt động'
+                  ? 'Đang hoạt động'
+                  : 'Đã khóa'
+              }}
+
+            </span>
+
+          </td>
+
+          <td>
+            {{ item.ngayTao | date:'dd/MM/yyyy' }}
+          </td>
+
+          <td>
+
+            <button
+              class="btn-action"
+              [title]="item.trangThai === 'Hoạt động'
+                ? 'Khóa tài khoản'
+                : 'Mở khóa tài khoản'"
+              (click)="toggleStatus(item)">
+
+              {{
+                item.trangThai === 'Hoạt động'
+                  ? '🔒'
+                  : '🔓'
+              }}
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div
+  class="modal-overlay"
+  *ngIf="isOpenModal">
+
+  <app-account-form
+    [data]="selectedAccount"
+    (onClose)="closeModal()"
+    (onSuccess)="handleSuccess($event)"
+    (onError)="handleError($event)">
+  </app-account-form>
+
+</div>
+
+<!-- THÔNG BÁO -->
+
+<app-notification></app-notification>

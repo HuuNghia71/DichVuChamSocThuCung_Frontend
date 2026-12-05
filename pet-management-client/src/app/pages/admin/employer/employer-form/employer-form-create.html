@@ -1,0 +1,60 @@
+<!-- OVERLAY -->
+<div class="overlay" (click)="close()"></div>
+
+<!-- DRAWER -->
+<div class="drawer">
+
+  <h2>
+    {{ isEdit ? '✏️ Cập nhật nhân viên' : '➕ Thêm nhân viên' }}
+  </h2>
+
+  <form [formGroup]="customerForm" (ngSubmit)="save()">
+
+    <div class="form-group">
+      <label>Tên nhân viên</label>
+      <input formControlName="tenNhanVien">
+    </div>
+
+    <div class="form-group">
+      <label>Số điện thoại</label>
+      <input formControlName="soDienThoai">
+    </div>
+
+    <div class="form-group">
+      <label>Địa chỉ</label>
+      <input formControlName="diaChi">
+    </div>
+
+    <div class="form-group">
+      <label>Ngày sinh</label>
+      <input type="date" formControlName="ngaySinh">
+    </div>
+
+    <div class="form-group">
+      <label>Giới tính</label>
+      <select formControlName="gioiTinh">
+        <option value="Nam">Nam</option>
+        <option value="Nữ">Nữ</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input formControlName="email">
+    </div>
+
+    <div class="form-group">
+      <label>CCCD</label>
+      <input formControlName="cccd">
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="save" [disabled]="customerForm.invalid">
+        Lưu
+      </button>
+      <button type="button" class="cancel" (click)="close()">Hủy</button>
+    </div>
+
+  </form>
+
+</div>

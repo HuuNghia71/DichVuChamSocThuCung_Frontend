@@ -1,0 +1,79 @@
+<div class="drawer">
+  <h2>🐶 Thú cưng</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="form-group">
+      <label>Khách hàng đã chọn</label>
+    
+      <div *ngIf="selectedCustomer; else noCustomer" class="selected-customer">
+        👤 {{ selectedCustomer.tenKhachHang }} - {{ selectedCustomer.soDienThoai }}
+      </div>
+    
+      <ng-template #noCustomer>
+        <div class="no-customer">Chưa chọn khách hàng</div>
+      </ng-template>
+    </div>
+
+    <div class="form-group">
+      <label>Tên thú cưng</label>
+      <input formControlName="tenThuCung" placeholder="Nhập tên">
+    </div>
+
+    <div class="form-group">
+      <label>Loài</label>
+      <select formControlName="maLoai">
+        <option value="L001">Chó</option>
+        <option value="L002">Mèo</option>  
+        <option value="L003">Khác</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Giống</label>
+      <input formControlName="giong" placeholder="Nhập giống">
+    </div>
+
+    <div class="form-group">
+      <label>Giới tính</label>
+      <select formControlName="gioiTinh">
+        <option value="">-- Chọn --</option>
+        <option value="Đực">Đực</option>
+        <option value="Cái">Cái</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Cân nặng</label>
+      <input type="number" formControlName="canNang">
+    </div>
+
+    <div class="form-group">
+      <label>Ngày sinh</label>
+      <input type="date" formControlName="ngaySinh">
+    </div>
+
+    <!-- ✅ UPLOAD ẢNH (ĐÃ GẮN BONUS) -->
+    <div class="image-upload">
+      <img 
+        *ngIf="previewImage; else noImg" 
+        [src]="previewImage" 
+        class="image-preview">
+
+      <ng-template #noImg>
+        <div class="image-preview"></div>
+      </ng-template>
+
+      <label class="upload-btn">
+        📷 Chọn ảnh
+        <input type="file" (change)="onFileChange($event)">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="save">Lưu</button>
+      <button type="button" class="cancel" (click)="onClose.emit()">Đóng</button>
+    </div>
+
+  </form>
+</div>
+

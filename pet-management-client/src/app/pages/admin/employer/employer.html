@@ -1,0 +1,72 @@
+<div class="employer">
+
+  <!-- HEADER -->
+  <div class="top-bar">
+    <h2>👨‍💼 Quản lý nhân viên</h2>
+
+    <div class="actions">
+      <div class="search-box">
+        <input 
+          type="text"
+          [(ngModel)]="keyword"
+          (keyup.enter)="search()"
+          placeholder="Tìm kiếm..." />
+      
+        <button (click)="search()">🔍</button>
+      </div>
+      <button (click)="openAdd()">+ Thêm</button>
+    </div>
+  </div>
+  
+  <!-- TABLE -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Tên</th>
+          <th>SĐT</th>
+          <th>Email</th>
+          <th>Tài khoản</th>
+          <th>Quyền</th>
+          <th>Trạng thái</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let nv of nhanViens">
+          <td>{{nv.maNhanVien}}</td>
+          <td>{{nv.tenNhanVien}}</td>
+          <td>{{nv.soDienThoai}}</td>
+          <td>{{nv.email}}</td>
+          <td>{{nv.tenDangNhap}}</td>
+          <td>{{nv.tenQuyen}}</td>
+          <td>
+            <span [class.active]="nv.trangThai">
+              {{ nv.trangThai ? 'Hoạt động' : 'Ngưng' }}
+            </span>
+          </td>
+
+          <td>
+            <button (click)="edit(nv)">✏️</button>
+            <button (click)="delete(nv.maNhanVien)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- FORM -->
+<app-employer-form
+  *ngIf="isOpenModal"
+  [nhanVien]="selectedNhanVien"
+  (onClose)="closeModal()"
+  (onSuccess)="handleSuccess($event)"
+  (onError)="handleError($event)">
+</app-employer-form>
+
+<!-- NOTIFICATION -->
+<app-notification (onConfirm)="handleConfirm($event)"></app-notification>

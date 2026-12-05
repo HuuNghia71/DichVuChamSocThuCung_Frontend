@@ -1,0 +1,139 @@
+<div class="overlay" (click)="close()"></div>
+
+<div class="drawer" [class.drawer-expanded]="isScanning">
+  
+  <div class="drawer-layout">
+    
+    <div class="camera-pane" *ngIf="isScanning">
+      <h3 class="camera-title">📷 Quét mã vạch</h3>
+      
+      <div class="connection-form">
+        <input [(ngModel)]="ipAddress" [ngModelOptions]="{standalone: true}" placeholder="IP DroidCam">
+        <input [(ngModel)]="port" [ngModelOptions]="{standalone: true}" style="width: 70px;">
+        <button type="button" class="btn-connect" (click)="startCamera()" *ngIf="!isStreaming">Kết nối</button>
+        <button type="button" class="btn-disconnect" (click)="stopCamera()" *ngIf="isStreaming">Ngắt</button>
+      </div>
+
+      <div class="video-section">
+        <img #cameraFeed 
+             *ngIf="isStreaming" 
+             [src]="streamUrl" 
+             crossOrigin="anonymous" 
+             class="live-feed">
+             
+        <div *ngIf="!isStreaming" class="placeholder">
+          <p>Chưa có tín hiệu</p>
+          <span>Mở DroidCam trên ĐT và ấn Kết nối</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-pane">
+      <h2>{{ isEdit ? '✏️ Cập nhật hàng hóa' : '➕ Thêm hàng hóa' }}</h2>
+
+      <form [formGroup]="goodsForm" (ngSubmit)="save()">
+        <div class="form-body">
+
+        <div class="form-group full-width">
+          <label>Tên hàng hóa <span class="text-danger">*</span></label>
+          <input formControlName="tenHang" placeholder="Nhập tên hàng...">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Loại hàng <span class="text-danger">*</span></label>
+            <select formControlName="maLoai">
+              <option value="" disabled>-- Chọn loại --</option>
+              <option *ngFor="let item of loaiHangList" [value]="item.maLoai">{{ item.tenLoai }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nhà cung cấp <span class="text-danger">*</span></label>
+            <select formControlName="maNhaCungCap">
+              <option value="" disabled>-- Chọn NCC --</option>
+              <option *ngFor="let item of nhaCungCaps" [value]="item.maNhaCungCap">{{ item.tenNhaCungCap }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Hình ảnh sản phẩm</label>
+          <div class="image-upload-wrapper">
+            <img *ngIf="previewUrl" [src]="previewUrl" class="image-preview" alt="Preview">
+            <div class="upload-btn">
+              <input type="file" accept="image/*" (change)="onFileSelected($event)">
+              <span>📸 Chọn ảnh</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Khối lượng</label>
+            <input type="number" formControlName="khoiLuongTinh" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label>Đơn vị KL</label>
+            <select formControlName="donViKhoiLuongTinh">
+              <option value="g">Gram (g)</option>
+              <option value="kg">Kilogram (kg)</option>
+              <option value="ml">Mililit (ml)</option>
+              <option value="l">Lít (l)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Đơn vị</label>
+            <input formControlName="donVi" placeholder="Bao, gói...">
+          </div>
+          
+          <div class="form-group">
+            <label>Mã vạch</label>
+            <div class="barcode-input-group">
+              <input formControlName="maVach" placeholder="Nhập hoặc quét...">
+              <button type="button" class="btn-scan" (click)="toggleScanner()" title="Quét DroidCam">
+                📷
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Giá nhập (VNĐ)</label>
+            <input type="number" formControlName="giaNhap" placeholder="0">
+          </div>
+          <div class="form-group">
+            <label>Giá bán (VNĐ)</label>
+            <input type="number" formControlName="giaBan" placeholder="0">
+          </div>
+        </div>
+
+        <div class="form-group full-width" *ngIf="isEdit">
+          <label>Trạng thái kinh doanh</label>
+          <select formControlName="trangThai">
+            <option [ngValue]="true">🟢 Đang bán</option>
+            <option [ngValue]="false">🔴 Ngừng bán</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Mô tả chi tiết</label>
+          <textarea formControlName="moTa" placeholder="Nhập mô tả sản phẩm..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="save" [disabled]="goodsForm.invalid">
+            {{ isEdit ? 'Cập nhật' : 'Thêm mới' }}
+          </button>
+          <button type="button" class="cancel" (click)="close()">Đóng</button>
+        </div>
+
+      </div>
+
+      </form>
+    </div>
+  </div>
+</div>

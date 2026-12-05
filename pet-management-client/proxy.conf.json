@@ -1,0 +1,25 @@
+{
+  "/api-authentication": {
+    "target": "https://localhost:7167",
+    "pathRewrite": { "^/api-authentication": "/api" },
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/api-boarding": {
+    "target": "https://localhost:7038",
+    "pathRewrite": { "^/api-boarding": "/api" },
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/api-ProductOrder": {
+    "target": "https://localhost:7224",
+    "pathRewrite": { "^/api-ProductOrder": "/api" },
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/07_Images": {
+    "target": "https://localhost:7224",
+    "secure": false,
+    "changeOrigin": true
+  }
+}   

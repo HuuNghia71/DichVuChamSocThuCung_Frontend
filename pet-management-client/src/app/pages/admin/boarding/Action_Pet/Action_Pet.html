@@ -1,0 +1,93 @@
+<div class="action-pet">
+
+  <!-- ===== TOP BAR ===== -->
+  <div class="top-bar">
+
+    <h2>🐾 Giám sát hành vi AI</h2>
+
+    <div class="actions">
+
+      <!-- 🔽 FILTER PHIẾU GỬI -->
+      <select [(ngModel)]="filterMaPhieu" (change)="filterByPhieu()" class="custom-select">
+        <option [ngValue]="null">🔎 Tất cả phiếu</option>
+
+        <option *ngFor="let p of listPhieu" [ngValue]="p.maPhieuGui">
+          #{{ p.maPhieuGui }}
+        </option>
+      </select>
+
+      <!-- 📅 FILTER DATE -->
+      <input type="date" [(ngModel)]="fromDate">
+      <input type="date" [(ngModel)]="toDate">
+
+      <button (click)="filterByDate()">🔍 Lọc</button>
+
+      <button (click)="resetFilter()">🔄 Reset</button>
+
+    </div>
+
+  </div>
+
+  <!-- ===== TABLE ===== -->
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Thời gian</th>
+          <th>Chuồng</th>
+          <th>Mã Phiếu</th>
+          <th>Hành vi</th>
+          <th>Mức độ</th>
+          <th>Độ tin cậy</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let hv of listHanhVi"
+            [class.abnormal]="hv.loai === 'abnormal'">
+
+          <td>{{ hv.thoiGianBatDau | date:'HH:mm:ss dd/MM/yyyy' }}</td>
+
+          <td>
+            <span class="tag">{{ hv.tenChuong || 'N/A' }}</span>
+          </td>
+
+          <td>#{{ hv.maPhieuGui }}</td>
+
+          <td>
+            <b [class.danger]="hv.loai === 'abnormal'">
+              {{ hv.tenHanhVi }}
+            </b>
+          </td>
+
+          <td>
+            <span class="status"
+                  [class.success]="hv.loai !== 'abnormal'"
+                  [class.danger]="hv.loai === 'abnormal'">
+              {{ hv.mucDo }}
+            </span>
+          </td>
+
+          <td>
+            {{ (hv.doTinCay || 0) * 100 | number:'1.0-0' }}%
+          </td>
+
+        </tr>
+
+        <!-- EMPTY -->
+        <tr *ngIf="listHanhVi.length === 0">
+          <td colspan="6" class="empty">
+            🐶 Đang chờ AI ghi nhận hành vi...
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

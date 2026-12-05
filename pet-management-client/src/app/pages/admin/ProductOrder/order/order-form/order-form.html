@@ -1,0 +1,151 @@
+
+<div *ngIf="showScanScreen">
+  <div class="overlay" (click)="closeScanScreen()"></div>
+  <app-order-scan 
+    [ipAddress]="ipAddress" 
+    [port]="port" 
+    [products]="products"
+    (onCloseScan)="closeScanScreen()"
+    (onConfirmScan)="handleScannedConfirm($event)">
+  </app-order-scan>
+</div>
+
+
+<!-- ========================================== -->
+<!-- BƯỚC 1: CHỌN HÀNG HÓA VÀ NHẬP SỐ LƯỢNG     -->
+<!-- ========================================== -->
+<div class="step-wrapper" *ngIf="step === 1 && !showScanScreen">
+    <div class="top-bar">
+      <h3 style="color: #e67e22; margin: 0;">🛒 Bước 1: Chọn hàng hóa tạo đơn</h3>
+      
+      <div class="actions">
+        <input type="text" class="search-input" placeholder="🔍 Tìm tên hàng, nhà cung cấp..." [(ngModel)]="keyword">
+        <button type="button" class="cancel" (click)="onClose.emit(false)">Hủy bỏ</button>
+        <button type="button" class="save" style="background: #27ae60;" (click)="openScanScreen()">📷 Scan mã vạch</button>
+        <button type="button" class="save" (click)="nextStep()">Tiếp tục ➡️</button>
+      </div>
+    </div>
+    
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 70px;">Hình ảnh</th>
+            <th>Sản phẩm</th>
+            <th>Nhà cung cấp</th>
+            <th>Tồn kho</th>
+            <th>Trạng thái</th>
+            <th style="width: 150px;">Số lượng bán</th> 
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of filteredProducts">
+            <td><img [src]="getImage(p.hinhAnh)" alt="Ảnh sản phẩm" class="product-img" /></td>
+            <td style="text-align: left;">
+              <b>{{ p.tenHang }}</b> <br>
+              <small style="color: #888;">{{ p.donVi }} ( {{ p.khoiLuongTinh }} {{ p.donViKhoiLuongTinh }} )</small>
+            </td>
+            <td>{{ p.tenNhaCungCap }}</td>
+            <td style="color: #27ae60; font-weight: bold;">{{ p.soLuongNguyenTon }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="p.trangThai === 0 || p.trangThai === 2 ? 'active' : 'inactive'">
+                {{ p.trangThai === 0 ? 'Đang bán' : (p.trangThai === 2 ? 'Sắp hết' : 'Hết/Ngưng') }}
+              </span>
+            </td>
+            <!-- NHẬP SỐ LƯỢNG BÁN (XUẤT NGUYÊN) -->
+            <td>
+              <input type="number" class="qty-input" min="0" [(ngModel)]="p.soLuongXuat" placeholder="0">
+            </td>
+          </tr>
+
+          <tr *ngIf="filteredProducts.length === 0">
+            <td colspan="6" class="no-data">Không tìm thấy hàng hóa nào.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+<!-- ========================================== -->
+<!-- BƯỚC 2: XÁC NHẬN DANH SÁCH ĐƠN HÀNG      -->
+<!-- ========================================== -->
+<div class="step-wrapper" *ngIf="step === 2 && !showScanScreen">
+  <div class="top-bar">
+    <h3 style="color: #d35400; margin: 0;">📋 Bước 2: Xác nhận tạo đơn hàng</h3>
+    <div class="actions">
+      <button type="button" class="cancel" (click)="backStep()">⬅️ Quay lại</button>
+      <button type="button" class="save-export" (click)="confirmOrder()">✅ Hoàn thành tạo đơn</button>
+    </div>
+  </div>
+
+  <div class="table-container">
+
+    <!-- 👉 KHUNG TÌM KIẾM & ÁP DỤNG THÔNG TIN KHÁCH HÀNG -->
+    <div class="customer-search-box" style="margin-bottom: 20px; background: #fdf2e9; padding: 15px; border-radius: 8px; border: 1px dashed #e67e22; position: relative;">
+      <label style="font-weight: bold; color: #d35400; display: block; margin-bottom: 8px;">🔍 Thông tin khách hàng mua (Tùy chọn):</label>
+      
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <input type="text" 
+               class="search-input" 
+               style="flex: 1; background: white;" 
+               placeholder="Nhập tên hoặc số điện thoại khách hàng..." 
+               [(ngModel)]="customerKeyword" 
+               (input)="searchCustomer()">
+               
+        <button type="button" *ngIf="selectedCustomer" class="cancel" (click)="clearCustomer()" style="padding: 6px 12px; background: #e74c3c; color: white; border: none; border-radius: 6px; cursor: pointer;">Hủy chọn</button>
+      </div>
+
+      <!-- Bảng danh sách gợi ý kết quả tìm kiếm -->
+      <div *ngIf="customerList.length > 0" class="customer-dropdown" style="position: absolute; top: 75px; left: 15px; right: 15px; background: white; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 10; max-height: 200px; overflow-y: auto;">
+        <div *ngFor="let cus of customerList" 
+             (click)="selectCustomer(cus)" 
+             style="padding: 10px 15px; border-bottom: 1px solid #f1f2f6; cursor: pointer; display: flex; justify-content: space-between;"
+             onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">
+          <div>
+            <b>{{ cus.tenKhachHang }}</b> - <span style="color: #27ae60;">{{ cus.soDienThoai }}</span>
+          </div>
+          <small style="color: #64748b;">{{ cus.hangThanhVien || 'Thành viên mới' }}</small>
+        </div>
+      </div>
+
+      <!-- Hiển thị thông tin khách hàng đã chọn -->
+      <div *ngIf="selectedCustomer" style="margin-top: 10px; font-size: 14px; color: #2d3748;">
+        ✅ Đã chọn: <b>{{ selectedCustomer.tenKhachHang }}</b> | SĐT: <b>{{ selectedCustomer.soDienThoai }}</b> | Địa chỉ: <i>{{ selectedCustomer.diaChi || 'Không có' }}</i>
+      </div>
+    </div>
+    <!-- HẾT KHUNG TÌM KIẾM KHÁCH HÀNG -->
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 70px;">Hình ảnh</th>
+          <th>Sản phẩm</th>
+          <th>ĐVT</th>
+          <th>Số lượng</th>
+          <th>Đơn giá (Có thể sửa)</th>
+          <th>Thành tiền</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of selectedItems">
+          <td><img [src]="getImage(item.hinhAnh)" class="product-img" /></td>
+          <td style="text-align: left;"><b>{{ item.tenHang }}</b></td>
+          <td>{{ item.donVi }}</td>
+          <td style="color: #d35400; font-size: 16px;"><b>{{ item.soLuongXuat }}</b></td>
+          <td>
+              <!-- CHO PHÉP SỬA GIÁ BÁN -->
+              <input type="number" class="qty-input price-input" min="0" [(ngModel)]="item.giaBanXuat" placeholder="0">
+          </td>
+          <td class="money">{{ (item.soLuongXuat * item.giaBanXuat) | number }}đ</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <!-- Tổng kết tiền -->
+    <div class="summary-box">
+      <h3>Tổng thanh toán: <span class="total-money">{{ calculateTotal() | number }}đ</span></h3>
+    </div>
+  </div>
+</div>
+  
+  <app-notification></app-notification>

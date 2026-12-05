@@ -1,0 +1,67 @@
+<div class="overlay" (click)="close()"></div>
+
+<div class="modal-container" (click)="$event.stopPropagation()">
+  
+  <div class="modal-header">
+    <h2>✏️ Chỉnh sửa phiếu thanh toán #{{ thanhToanId }}</h2>
+    <button class="close-btn" (click)="close()">×</button>
+  </div>
+
+  <div class="modal-body">
+    
+    <div *ngIf="isLoading" class="loading">⏳ Đang tải dữ liệu...</div>
+
+    <form *ngIf="!isLoading" (ngSubmit)="onSubmit()" id="updateForm">
+      
+      <!-- Loại giao dịch -->
+      <div class="form-group">
+        <label>Loại giao dịch</label>
+        <select [(ngModel)]="updateForm.loaiGiaoDich" name="loaiGiaoDich">
+          <option [ngValue]="1">💵 Tiền bán hàng / Dịch vụ</option>
+          <option [ngValue]="2">📄 Trả công nợ NCC</option>
+          <option [ngValue]="3">⚙️ Chi phí vận hành</option>
+        </select>
+      </div>
+
+      <!-- Tổng tiền -->
+      <div class="form-group">
+        <label>Tổng tiền (VNĐ)</label>
+        <input type="number" [(ngModel)]="updateForm.tongTien" name="tongTien" placeholder="Nhập tổng tiền...">
+      </div>
+
+      <!-- Combo / Khuyến mãi -->
+      <div class="form-group">
+        <label>Áp dụng Combo / Khuyến mãi</label>
+        <select [(ngModel)]="updateForm.maCombo" name="maCombo">
+          <option [ngValue]="-1">-- Không áp dụng combo --</option>
+          <option *ngFor="let c of combos" [ngValue]="c.maCombo">
+            {{ c.tenCombo }} (Giảm {{ c.triGia | number }}{{ c.loaiCombo === 1 ? '%' : 'đ' }})
+          </option>
+        </select>
+      </div>
+
+      <!-- Phương thức thanh toán -->
+      <div class="form-group">
+        <label>Phương thức thanh toán</label>
+        <select [(ngModel)]="updateForm.phuongThucThanhToan" name="phuongThucThanhToan">
+          <option [ngValue]="1">💵 Tiền mặt</option>
+          <option [ngValue]="2">💳 Chuyển khoản</option>
+        </select>
+      </div>
+
+      <!-- Mã phiếu thay đổi kho (Nếu có xuất lẻ) -->
+      <div class="form-group" *ngIf="updateForm.maPhieuTdk">
+        <label>Mã phiếu thay đổi kho (Xuất lẻ)</label>
+        <input type="number" [(ngModel)]="updateForm.maPhieuTdk" name="maPhieuTdk" readonly style="background: #f1f5f9;">
+      </div>
+
+    </form>
+
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn-cancel" (click)="close()">Hủy</button>
+    <button type="submit" form="updateForm" class="btn-submit">💾 Lưu thay đổi</button>
+  </div>
+
+</div>
